@@ -31,6 +31,11 @@ function getDemoHost() {
   return window.location.hostname || "localhost";
 }
 
+function getSameOriginBaseUrl() {
+  if (typeof window === "undefined") return "http://localhost:3000";
+  return window.location.origin;
+}
+
 function isLocalBackendUrl(url) {
   try {
     const parsed = new URL(url, typeof window !== "undefined" ? window.location.href : "http://localhost:3000");
@@ -123,20 +128,23 @@ function initSavedSettings() {
       const parsed = new URL(savedBaseUrl);
       if (
         typeof window !== "undefined" &&
-        window.location.port === "3000" &&
         !isLocalHost(window.location.hostname) &&
         isLocalHost(parsed.hostname) &&
         parsed.port === "3000"
       ) {
-        normalizedBaseUrl = window.location.origin;
+        normalizedBaseUrl = getSameOriginBaseUrl();
       }
     } catch {}
     baseUrlInput.value = normalizedBaseUrl;
   } else if (baseUrlInput) {
-    const host = getDemoHost();
-    baseUrlInput.value = (typeof window !== "undefined" && window.location.port === "3000")
-      ? window.location.origin
-      : `http://${host}:3000`;
+    if (typeof window !== "undefined" && !isLocalHost(window.location.hostname)) {
+      baseUrlInput.value = getSameOriginBaseUrl();
+    } else {
+      const host = getDemoHost();
+      baseUrlInput.value = (typeof window !== "undefined" && window.location.port === "3000")
+        ? getSameOriginBaseUrl()
+        : `http://${host}:3000`;
+    }
   }
 
   const savedSandbox = localStorage.getItem(SANDBOX_STORAGE_KEY);
@@ -207,6 +215,9 @@ function recordCode(snippet) {
 // Helper: Resolve the active proxy URL (supports port 3000, WebStorm 63342, LiveServer 5500, file://, etc.)
 function getProxyBaseUrl() {
   if (typeof window === "undefined") return null;
+  if (!isLocalHost(window.location.hostname)) {
+    return "/proxy";
+  }
   // If demo is running directly on port 3000
   if (window.location.port === "3000") {
     return "/proxy";
@@ -940,13 +951,17 @@ function setupEvents() {
   const presetLocalBtn = document.getElementById("presetLocalBackendBtn");
   if (presetLocalBtn) {
     presetLocalBtn.addEventListener("click", () => {
-    const host = getDemoHost();
+    if (typeof window !== "undefined" && !isLocalHost(window.location.hostname)) {
+      baseUrlInput.value = getSameOriginBaseUrl();
+    } else {
+      const host = getDemoHost();
       baseUrlInput.value = (typeof window !== "undefined" && window.location.port === "3000")
-        ? window.location.origin
+        ? getSameOriginBaseUrl()
         : `http://${host}:3000`;
-      sandboxToggle.checked = false;
-      hideCorsNotice();
-      updateBaseUrlLinks();
+    }
+    sandboxToggle.checked = false;
+    hideCorsNotice();
+    updateBaseUrlLinks();
       saveCredentials();
       initClient();
       loadResumes();
