@@ -1,18 +1,8 @@
-/**
- * Reactive Resume Web Demo Application.
- *
- * Uses the reactive-resume-api-client-js SDK directly in the browser via ES modules.
- */
-
 import { RxResumeClient } from "./vendor/reactive-resume-api-client.js";
 import { createMockFetch } from "./mock-data.js";
 import { initLanguage, applyLanguage, t } from "./i18n.js";
-
-// Application State
 let client = null;
 let currentBlobUrl = null;
-
-// DOM Elements
 const baseUrlInput = document.getElementById("baseUrlInput");
 const apiKeyInput = document.getElementById("apiKeyInput");
 const sandboxToggle = document.getElementById("sandboxToggle");
@@ -21,20 +11,21 @@ const modeBadge = document.getElementById("modeBadge");
 const modeText = document.getElementById("modeText");
 const getKeyLink = document.getElementById("getKeyLink");
 const openInstanceLink = document.getElementById("openInstanceLink");
-
 function isLocalHost(hostname) {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname === "::1";
 }
-
+function getDemoHost() {
+  if (typeof window === "undefined") return "localhost";
+  return window.location.hostname || "localhost";
+}
 function isLocalBackendUrl(url) {
   try {
     const parsed = new URL(url, typeof window !== "undefined" ? window.location.href : "http://localhost:3000");
-    return isLocalHost(parsed.hostname) && (parsed.port === "3000" || (typeof window !== "undefined" && window.location.port === "3000"));
+    return isLocalHost(parsed.hostname) && (parsed.port === "3000" || typeof window !== "undefined" && window.location.port === "3000");
   } catch {
     return false;
   }
 }
-
 function updateBaseUrlLinks() {
   const raw = baseUrlInput.value.trim() || "http://localhost:3000";
   const baseUrl = raw.replace(/\/+$/, "");
@@ -46,27 +37,22 @@ function updateBaseUrlLinks() {
     openInstanceLink.href = baseUrl;
   }
 }
-
 const resumesList = document.getElementById("resumesList");
 const resumesTabCount = document.getElementById("resumesTabCount");
 const appsTabCount = document.getElementById("appsTabCount");
-
 const colApplied = document.getElementById("colApplied");
 const colInterviewing = document.getElementById("colInterviewing");
 const colOffered = document.getElementById("colOffered");
 const colRejected = document.getElementById("colRejected");
-
 const countApplied = document.getElementById("countApplied");
 const countInterviewing = document.getElementById("countInterviewing");
 const countOffered = document.getElementById("countOffered");
 const countRejected = document.getElementById("countRejected");
-
 const statUsersCount = document.getElementById("statUsersCount");
 const statGithubStars = document.getElementById("statGithubStars");
 const statResumesCount = document.getElementById("statResumesCount");
 const flagsJsonBlock = document.getElementById("flagsJsonBlock");
 const lastExecutedCode = document.getElementById("lastExecutedCode");
-
 const createResumeModal = document.getElementById("createResumeModal");
 const createAppModal = document.getElementById("createAppModal");
 const pdfModal = document.getElementById("pdfModal");
@@ -75,16 +61,12 @@ const pdfDownloadLink = document.getElementById("pdfDownloadLink");
 const pdfModalTitle = document.getElementById("pdfModalTitle");
 const settingsModal = document.getElementById("settingsModal");
 const openSettingsModalBtn = document.getElementById("openSettingsModalBtn");
-
-// AI Providers DOM Elements
 const aiProvidersTabCount = document.getElementById("aiProvidersTabCount");
 const aiProvidersList = document.getElementById("aiProvidersList");
 const refreshAiProvidersBtn = document.getElementById("refreshAiProvidersBtn");
 const openCreateAiProviderModalBtn = document.getElementById("openCreateAiProviderModalBtn");
 const createAiProviderModal = document.getElementById("createAiProviderModal");
 const submitCreateAiProviderBtn = document.getElementById("submitCreateAiProviderBtn");
-
-// AI & Agent Studio DOM Elements
 const aiTargetResumeSelect = document.getElementById("aiTargetResumeSelect");
 const runAiAnalyzeBtn = document.getElementById("runAiAnalyzeBtn");
 const aiAnalysisResults = document.getElementById("aiAnalysisResults");
@@ -93,34 +75,33 @@ const sendAiChatBtn = document.getElementById("sendAiChatBtn");
 const aiChatHistory = document.getElementById("aiChatHistory");
 const newAgentThreadBtn = document.getElementById("newAgentThreadBtn");
 const agentThreadsList = document.getElementById("agentThreadsList");
-
-// Auth DOM Elements
 const authProvidersChips = document.getElementById("authProvidersChips");
 const exportAccountBtn = document.getElementById("exportAccountBtn");
 const authExportBlock = document.getElementById("authExportBlock");
-
-// Storage Keys
 const THEME_STORAGE_KEY = "rx_theme_pref";
 const API_KEY_STORAGE_KEY = "rx_api_key";
 const BASE_URL_STORAGE_KEY = "rx_base_url";
 const SANDBOX_STORAGE_KEY = "rx_sandbox_pref";
-
 function initSavedSettings() {
   const savedApiKey = localStorage.getItem(API_KEY_STORAGE_KEY) || sessionStorage.getItem(API_KEY_STORAGE_KEY);
   if (savedApiKey && apiKeyInput) {
     apiKeyInput.value = savedApiKey;
   }
-
   const savedBaseUrl = localStorage.getItem(BASE_URL_STORAGE_KEY) || sessionStorage.getItem(BASE_URL_STORAGE_KEY);
   if (savedBaseUrl && baseUrlInput) {
-    baseUrlInput.value = savedBaseUrl;
+    let normalizedBaseUrl = savedBaseUrl;
+    try {
+      const parsed = new URL(savedBaseUrl);
+      if (typeof window !== "undefined" && window.location.port === "3000" && !isLocalHost(window.location.hostname) && isLocalHost(parsed.hostname) && parsed.port === "3000") {
+        normalizedBaseUrl = window.location.origin;
+      }
+    } catch {
+    }
+    baseUrlInput.value = normalizedBaseUrl;
   } else if (baseUrlInput) {
-    const host = (typeof window !== "undefined" && window.location.hostname && isLocalHost(window.location.hostname)) ? window.location.hostname : "localhost";
-    baseUrlInput.value = (typeof window !== "undefined" && window.location.port === "3000")
-      ? window.location.origin
-      : `http://${host}:3000`;
+    const host = getDemoHost();
+    baseUrlInput.value = typeof window !== "undefined" && window.location.port === "3000" ? window.location.origin : `http://${host}:3000`;
   }
-
   const savedSandbox = localStorage.getItem(SANDBOX_STORAGE_KEY);
   if (savedSandbox !== null && sandboxToggle) {
     sandboxToggle.checked = savedSandbox === "true";
@@ -129,7 +110,6 @@ function initSavedSettings() {
     sandboxToggle.checked = !isLocal;
   }
 }
-
 function saveCredentials() {
   const apiKey = apiKeyInput.value.trim();
   if (apiKey) {
@@ -139,18 +119,15 @@ function saveCredentials() {
     localStorage.removeItem(API_KEY_STORAGE_KEY);
     sessionStorage.removeItem(API_KEY_STORAGE_KEY);
   }
-
   const baseUrl = baseUrlInput.value.trim();
   if (baseUrl) {
     localStorage.setItem(BASE_URL_STORAGE_KEY, baseUrl);
     sessionStorage.setItem(BASE_URL_STORAGE_KEY, baseUrl);
   }
-
   if (sandboxToggle) {
     localStorage.setItem(SANDBOX_STORAGE_KEY, String(sandboxToggle.checked));
   }
 }
-
 function applyTheme(theme) {
   if (theme === "dark" || theme === "light") {
     document.documentElement.setAttribute("data-theme", theme);
@@ -158,86 +135,67 @@ function applyTheme(theme) {
     document.documentElement.removeAttribute("data-theme");
   }
 }
-
 function initTheme() {
   const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "system";
   applyTheme(savedTheme);
-
   const radio = document.querySelector(`input[name="themeSelect"][value="${savedTheme}"]`);
   if (radio) {
     radio.checked = true;
   }
 }
-
-// Helper: Toast Notifications
 function showToast(message, isError = false) {
   const container = document.getElementById("toastContainer");
   const toast = document.createElement("div");
   toast.className = "toast" + (isError ? " error" : "");
   toast.textContent = message;
   container.appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
+  setTimeout(() => toast.remove(), 4e3);
 }
-
-// Helper: Update Code Inspector
 function recordCode(snippet) {
   if (lastExecutedCode) {
     lastExecutedCode.textContent = snippet;
   }
 }
-
-// Helper: Resolve the active proxy URL (supports port 3000, WebStorm 63342, LiveServer 5500, file://, etc.)
 function getProxyBaseUrl() {
   if (typeof window === "undefined") return null;
-  // If demo is running directly on port 3000
   if (window.location.port === "3000") {
     return "/proxy";
   }
-  // If running from WebStorm (port 63342), Live Server (port 5500), file://, etc.
-  const host = (window.location.hostname && isLocalHost(window.location.hostname)) ? window.location.hostname : "localhost";
+  const host = getDemoHost();
   const protocol = window.location.protocol === "https:" ? "https:" : "http:";
   return `${protocol}//${host}:3000/proxy`;
 }
-
 function showCorsNotice() {
   const banner = document.getElementById("corsWarningBanner");
   if (banner) {
     banner.style.display = "flex";
   }
 }
-
 function hideCorsNotice() {
   const banner = document.getElementById("corsWarningBanner");
   if (banner) {
     banner.style.display = "none";
   }
 }
-
-// Helper: Create Live Fetch wrapper (bypasses browser CORS via local server proxy)
 function createLiveFetch() {
   return async (input, init) => {
-    const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : String(input));
+    const urlStr = typeof input === "string" ? input : input && input.url ? input.url : String(input);
     const proxyBase = getProxyBaseUrl();
-
     let targetUrl;
     try {
       targetUrl = new URL(urlStr, typeof window !== "undefined" ? window.location.href : "http://localhost:3000");
     } catch {
       return fetch(input, init);
     }
-
-    const isLocalBackend = isLocalHost(targetUrl.hostname) && (targetUrl.port === "3000" || (typeof window !== "undefined" && window.location.port === "3000"));
+    const isLocalBackend = isLocalHost(targetUrl.hostname) && (targetUrl.port === "3000" || typeof window !== "undefined" && window.location.port === "3000");
     const isRxResume = targetUrl.hostname === "rxresu.me" || targetUrl.hostname.endsWith(".rxresu.me");
     const isCrossOrigin = typeof window !== "undefined" && targetUrl.origin !== window.location.origin;
-
-    // Direct fetch for local demo backend (which has full CORS enabled)
     if (isLocalBackend) {
       try {
         const response = await fetch(input, init);
         hideCorsNotice();
         return response;
       } catch (err) {
-        // Fallback: If 'localhost' had IPv6/IPv4 socket issues in WebKit/Safari, retry with 127.0.0.1
         if (targetUrl.hostname === "localhost") {
           try {
             const fallbackUrl = new URL(targetUrl.href);
@@ -245,14 +203,13 @@ function createLiveFetch() {
             const response = await fetch(fallbackUrl.href, init);
             hideCorsNotice();
             return response;
-          } catch {}
+          } catch {
+          }
         }
         console.warn("[ReactiveResume SDK] Direct call to local demo backend failed:", err);
         throw err;
       }
     }
-
-    // For rxresu.me or cross-origin targets, route via local proxy
     if (proxyBase && (isRxResume || isCrossOrigin)) {
       const proxyUrl = `${proxyBase}?url=${encodeURIComponent(targetUrl.href)}`;
       try {
@@ -260,17 +217,16 @@ function createLiveFetch() {
         hideCorsNotice();
         return response;
       } catch (proxyErr) {
-        // Fallback: retry with 127.0.0.1 if localhost proxy failed in browser
         if (proxyUrl.includes("://localhost:")) {
           try {
             const fallbackProxy = proxyUrl.replace("://localhost:", "://127.0.0.1:");
             const response = await fetch(fallbackProxy, init);
             hideCorsNotice();
             return response;
-          } catch {}
+          } catch {
+          }
         }
         console.warn("[ReactiveResume SDK] Proxy request to", proxyUrl, "failed:", proxyErr);
-        // If proxy failed and target is rxresu.me, direct fetch is guaranteed to fail with CORS preflight 404
         if (isRxResume) {
           showCorsNotice();
           showToast(t("corsProxyError"), true);
@@ -278,8 +234,6 @@ function createLiveFetch() {
         }
       }
     }
-
-    // Direct fetch (for self-hosted instances with CORS enabled or same-origin hosts)
     try {
       const response = await fetch(input, init);
       hideCorsNotice();
@@ -293,16 +247,12 @@ function createLiveFetch() {
     }
   };
 }
-
-// Initialize Client
 function initClient() {
   updateBaseUrlLinks();
   const baseUrl = baseUrlInput.value.trim() || "http://localhost:3000";
   const apiKey = apiKeyInput.value.trim();
   const isSandbox = sandboxToggle.checked;
   const isLocal = isLocalBackendUrl(baseUrl);
-
-  // Update preset buttons state
   const presetLocalBtn = document.getElementById("presetLocalBackendBtn");
   const presetCloudBtn = document.getElementById("presetCloudBtn");
   if (presetLocalBtn && presetCloudBtn) {
@@ -317,14 +267,13 @@ function initClient() {
       presetCloudBtn.classList.remove("active");
     }
   }
-
   if (isSandbox) {
     modeBadge.className = "mode-badge sandbox";
     modeText.textContent = t("sandboxBadge");
     client = new RxResumeClient({
       baseUrl,
       apiKey: "sandbox-demo-key",
-      fetch: createMockFetch(),
+      fetch: createMockFetch()
     });
     recordCode(`// Initialize client in Sandbox Mode with mock fetch
 const client = new RxResumeClient({
@@ -338,7 +287,7 @@ const client = new RxResumeClient({
     client = new RxResumeClient({
       baseUrl,
       apiKey: apiKey || "demo-local-api-key",
-      fetch: createLiveFetch(),
+      fetch: createLiveFetch()
     });
     recordCode(`// Initialize client connected to Demo Backend
 const client = new RxResumeClient({
@@ -350,8 +299,8 @@ const client = new RxResumeClient({
     modeText.textContent = t("liveBadge");
     client = new RxResumeClient({
       baseUrl,
-      ...(apiKey ? { apiKey } : {}),
-      fetch: createLiveFetch(),
+      ...apiKey ? { apiKey } : {},
+      fetch: createLiveFetch()
     });
     recordCode(`// Initialize client in Live Mode
 const client = new RxResumeClient({
@@ -360,17 +309,13 @@ const client = new RxResumeClient({
 });`);
   }
 }
-
-// Load Resumes
 async function loadResumes() {
   try {
     const resumes = await client.resumes.list();
     resumesTabCount.textContent = resumes.length;
-
     recordCode(`// List all resumes
 const resumes = await client.resumes.list();
 // Received ${resumes.length} resumes`);
-
     resumesList.innerHTML = "";
     if (resumes.length === 0) {
       resumesList.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--color-muted); padding: 3rem;">
@@ -378,7 +323,6 @@ const resumes = await client.resumes.list();
       </div>`;
       return;
     }
-
     resumes.forEach((resume) => {
       const card = document.createElement("div");
       card.className = "resume-card";
@@ -412,8 +356,6 @@ const resumes = await client.resumes.list();
       `;
       resumesList.appendChild(card);
     });
-
-    // Attach listeners
     resumesList.querySelectorAll(".download-pdf-btn").forEach((btn) => {
       btn.addEventListener("click", () => handleDownloadPdf(btn.dataset.id, btn.dataset.name));
     });
@@ -432,17 +374,13 @@ const resumes = await client.resumes.list();
     showToast(`${t("toastErrorLoadingResumes")} ${error.message}`, true);
   }
 }
-
-// Download PDF
 async function handleDownloadPdf(resumeId, resumeName) {
   try {
     showToast(t("toastPdfDownloading"));
     const pdfBytes = await client.resumes.downloadPdf(resumeId);
-
     recordCode(`// Download compiled PDF as Uint8Array bytes
 const pdfBytes = await client.resumes.downloadPdf("${resumeId}");
 console.log("PDF Bytes received:", pdfBytes.byteLength);`);
-
     const blob = new Blob([pdfBytes], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -452,33 +390,25 @@ console.log("PDF Bytes received:", pdfBytes.byteLength);`);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-
     showToast(t("toastPdfDownloaded"));
   } catch (error) {
     showToast(`${t("toastErrorDownloadingPdf")} ${error.message}`, true);
   }
 }
-
-// Preview PDF
 async function handlePreviewPdf(resumeId, resumeName) {
   try {
     showToast(t("toastPdfPreviewing"));
     const pdfBytes = await client.resumes.downloadPdf(resumeId);
-
     if (currentBlobUrl) {
       URL.revokeObjectURL(currentBlobUrl);
     }
-
     const blob = new Blob([pdfBytes], { type: "application/pdf" });
     currentBlobUrl = URL.createObjectURL(blob);
-
     pdfModalTitle.textContent = `${t("previewPdf")}: ${resumeName || t("untitledResume")}`;
     pdfFrame.src = currentBlobUrl;
     pdfDownloadLink.href = currentBlobUrl;
     pdfDownloadLink.download = `${resumeName || "resume"}.pdf`;
-
     pdfModal.classList.add("open");
-
     recordCode(`// Preview PDF in modal iframe
 const pdfBytes = await client.resumes.downloadPdf("${resumeId}");
 const blob = new Blob([pdfBytes], { type: "application/pdf" });
@@ -488,8 +418,6 @@ iframe.src = previewUrl;`);
     showToast(`${t("toastErrorPreviewingPdf")} ${error.message}`, true);
   }
 }
-
-// Delete Resume
 async function handleDeleteResume(resumeId) {
   if (!confirm(t("toastConfirmDeleteResume"))) return;
   try {
@@ -502,49 +430,38 @@ await client.resumes.delete("${resumeId}");`);
     showToast(`${t("toastErrorDeletingResume")} ${error.message}`, true);
   }
 }
-
-// Load Applications
 async function loadApplications() {
   try {
     const apps = await client.applications.list();
     appsTabCount.textContent = apps.length;
-
     recordCode(`// List all tracked job applications
 const applications = await client.applications.list();
 // Received ${apps.length} applications`);
-
-    // Reset columns
     colApplied.innerHTML = "";
     colInterviewing.innerHTML = "";
     colOffered.innerHTML = "";
     colRejected.innerHTML = "";
-
     const counts = { Applied: 0, Interviewing: 0, Offered: 0, Rejected: 0 };
-
     apps.forEach((app) => {
       const stage = app.stage || "Applied";
-      if (counts[stage] !== undefined) counts[stage]++;
-
+      if (counts[stage] !== void 0) counts[stage]++;
       const card = document.createElement("div");
       card.className = "kanban-card";
       card.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
           <span class="kanban-company">${escapeHtml(app.company)}</span>
-          <button class="btn-icon delete-app-btn" data-id="${app.id}" title="${escapeHtml(t("deleteBtn"))}" style="width: 22px; height: 22px; font-size: 0.65rem;">✕</button>
+          <button class="btn-icon delete-app-btn" data-id="${app.id}" title="${escapeHtml(t("deleteBtn"))}" style="width: 22px; height: 22px; font-size: 0.65rem;">\u2715</button>
         </div>
         <p class="kanban-pos">${escapeHtml(app.position)}</p>
         ${app.summary ? `<p class="kanban-notes">${escapeHtml(app.summary)}</p>` : ""}
         <p class="kanban-date">${new Date(app.date || Date.now()).toLocaleDateString()}</p>
       `;
-
       card.querySelector(".delete-app-btn").addEventListener("click", () => handleDeleteApp(app.id));
-
       if (stage === "Applied") colApplied.appendChild(card);
       else if (stage === "Interviewing") colInterviewing.appendChild(card);
       else if (stage === "Offered") colOffered.appendChild(card);
       else if (stage === "Rejected") colRejected.appendChild(card);
     });
-
     countApplied.textContent = counts.Applied;
     countInterviewing.textContent = counts.Interviewing;
     countOffered.textContent = counts.Offered;
@@ -553,8 +470,6 @@ const applications = await client.applications.list();
     showToast(`${t("toastErrorLoadingApps")} ${error.message}`, true);
   }
 }
-
-// Delete Application
 async function handleDeleteApp(appId) {
   try {
     await client.applications.delete(appId);
@@ -566,32 +481,27 @@ await client.applications.delete("${appId}");`);
     showToast(`${t("toastErrorDeletingApp")} ${error.message}`, true);
   }
 }
-
 function formatStat(val) {
   if (typeof val === "number") return val.toLocaleString();
   if (val && typeof val === "object") {
     if (typeof val.count === "number") return val.count.toLocaleString();
     if (typeof val.stars === "number") return val.stars.toLocaleString();
-    if (val.total !== undefined) return Number(val.total).toLocaleString();
+    if (val.total !== void 0) return Number(val.total).toLocaleString();
   }
-  return typeof val === "string" && !isNaN(Number(val)) ? Number(val).toLocaleString() : "—";
+  return typeof val === "string" && !isNaN(Number(val)) ? Number(val).toLocaleString() : "\u2014";
 }
-
-// Load Statistics & Flags
 async function loadStatistics() {
   try {
     const [users, stars, resumes, flags] = await Promise.all([
       client.statistics.getUsersCount(),
       client.statistics.getGithubStars(),
       client.statistics.getResumesCount(),
-      client.flags.list(),
+      client.flags.list()
     ]);
-
     statUsersCount.textContent = formatStat(users);
     statGithubStars.textContent = formatStat(stars);
     statResumesCount.textContent = formatStat(resumes);
     flagsJsonBlock.textContent = JSON.stringify(flags, null, 2);
-
     recordCode(`// Retrieve platform statistics and feature flags
 const [users, stars, resumes, flags] = await Promise.all([
   client.statistics.getUsersCount(),
@@ -603,10 +513,6 @@ const [users, stars, resumes, flags] = await Promise.all([
     showToast(`${t("toastErrorFetchingStatistics")} ${error.message}`, true);
   }
 }
-
-// ==========================================
-// 1. AI Providers Management (client.aiProviders)
-// ==========================================
 async function loadAiProviders() {
   if (!aiProvidersList) return;
   try {
@@ -614,18 +520,14 @@ async function loadAiProviders() {
     if (aiProvidersTabCount) {
       aiProvidersTabCount.textContent = Array.isArray(providers) ? providers.length : 0;
     }
-
     recordCode(`// List configured AI inference providers
 const providers = await client.aiProviders.list();
 // Retrieved ${Array.isArray(providers) ? providers.length : 0} AI providers`);
-
     aiProvidersList.innerHTML = "";
-
     if (!providers || providers.length === 0) {
       aiProvidersList.innerHTML = `<div class="empty-state">${t("noAiProviders")}</div>`;
       return;
     }
-
     providers.forEach((provider) => {
       const card = document.createElement("div");
       card.className = "resume-card";
@@ -649,7 +551,6 @@ const providers = await client.aiProviders.list();
           <button class="btn btn-sm btn-danger delete-provider-btn" data-id="${provider.id}">${t("deleteBtn")}</button>
         </div>
       `;
-
       card.querySelector(".test-provider-btn").addEventListener("click", async (e) => {
         const btn = e.target;
         btn.disabled = true;
@@ -659,15 +560,20 @@ const providers = await client.aiProviders.list();
           recordCode(`// Test connection for AI provider
 const result = await client.aiProviders.test("${provider.id}");`);
           showToast(t("toastProviderTested"));
-          btn.textContent = "✓ OK";
-          setTimeout(() => { btn.textContent = t("testProviderBtn"); btn.disabled = false; }, 3000);
+          btn.textContent = "\u2713 OK";
+          setTimeout(() => {
+            btn.textContent = t("testProviderBtn");
+            btn.disabled = false;
+          }, 3e3);
         } catch (err) {
           showToast(`${t("toastTestFailed")} ${err.message}`, true);
-          btn.textContent = "✕ Error";
-          setTimeout(() => { btn.textContent = t("testProviderBtn"); btn.disabled = false; }, 3000);
+          btn.textContent = "\u2715 Error";
+          setTimeout(() => {
+            btn.textContent = t("testProviderBtn");
+            btn.disabled = false;
+          }, 3e3);
         }
       });
-
       card.querySelector(".delete-provider-btn").addEventListener("click", async () => {
         try {
           await client.aiProviders.delete(provider.id);
@@ -679,49 +585,37 @@ await client.aiProviders.delete("${provider.id}");`);
           showToast(`${t("toastErrorDeletingProvider")} ${err.message}`, true);
         }
       });
-
       aiProvidersList.appendChild(card);
     });
   } catch (error) {
     aiProvidersList.innerHTML = `<div class="empty-state">${escapeHtml(t("toastErrorLoadingAiProviders"))} ${escapeHtml(error.message)}</div>`;
   }
 }
-
-// ==========================================
-// 2. AI & Agent Studio (client.ai & client.agent)
-// ==========================================
 async function loadAiStudio() {
-  // Populate target resume dropdown
   try {
     const resumes = await client.resumes.list();
     if (aiTargetResumeSelect) {
-      aiTargetResumeSelect.innerHTML = resumes.map(r => `
+      aiTargetResumeSelect.innerHTML = resumes.map((r) => `
         <option value="${r.id}">${escapeHtml(r.name || r.slug || r.id)}</option>
       `).join("");
     }
-  } catch (_) {}
-
-  // Load Agent threads
+  } catch (_) {
+  }
   if (!agentThreadsList) return;
   try {
     const threads = await client.agent.listThreads();
     recordCode(`// List autonomous agent threads
 const threads = await client.agent.listThreads();
 // Retrieved ${threads.length} active agent sessions`);
-
     agentThreadsList.innerHTML = "";
     if (!threads || threads.length === 0) {
       agentThreadsList.innerHTML = `<div class="empty-state">${escapeHtml(t("noAgentThreads"))}</div>`;
       return;
     }
-
-    threads.forEach(thread => {
+    threads.forEach((thread) => {
       const card = document.createElement("div");
       card.className = "agent-thread-card";
-      const lastMsg = thread.messages && thread.messages.length > 0
-        ? thread.messages[thread.messages.length - 1].content
-        : t("threadInitialized");
-
+      const lastMsg = thread.messages && thread.messages.length > 0 ? thread.messages[thread.messages.length - 1].content : t("threadInitialized");
       card.innerHTML = `
         <div class="thread-header">
           <span class="thread-title">${escapeHtml(thread.title || t("defaultAgentTaskTitle"))}</span>
@@ -738,7 +632,6 @@ const threads = await client.agent.listThreads();
           </div>
         </div>
       `;
-
       card.querySelector(".archive-thread-btn").addEventListener("click", async () => {
         try {
           await client.agent.archiveThread(thread.id);
@@ -750,7 +643,6 @@ await client.agent.archiveThread("${thread.id}");`);
           showToast(e.message, true);
         }
       });
-
       card.querySelector(".delete-thread-btn").addEventListener("click", async () => {
         try {
           await client.agent.deleteThread(thread.id);
@@ -762,26 +654,22 @@ await client.agent.deleteThread("${thread.id}");`);
           showToast(e.message, true);
         }
       });
-
       agentThreadsList.appendChild(card);
     });
   } catch (err) {
     agentThreadsList.innerHTML = `<div class="empty-state">${escapeHtml(t("toastErrorLoadingThreads"))} ${escapeHtml(err.message)}</div>`;
   }
 }
-
 async function handleAnalyzeResume() {
   const resumeId = aiTargetResumeSelect ? aiTargetResumeSelect.value : "res-001";
   if (!resumeId) {
     showToast(t("toastSelectResumeFirst"), true);
     return;
   }
-
   if (runAiAnalyzeBtn) {
     runAiAnalyzeBtn.disabled = true;
     runAiAnalyzeBtn.textContent = "...";
   }
-
   try {
     const analysis = await client.ai.analyzeResume(resumeId, "aip-001");
     recordCode(`// Analyze resume with configured AI provider
@@ -791,7 +679,6 @@ Score: ${analysis.score || 94}
 ATS Match: ${analysis.atsMatch || "95%"}
 Tone: ${analysis.tone || "Technical"}
 */`);
-
     if (aiAnalysisResults) {
       aiAnalysisResults.innerHTML = `
         <div class="ai-metric-pills">
@@ -803,11 +690,11 @@ Tone: ${analysis.tone || "Technical"}
         <div style="font-size: 0.78rem;">
           <strong>${escapeHtml(t("strengthsLabel"))}</strong>
           <ul style="margin: 4px 0 8px 16px;">
-            ${(analysis.strengths || ["High quantifiable metrics", "Modern cloud-native stack"]).map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+            ${(analysis.strengths || ["High quantifiable metrics", "Modern cloud-native stack"]).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
           </ul>
           <strong>${escapeHtml(t("recommendationsLabel"))}</strong>
           <ul style="margin: 4px 0 0 16px;">
-            ${(analysis.recommendations || ["Highlight cross-functional architectural leadership"]).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+            ${(analysis.recommendations || ["Highlight cross-functional architectural leadership"]).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
           </ul>
         </div>
       `;
@@ -821,29 +708,25 @@ Tone: ${analysis.tone || "Technical"}
     }
   }
 }
-
 async function handleAiChat() {
   if (!aiChatInput) return;
   const prompt = aiChatInput.value.trim();
   if (!prompt) return;
-
   const userMsgEl = document.createElement("div");
   userMsgEl.className = "chat-msg user";
   userMsgEl.innerHTML = `<span class="chat-role">${escapeHtml(t("chatRoleUser"))}</span> <span>${escapeHtml(prompt)}</span>`;
   aiChatHistory.appendChild(userMsgEl);
   aiChatInput.value = "";
   aiChatHistory.scrollTop = aiChatHistory.scrollHeight;
-
   try {
-    const reply = await client.ai.chat({ prompt, resumeId: aiTargetResumeSelect ? aiTargetResumeSelect.value : undefined });
+    const reply = await client.ai.chat({ prompt, resumeId: aiTargetResumeSelect ? aiTargetResumeSelect.value : void 0 });
     recordCode(`// Request resume modification suggestion via AI chat
 const response = await client.ai.chat({
   prompt: "${prompt}",
 });`);
-
     const assistantMsgEl = document.createElement("div");
     assistantMsgEl.className = "chat-msg assistant";
-    const content = reply && reply.content ? reply.content : (reply && reply.response ? reply.response : t("suggestionsGenerated"));
+    const content = reply && reply.content ? reply.content : reply && reply.response ? reply.response : t("suggestionsGenerated");
     assistantMsgEl.innerHTML = `<span class="chat-role">${escapeHtml(t("chatRoleAssistant"))}</span> <span style="white-space: pre-wrap;">${escapeHtml(content)}</span>`;
     aiChatHistory.appendChild(assistantMsgEl);
     aiChatHistory.scrollTop = aiChatHistory.scrollHeight;
@@ -851,13 +734,12 @@ const response = await client.ai.chat({
     showToast(`${t("toastAiChatError")} ${err.message}`, true);
   }
 }
-
 async function handleCreateAgentThread() {
   try {
-    const resumeId = aiTargetResumeSelect ? aiTargetResumeSelect.value : undefined;
+    const resumeId = aiTargetResumeSelect ? aiTargetResumeSelect.value : void 0;
     await client.agent.createThread({
       sourceResumeId: resumeId,
-      aiProviderId: "aip-001",
+      aiProviderId: "aip-001"
     });
     recordCode(`// Create new autonomous agent thread
 const thread = await client.agent.createThread({
@@ -869,10 +751,6 @@ const thread = await client.agent.createThread({
     showToast(`${t("toastFailedCreateThread")} ${err.message}`, true);
   }
 }
-
-// ==========================================
-// 3. Authentication & Account (client.auth)
-// ==========================================
 async function loadAuthData() {
   if (!authProvidersChips) return;
   try {
@@ -880,15 +758,13 @@ async function loadAuthData() {
     recordCode(`// List active authentication providers
 const providers = await client.auth.listProviders();
 // ${JSON.stringify(providers)}`);
-
-    authProvidersChips.innerHTML = providers.map(p => `
+    authProvidersChips.innerHTML = providers.map((p) => `
       <span class="pill status-pill active" style="text-transform: uppercase;">${escapeHtml(p)}</span>
     `).join("");
   } catch (_) {
     authProvidersChips.innerHTML = `<span class="pill status-pill">email</span>`;
   }
 }
-
 async function handleExportAccount() {
   if (!authExportBlock) return;
   authExportBlock.textContent = t("authExportingText");
@@ -903,10 +779,7 @@ const accountData = await client.auth.exportAccount();`);
     showToast(`${t("toastExportFailed")} ${err.message}`, true);
   }
 }
-
-// Setup Event Listeners
 function setupEvents() {
-  // Config Apply & Links
   baseUrlInput.addEventListener("input", () => {
     updateBaseUrlLinks();
     saveCredentials();
@@ -917,15 +790,11 @@ function setupEvents() {
   });
   apiKeyInput.addEventListener("input", saveCredentials);
   apiKeyInput.addEventListener("change", saveCredentials);
-
-  // Target Preset Buttons
   const presetLocalBtn = document.getElementById("presetLocalBackendBtn");
   if (presetLocalBtn) {
     presetLocalBtn.addEventListener("click", () => {
-      const host = (typeof window !== "undefined" && window.location.hostname && isLocalHost(window.location.hostname)) ? window.location.hostname : "localhost";
-      baseUrlInput.value = (typeof window !== "undefined" && window.location.port === "3000")
-        ? window.location.origin
-        : `http://${host}:3000`;
+      const host = getDemoHost();
+      baseUrlInput.value = typeof window !== "undefined" && window.location.port === "3000" ? window.location.origin : `http://${host}:3000`;
       sandboxToggle.checked = false;
       hideCorsNotice();
       updateBaseUrlLinks();
@@ -939,7 +808,6 @@ function setupEvents() {
       showToast(t("backendBadge"));
     });
   }
-
   const presetCloudBtn = document.getElementById("presetCloudBtn");
   if (presetCloudBtn) {
     presetCloudBtn.addEventListener("click", () => {
@@ -955,7 +823,6 @@ function setupEvents() {
       showToast(t("liveBadge"));
     });
   }
-
   applyConfigBtn.addEventListener("click", () => {
     saveCredentials();
     initClient();
@@ -966,7 +833,6 @@ function setupEvents() {
     loadAuthData();
     showToast(t("toastConnectionSuccess"));
   });
-
   sandboxToggle.addEventListener("change", () => {
     if (sandboxToggle.checked) {
       hideCorsNotice();
@@ -982,8 +848,6 @@ function setupEvents() {
       showToast(t("toastSwitchedLive"));
     }
   });
-
-  // CORS Banner Actions
   const corsSwitchBtn = document.getElementById("corsSwitchToSandboxBtn");
   if (corsSwitchBtn) {
     corsSwitchBtn.addEventListener("click", () => {
@@ -997,23 +861,17 @@ function setupEvents() {
       showToast(`${t("toastSandboxActive")} 180ms)`);
     });
   }
-
   const corsDismissBtn = document.getElementById("corsDismissBannerBtn");
   if (corsDismissBtn) {
     corsDismissBtn.addEventListener("click", hideCorsNotice);
   }
-
-  // Tab Navigation
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
-
       btn.classList.add("active");
       const target = document.getElementById(btn.dataset.tab);
       if (target) target.classList.add("active");
-
-      // Trigger respective refresh
       if (btn.dataset.tab === "resumesTab") loadResumes();
       else if (btn.dataset.tab === "applicationsTab") loadApplications();
       else if (btn.dataset.tab === "aiProvidersTab") loadAiProviders();
@@ -1024,8 +882,6 @@ function setupEvents() {
       }
     });
   });
-
-  // Refresh Buttons
   document.getElementById("refreshResumesBtn").addEventListener("click", loadResumes);
   document.getElementById("refreshAppsBtn").addEventListener("click", loadApplications);
   document.getElementById("refreshStatsBtn").addEventListener("click", () => {
@@ -1033,8 +889,6 @@ function setupEvents() {
     loadAuthData();
   });
   if (refreshAiProvidersBtn) refreshAiProvidersBtn.addEventListener("click", loadAiProviders);
-
-  // Modals Open/Close
   document.getElementById("openCreateResumeModalBtn").addEventListener("click", () => {
     createResumeModal.classList.add("open");
   });
@@ -1051,8 +905,6 @@ function setupEvents() {
       settingsModal.classList.add("open");
     });
   }
-
-  // AI & Agent Studio Events
   if (runAiAnalyzeBtn) runAiAnalyzeBtn.addEventListener("click", handleAnalyzeResume);
   if (sendAiChatBtn) sendAiChatBtn.addEventListener("click", handleAiChat);
   if (aiChatInput) {
@@ -1061,29 +913,21 @@ function setupEvents() {
     });
   }
   if (newAgentThreadBtn) newAgentThreadBtn.addEventListener("click", handleCreateAgentThread);
-
-  // Auth Events
   if (exportAccountBtn) exportAccountBtn.addEventListener("click", handleExportAccount);
-
-  // Theme selection handler
   function handleThemeChange(theme) {
     applyTheme(theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
     const radio = document.querySelector(`input[name="themeSelect"][value="${theme}"]`);
     if (radio) radio.checked = true;
   }
-
   document.querySelectorAll('input[name="themeSelect"]').forEach((radio) => {
     radio.addEventListener("change", (e) => handleThemeChange(e.target.value));
     radio.addEventListener("input", (e) => handleThemeChange(e.target.value));
   });
-
-  // Language selection handler
   function handleLangChange(lang) {
     applyLanguage(lang);
     const radio = document.querySelector(`input[name="langSelect"][value="${lang}"]`);
     if (radio) radio.checked = true;
-
     if (sandboxToggle.checked) {
       modeText.textContent = t("sandboxBadge");
     } else {
@@ -1094,14 +938,11 @@ function setupEvents() {
     loadAiProviders();
     loadAiStudio();
   }
-
   document.querySelectorAll('input[name="langSelect"]').forEach((radio) => {
     radio.addEventListener("change", (e) => handleLangChange(e.target.value));
     radio.addEventListener("input", (e) => handleLangChange(e.target.value));
   });
-
-  // Direct option card click handler
-  document.querySelectorAll('.theme-options .theme-option, .lang-options .theme-option').forEach((card) => {
+  document.querySelectorAll(".theme-options .theme-option, .lang-options .theme-option").forEach((card) => {
     card.addEventListener("click", (e) => {
       const radio = card.querySelector('input[type="radio"]');
       if (radio) {
@@ -1114,14 +955,11 @@ function setupEvents() {
       }
     });
   });
-
-  // Modal close buttons and backdrop clicks
   document.querySelectorAll(".closeModalBtn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
     });
   });
-
   document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) {
@@ -1129,8 +967,6 @@ function setupEvents() {
       }
     });
   });
-
-  // Keyboard Shortcuts (Escape to close modals, Cmd+, to open settings)
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
@@ -1141,56 +977,45 @@ function setupEvents() {
       }
     }
   });
-
-  // Create Resume Submit
   document.getElementById("submitCreateResumeBtn").addEventListener("click", async () => {
     const title = document.getElementById("newResumeTitle").value.trim();
     const slug = document.getElementById("newResumeSlug").value.trim();
     const headline = document.getElementById("newResumeHeadline").value.trim();
-
     if (!title) {
       showToast(t("toastTitleRequired"), true);
       return;
     }
-
     try {
       const payload = {
         title,
-        ...(slug ? { slug } : {}),
+        ...slug ? { slug } : {},
         basics: {
           name: title.split("-")[0].trim(),
-          headline: headline || "Software Professional",
-        },
+          headline: headline || "Software Professional"
+        }
       };
-
       await client.resumes.create(payload);
       showToast(t("toastResumeCreated"));
       createResumeModal.classList.remove("open");
       document.getElementById("newResumeTitle").value = "";
       document.getElementById("newResumeSlug").value = "";
       document.getElementById("newResumeHeadline").value = "";
-
       recordCode(`// Create new resume
 const newResume = await client.resumes.create(${JSON.stringify(payload, null, 2)});`);
-
       await loadResumes();
     } catch (error) {
       showToast(`${t("toastErrorCreatingResume")} ${error.message}`, true);
     }
   });
-
-  // Create Application Submit
   document.getElementById("submitCreateAppBtn").addEventListener("click", async () => {
     const company = document.getElementById("newAppCompany").value.trim();
     const position = document.getElementById("newAppPosition").value.trim();
     const stage = document.getElementById("newAppStage").value;
     const summary = document.getElementById("newAppSummary").value.trim();
-
     if (!company || !position) {
       showToast(t("toastCompanyRequired"), true);
       return;
     }
-
     try {
       const payload = { company, position, stage, summary };
       await client.applications.create(payload);
@@ -1199,35 +1024,29 @@ const newResume = await client.resumes.create(${JSON.stringify(payload, null, 2)
       document.getElementById("newAppCompany").value = "";
       document.getElementById("newAppPosition").value = "";
       document.getElementById("newAppSummary").value = "";
-
       recordCode(`// Log new job application
 const app = await client.applications.create(${JSON.stringify(payload, null, 2)});`);
-
       await loadApplications();
     } catch (error) {
       showToast(`${t("toastErrorLoggingApp")} ${error.message}`, true);
     }
   });
-
-  // Create AI Provider Submit
   if (submitCreateAiProviderBtn) {
     submitCreateAiProviderBtn.addEventListener("click", async () => {
       const label = document.getElementById("newProviderLabel").value.trim();
       const model = document.getElementById("newProviderModel").value.trim();
       const apiKey = document.getElementById("newProviderApiKey").value.trim();
       const baseURL = document.getElementById("newProviderBaseUrl").value.trim();
-
       if (!label || !model) {
         showToast(t("toastProviderRequired"), true);
         return;
       }
-
       try {
         await client.aiProviders.create({
           label,
           model,
           apiKey: apiKey || "dummy-key",
-          ...(baseURL ? { baseURL } : {}),
+          ...baseURL ? { baseURL } : {}
         });
         showToast(t("toastProviderAdded"));
         createAiProviderModal.classList.remove("open");
@@ -1241,26 +1060,16 @@ const app = await client.applications.create(${JSON.stringify(payload, null, 2)}
       }
     });
   }
-
-  // Copy Code Snippet
   document.getElementById("copyCodeBtn").addEventListener("click", () => {
     navigator.clipboard.writeText(lastExecutedCode.textContent).then(() => {
       showToast(t("toastCopied"));
     });
   });
 }
-
 function escapeHtml(str) {
   if (!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
-
-// Start
 initLanguage();
 initTheme();
 initSavedSettings();

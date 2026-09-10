@@ -1,18 +1,14 @@
-/**
- * Mock datasets and fetch interceptor for the Reactive Resume Web Demo Sandbox.
- */
-
-export const MOCK_RESUMES = [
+const MOCK_RESUMES = [
   {
     id: "res-001",
-    name: "Ata Can Yaymacı - Senior Backend Engineer",
+    name: "Ata Can Yaymac\u0131 - Senior Backend Engineer",
     slug: "atacan-backend",
     userId: "user-dev-1",
     visibility: "public",
     locked: false,
     data: {
       basics: {
-        name: "Ata Can Yaymacı",
+        name: "Ata Can Yaymac\u0131",
         headline: "Senior Software Engineer & Systems Architect",
         email: "ata@example.com",
         phone: "+90 555 123 4567",
@@ -20,8 +16,8 @@ export const MOCK_RESUMES = [
         website: "https://github.com/AtaCanYmc",
         profiles: [
           { network: "GitHub", username: "AtaCanYmc", url: "https://github.com/AtaCanYmc" },
-          { network: "LinkedIn", username: "atacan-yaymaci", url: "https://linkedin.com/in/atacan-yaymaci" },
-        ],
+          { network: "LinkedIn", username: "atacan-yaymaci", url: "https://linkedin.com/in/atacan-yaymaci" }
+        ]
       },
       sections: {
         summary: {
@@ -29,7 +25,7 @@ export const MOCK_RESUMES = [
           name: "Summary",
           columns: 1,
           visible: true,
-          content: "Experienced Backend Engineer specializing in high-throughput distributed systems, Node.js, TypeScript, Python, and cloud infrastructure.",
+          content: "Experienced Backend Engineer specializing in high-throughput distributed systems, Node.js, TypeScript, Python, and cloud infrastructure."
         },
         experience: {
           id: "experience",
@@ -44,7 +40,7 @@ export const MOCK_RESUMES = [
               position: "Staff Software Engineer",
               date: "2023 - Present",
               location: "Remote",
-              summary: "Architected microservices handling 50k+ req/sec. Authored core developer toolkits and open-source SDKs.",
+              summary: "Architected microservices handling 50k+ req/sec. Authored core developer toolkits and open-source SDKs."
             },
             {
               id: "exp-2",
@@ -53,9 +49,9 @@ export const MOCK_RESUMES = [
               position: "Senior Backend Developer",
               date: "2020 - 2023",
               location: "Istanbul",
-              summary: "Led migration from monolith to containerized Kubernetes services, decreasing deployment times by 70%.",
-            },
-          ],
+              summary: "Led migration from monolith to containerized Kubernetes services, decreasing deployment times by 70%."
+            }
+          ]
         },
         skills: {
           id: "skills",
@@ -65,13 +61,13 @@ export const MOCK_RESUMES = [
           items: [
             { id: "sk-1", name: "TypeScript / Node.js", level: "Expert", keywords: ["TypeScript", "Node.js", "Bun", "ESM"] },
             { id: "sk-2", name: "Python", level: "Advanced", keywords: ["FastAPI", "Pydantic", "AsyncIO"] },
-            { id: "sk-3", name: "Databases & Cloud", level: "Advanced", keywords: ["PostgreSQL", "Redis", "Docker", "AWS"] },
-          ],
-        },
-      },
+            { id: "sk-3", name: "Databases & Cloud", level: "Advanced", keywords: ["PostgreSQL", "Redis", "Docker", "AWS"] }
+          ]
+        }
+      }
     },
     createdAt: "2026-03-01T10:00:00Z",
-    updatedAt: "2026-09-08T14:30:00Z",
+    updatedAt: "2026-09-08T14:30:00Z"
   },
   {
     id: "res-002",
@@ -88,7 +84,7 @@ export const MOCK_RESUMES = [
         phone: "+1 415 555 0199",
         location: "San Francisco, CA",
         website: "https://alexrivera.dev",
-        profiles: [{ network: "GitHub", username: "arivera", url: "https://github.com/arivera" }],
+        profiles: [{ network: "GitHub", username: "arivera", url: "https://github.com/arivera" }]
       },
       sections: {
         experience: {
@@ -104,14 +100,14 @@ export const MOCK_RESUMES = [
               position: "Frontend Lead",
               date: "2022 - Present",
               location: "San Francisco",
-              summary: "Built accessible, high-performance web applications using React, Next.js, and Tailwind CSS.",
-            },
-          ],
-        },
-      },
+              summary: "Built accessible, high-performance web applications using React, Next.js, and Tailwind CSS."
+            }
+          ]
+        }
+      }
     },
     createdAt: "2026-04-12T08:15:00Z",
-    updatedAt: "2026-08-20T11:00:00Z",
+    updatedAt: "2026-08-20T11:00:00Z"
   },
   {
     id: "res-003",
@@ -128,7 +124,7 @@ export const MOCK_RESUMES = [
         phone: "+44 20 7946 0912",
         location: "London, UK",
         website: "https://elenarostova.ai",
-        profiles: [{ network: "GitHub", username: "erostova", url: "https://github.com/erostova" }],
+        profiles: [{ network: "GitHub", username: "erostova", url: "https://github.com/erostova" }]
       },
       sections: {
         experience: {
@@ -144,18 +140,17 @@ export const MOCK_RESUMES = [
               position: "Research Scientist",
               date: "2021 - Present",
               location: "London",
-              summary: "Fine-tuning open-weights LLMs for domain-specific medical and legal document analysis.",
-            },
-          ],
-        },
-      },
+              summary: "Fine-tuning open-weights LLMs for domain-specific medical and legal document analysis."
+            }
+          ]
+        }
+      }
     },
     createdAt: "2026-05-18T16:45:00Z",
-    updatedAt: "2026-09-02T09:20:00Z",
-  },
+    updatedAt: "2026-09-02T09:20:00Z"
+  }
 ];
-
-export const MOCK_APPLICATIONS = [
+const MOCK_APPLICATIONS = [
   {
     id: "app-101",
     userId: "user-dev-1",
@@ -166,7 +161,7 @@ export const MOCK_APPLICATIONS = [
     summary: "System design round completed. High-throughput ledger discussion.",
     url: "https://stripe.com/jobs",
     createdAt: "2026-09-01T14:00:00Z",
-    updatedAt: "2026-09-07T18:00:00Z",
+    updatedAt: "2026-09-07T18:00:00Z"
   },
   {
     id: "app-102",
@@ -178,7 +173,7 @@ export const MOCK_APPLICATIONS = [
     summary: "Offer received! Negotiating start date and equity details.",
     url: "https://vercel.com/careers",
     createdAt: "2026-08-20T10:00:00Z",
-    updatedAt: "2026-09-05T12:00:00Z",
+    updatedAt: "2026-09-05T12:00:00Z"
   },
   {
     id: "app-103",
@@ -190,7 +185,7 @@ export const MOCK_APPLICATIONS = [
     summary: "Submitted application via referral.",
     url: "https://github.com/about/careers",
     createdAt: "2026-09-04T09:30:00Z",
-    updatedAt: "2026-09-04T09:30:00Z",
+    updatedAt: "2026-09-04T09:30:00Z"
   },
   {
     id: "app-104",
@@ -202,7 +197,7 @@ export const MOCK_APPLICATIONS = [
     summary: "Applied for remote position.",
     url: "https://supabase.com/careers",
     createdAt: "2026-09-06T15:10:00Z",
-    updatedAt: "2026-09-06T15:10:00Z",
+    updatedAt: "2026-09-06T15:10:00Z"
   },
   {
     id: "app-105",
@@ -214,44 +209,41 @@ export const MOCK_APPLICATIONS = [
     summary: "Position closed internally.",
     url: "https://anthropic.com/careers",
     createdAt: "2026-07-15T11:00:00Z",
-    updatedAt: "2026-08-01T16:00:00Z",
-  },
+    updatedAt: "2026-08-01T16:00:00Z"
+  }
 ];
-
-export const MOCK_STATS = {
+const MOCK_STATS = {
   users: { count: 38450 },
   stars: { stars: 19820 },
-  resumes: { count: 82400 },
+  resumes: { count: 82400 }
 };
-
-export const MOCK_FLAGS = {
+const MOCK_FLAGS = {
   isSignupsDisabled: false,
   isEmailAuthDisabled: false,
   isStorageQuotaExceeded: false,
   isAiAgentEnabled: true,
-  isPdfExportEnabled: true,
+  isPdfExportEnabled: true
 };
-
-export const MOCK_AI_PROVIDERS = [
+const MOCK_AI_PROVIDERS = [
   {
     id: "aip-001",
     userId: "user-dev-1",
     label: "OpenAI Production",
     model: "gpt-4o",
-    apiKey: "sk-proj-••••••••••••••••",
+    apiKey: "sk-proj-\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
     baseURL: "https://api.openai.com/v1",
     createdAt: "2026-06-01T10:00:00Z",
-    updatedAt: "2026-09-01T12:00:00Z",
+    updatedAt: "2026-09-01T12:00:00Z"
   },
   {
     id: "aip-002",
     userId: "user-dev-1",
     label: "Anthropic Claude",
     model: "claude-3-5-sonnet-20241022",
-    apiKey: "sk-ant-••••••••••••••••",
+    apiKey: "sk-ant-\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
     baseURL: "https://api.anthropic.com/v1",
     createdAt: "2026-07-10T14:00:00Z",
-    updatedAt: "2026-08-15T09:30:00Z",
+    updatedAt: "2026-08-15T09:30:00Z"
   },
   {
     id: "aip-003",
@@ -261,11 +253,10 @@ export const MOCK_AI_PROVIDERS = [
     apiKey: "ollama-local",
     baseURL: "http://localhost:11434/v1",
     createdAt: "2026-08-01T18:20:00Z",
-    updatedAt: "2026-09-05T16:45:00Z",
-  },
+    updatedAt: "2026-09-05T16:45:00Z"
+  }
 ];
-
-export const MOCK_AGENT_THREADS = [
+const MOCK_AGENT_THREADS = [
   {
     id: "th-001",
     userId: "user-dev-1",
@@ -276,8 +267,8 @@ export const MOCK_AGENT_THREADS = [
     updatedAt: "2026-09-08T10:15:00Z",
     messages: [
       { id: "msg-1", role: "user", content: "Optimize technical stack bullet points for Staff Engineer positions." },
-      { id: "msg-2", role: "assistant", content: "Analysis complete. Suggested highlighting p99 latency improvements, distributed tracing, and RFC authoring." },
-    ],
+      { id: "msg-2", role: "assistant", content: "Analysis complete. Suggested highlighting p99 latency improvements, distributed tracing, and RFC authoring." }
+    ]
   },
   {
     id: "th-002",
@@ -289,17 +280,12 @@ export const MOCK_AGENT_THREADS = [
     updatedAt: "2026-09-06T16:20:00Z",
     messages: [
       { id: "msg-3", role: "user", content: "Verify keyword match for PostgreSQL internals and cloud orchestration." },
-      { id: "msg-4", role: "assistant", content: "Found 94% match. Added Raft consensus, WAL replication, and multi-region failover recommendations." },
-    ],
-  },
+      { id: "msg-4", role: "assistant", content: "Found 94% match. Added Raft consensus, WAL replication, and multi-region failover recommendations." }
+    ]
+  }
 ];
-
-export const MOCK_AUTH_PROVIDERS = ["email", "github", "google", "oidc"];
-
-/**
- * Creates a minimal valid PDF byte sequence representing a sample resume document.
- */
-export function generateMockPdfBytes(title = "Reactive Resume Sample Document") {
+const MOCK_AUTH_PROVIDERS = ["email", "github", "google", "oidc"];
+function generateMockPdfBytes(title = "Reactive Resume Sample Document") {
   const content = `%PDF-1.4
 1 0 obj
 << /Type /Catalog /Pages 2 0 R >>
@@ -321,7 +307,7 @@ BT
 0 -30 Td
 (Generated via reactive-resume-api-client-js SDK in Sandbox Mode) Tj
 0 -20 Td
-(Date: ${new Date().toLocaleDateString()}) Tj
+(Date: ${(/* @__PURE__ */ new Date()).toLocaleDateString()}) Tj
 ET
 endstream
 endobj
@@ -341,60 +327,47 @@ trailer
 startxref
 495
 %%EOF`;
-
   return new TextEncoder().encode(content);
 }
-
-/**
- * Mock fetch factory for sandbox mode in the web demo.
- */
-export function createMockFetch() {
+function createMockFetch() {
   const resumes = JSON.parse(JSON.stringify(MOCK_RESUMES));
   const applications = JSON.parse(JSON.stringify(MOCK_APPLICATIONS));
   const aiProviders = JSON.parse(JSON.stringify(MOCK_AI_PROVIDERS));
   const agentThreads = JSON.parse(JSON.stringify(MOCK_AGENT_THREADS));
-
   return async function mockFetch(urlStr, init = {}) {
     const url = new URL(urlStr);
     const path = url.pathname;
     const method = (init.method || "GET").toUpperCase();
-
-    // Emulate realistic network latency
     await new Promise((res) => setTimeout(res, 120));
-
-    // 1. Resumes
     if (path === "/api/openapi/resumes" && method === "GET") {
       return new Response(JSON.stringify(resumes), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/resumes/") && path.endsWith("/pdf") && method === "GET") {
       const resumeId = path.split("/")[4];
       const match = resumes.find((r) => r.id === resumeId) || { name: "Resume Document" };
       const bytes = generateMockPdfBytes(match.name);
       return new Response(bytes, {
         status: 200,
-        headers: { "Content-Type": "application/pdf" },
+        headers: { "Content-Type": "application/pdf" }
       });
     }
-
     if (path.startsWith("/api/openapi/resumes/") && method === "GET") {
       const resumeId = path.split("/")[4];
       const match = resumes.find((r) => r.id === resumeId);
       if (match) {
         return new Response(JSON.stringify(match), {
           status: 200,
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json" }
         });
       }
       return new Response(JSON.stringify({ message: "Resume not found" }), {
         status: 404,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/resumes" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const newResume = {
@@ -406,18 +379,17 @@ export function createMockFetch() {
         locked: false,
         data: {
           basics: body.basics || {},
-          sections: body.sections || {},
+          sections: body.sections || {}
         },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString()
       };
       resumes.unshift(newResume);
       return new Response(JSON.stringify(newResume), {
         status: 201,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/resumes/import" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const imported = {
@@ -429,33 +401,29 @@ export function createMockFetch() {
         locked: false,
         data: {
           basics: body.basics || {},
-          sections: body.sections || {},
+          sections: body.sections || {}
         },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString()
       };
       resumes.unshift(imported);
       return new Response(JSON.stringify(imported), {
         status: 201,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/resumes/") && method === "DELETE") {
       const resumeId = path.split("/")[4];
       const index = resumes.findIndex((r) => r.id === resumeId);
       if (index !== -1) resumes.splice(index, 1);
       return new Response(null, { status: 204 });
     }
-
-    // 2. Applications
     if (path === "/api/openapi/applications" && method === "GET") {
       return new Response(JSON.stringify(applications), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/applications" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const newApp = {
@@ -464,74 +432,67 @@ export function createMockFetch() {
         company: body.company || "Unknown",
         position: body.position || "Position",
         stage: body.stage || "Applied",
-        date: body.date || new Date().toISOString(),
+        date: body.date || (/* @__PURE__ */ new Date()).toISOString(),
         summary: body.summary || "",
         url: body.url || "",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString()
       };
       applications.unshift(newApp);
       return new Response(JSON.stringify(newApp), {
         status: 201,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/applications/") && method === "DELETE") {
       const appId = path.split("/")[4];
       const idx = applications.findIndex((a) => a.id === appId);
       if (idx !== -1) applications.splice(idx, 1);
       return new Response(null, { status: 204 });
     }
-
     if (path === "/api/openapi/applications/stats" && method === "GET") {
       const stats = {
         total: applications.length,
         applied: applications.filter((a) => a.stage === "Applied").length,
         interviewing: applications.filter((a) => a.stage === "Interviewing").length,
         offered: applications.filter((a) => a.stage === "Offered").length,
-        rejected: applications.filter((a) => a.stage === "Rejected").length,
+        rejected: applications.filter((a) => a.stage === "Rejected").length
       };
       return new Response(JSON.stringify(stats), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
-    // 3. Global Statistics & Flags
     if (path === "/api/openapi/statistics/users") {
       return new Response(JSON.stringify(MOCK_STATS.users), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
     if (path === "/api/openapi/statistics/github/stars") {
       return new Response(JSON.stringify(MOCK_STATS.stars), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
     if (path === "/api/openapi/statistics/resumes") {
       return new Response(JSON.stringify(MOCK_STATS.resumes), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
     if (path === "/api/openapi/flags") {
       return new Response(JSON.stringify(MOCK_FLAGS), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
-    // 4. AI Providers
     if (path === "/api/openapi/ai-providers" && method === "GET") {
       return new Response(JSON.stringify(aiProviders), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/ai-providers" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const newProvider = {
@@ -539,33 +500,29 @@ export function createMockFetch() {
         userId: "user-dev-1",
         label: body.label || "Custom LLM Provider",
         model: body.model || "gpt-4o-mini",
-        apiKey: body.apiKey ? "••••••••" : "",
+        apiKey: body.apiKey ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : "",
         baseURL: body.baseURL || "https://api.openai.com/v1",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString()
       };
       aiProviders.unshift(newProvider);
       return new Response(JSON.stringify(newProvider), {
         status: 201,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/ai-providers/") && path.endsWith("/test") && method === "POST") {
       return new Response(JSON.stringify({ success: true, latencyMs: Math.floor(Math.random() * 60 + 50) }), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/ai-providers/") && method === "DELETE") {
       const pId = path.split("/")[4];
       const idx = aiProviders.findIndex((p) => p.id === pId);
       if (idx !== -1) aiProviders.splice(idx, 1);
       return new Response(null, { status: 204 });
     }
-
-    // 5. AI Resume Analysis & Chat
     if (path === "/api/openapi/ai/analyze-resume" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const target = resumes.find((r) => r.id === body.resumeId) || resumes[0];
@@ -579,40 +536,38 @@ export function createMockFetch() {
         strengths: [
           "Quantifiable business metrics (50k+ req/sec, 70% deployment speedup)",
           "High keyword density for TypeScript, Node.js, and Distributed Systems",
-          "Clean single-column structural hierarchy for maximum ATS parser compliance",
+          "Clean single-column structural hierarchy for maximum ATS parser compliance"
         ],
         recommendations: [
           "Include latency SLA percentiles (p99/p99.9) in the distributed systems project",
-          "Add mention of RFC design docs and cross-functional technical mentorship",
-        ],
+          "Add mention of RFC design docs and cross-functional technical mentorship"
+        ]
       };
       return new Response(JSON.stringify(analysis), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/ai/chat" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const prompt = body.prompt || body.message || "Improve summary";
       const reply = {
         role: "assistant",
-        content: `Optimized revision based on "${prompt}":\n\n"Architected high-throughput distributed microservices handling 50k+ requests/sec across AWS and Kubernetes. Reduced p99 latency by 35% and authored core developer SDKs adopted by 12+ engineering teams."`,
+        content: `Optimized revision based on "${prompt}":
+
+"Architected high-throughput distributed microservices handling 50k+ requests/sec across AWS and Kubernetes. Reduced p99 latency by 35% and authored core developer SDKs adopted by 12+ engineering teams."`
       };
       return new Response(JSON.stringify(reply), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
-    // 6. Autonomous Agent Threads
     if (path === "/api/openapi/agent/threads" && method === "GET") {
       return new Response(JSON.stringify(agentThreads), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/agent/threads" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const newThread = {
@@ -621,94 +576,97 @@ export function createMockFetch() {
         title: body.title || "Resume Keyword Optimization",
         sourceResumeId: body.sourceResumeId || (resumes[0] ? resumes[0].id : "res-001"),
         status: "active",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
         messages: [
           {
             id: `msg-${Date.now()}`,
             role: "assistant",
-            content: "Agent session initialized. Ready to autonomously audit, format, and align resume sections.",
-          },
-        ],
+            content: "Agent session initialized. Ready to autonomously audit, format, and align resume sections."
+          }
+        ]
       };
       agentThreads.unshift(newThread);
       return new Response(JSON.stringify(newThread), {
         status: 201,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/agent/messages/send" && method === "POST") {
       const body = JSON.parse(init.body || "{}");
       const thread = agentThreads.find((t) => t.id === body.threadId);
       const userMsg = {
         id: `msg-${Date.now()}`,
         role: "user",
-        content: typeof body.message === "string" ? body.message : JSON.stringify(body.message),
+        content: typeof body.message === "string" ? body.message : JSON.stringify(body.message)
       };
       const agentMsg = {
         id: `msg-${Date.now() + 1}`,
         role: "assistant",
-        content: `Task executed: Identified 3 keyword opportunities for ATS match. Updated skills section draft with highest relevance.`,
+        content: `Task executed: Identified 3 keyword opportunities for ATS match. Updated skills section draft with highest relevance.`
       };
       if (thread) {
         thread.messages = thread.messages || [];
         thread.messages.push(userMsg, agentMsg);
-        thread.updatedAt = new Date().toISOString();
+        thread.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
       }
       return new Response(JSON.stringify(agentMsg), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/agent/threads/") && path.endsWith("/archive") && method === "POST") {
       const tId = path.split("/")[4];
       const thread = agentThreads.find((t) => t.id === tId);
       if (thread) thread.status = "archived";
       return new Response(JSON.stringify({ success: true }), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path.startsWith("/api/openapi/agent/threads/") && method === "DELETE") {
       const tId = path.split("/")[4];
       const idx = agentThreads.findIndex((t) => t.id === tId);
       if (idx !== -1) agentThreads.splice(idx, 1);
       return new Response(null, { status: 204 });
     }
-
-    // 7. Authentication & Account
     if (path === "/api/openapi/auth/providers" && method === "GET") {
       return new Response(JSON.stringify(MOCK_AUTH_PROVIDERS), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
     if (path === "/api/openapi/auth/account/export" && method === "GET") {
       const exportData = {
         id: "usr_998124",
-        name: "Ata Can Yaymacı",
+        name: "Ata Can Yaymac\u0131",
         email: "ata@example.com",
         username: "atacan",
         provider: "github",
         authProvidersEnabled: MOCK_AUTH_PROVIDERS,
         totalResumes: resumes.length,
         totalApplications: applications.length,
-        exportTimestamp: new Date().toISOString(),
+        exportTimestamp: (/* @__PURE__ */ new Date()).toISOString()
       };
       return new Response(JSON.stringify(exportData), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" }
       });
     }
-
-    // Default fallback
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" }
     });
   };
 }
+export {
+  MOCK_AGENT_THREADS,
+  MOCK_AI_PROVIDERS,
+  MOCK_APPLICATIONS,
+  MOCK_AUTH_PROVIDERS,
+  MOCK_FLAGS,
+  MOCK_RESUMES,
+  MOCK_STATS,
+  createMockFetch,
+  generateMockPdfBytes
+};

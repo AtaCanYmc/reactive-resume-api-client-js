@@ -50,11 +50,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "build:demo": "npm run build && mkdir -p demo/web/vendor && cp dist/index.js demo/web/vendor/reactive-resume-api-client.js && cp dist/index.js.map demo/web/vendor/index.js.map",
+    "build:demo:ts": "esbuild demo/backend/server.ts demo/backend/data.ts demo/web/server.ts --format=esm --platform=node --target=node22 --outbase=demo --outdir=demo && esbuild demo/web/app.ts demo/web/i18n.ts demo/web/mock-data.ts --format=esm --platform=browser --target=es2022 --outbase=demo --outdir=demo",
+    "build:demo": "npm run build && npm run build:demo:ts && mkdir -p demo/web/vendor && cp dist/index.js demo/web/vendor/reactive-resume-api-client.js && cp dist/index.js.map demo/web/vendor/index.js.map",
     "preview:demo": "npm run build:demo && node demo/backend/server.js",
-    "demo": "node demo/backend/server.js",
-    "demo:backend": "node demo/backend/server.js",
-    "start": "node demo/backend/server.js",
+    "demo": "npm run build:demo && node demo/backend/server.js",
+    "demo:backend": "npm run build:demo && node demo/backend/server.js",
+    "start": "npm run build:demo && node demo/backend/server.js",
     "docker:build": "docker compose build",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
@@ -62,9 +63,12 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
-    "express": "^5.2.1",
+    "esbuild": "^0.27.7",
     "tsup": "^8.5.1",
     "typescript": "~5.9.3",
     "vitest": "^5.0.0"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
   }
 }

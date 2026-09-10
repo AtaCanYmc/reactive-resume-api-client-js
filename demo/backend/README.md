@@ -1,12 +1,12 @@
 # Reactive Resume Demo Backend
 
-A standalone, zero-dependency Node.js mock API and proxy backend server designed for pair-testing and demonstrating the **`reactive-resume-api-client-js`** SDK.
+A standalone Node.js mock API and proxy backend server designed for pair-testing and demonstrating the **`reactive-resume-api-client-js`** SDK.
 
 ---
 
 ## Highlights
 
-- **Zero External Dependencies**: Built with native Node.js standard libraries (`node:http`, `node:fs`, `node:path`, `node:crypto`).
+- **TypeScript Demo Sources**: Demo backend/web sources live under `demo/**/*.ts` and are transpiled to runnable `.js` files during `npm run build:demo`.
 - **Complete Reactive Resume OpenAPI Coverage**: Implements all SDK endpoints with in-memory persistence and realistic developer data.
 - **Built-in CORS Engine**: Automatic preflight handling (`OPTIONS 204`) and `Access-Control-Allow-Origin: *` headers for all browser requests.
 - **Transparent Reverse Proxy**: Bypasses Cloudflare / browser CORS restrictions when forwarding to live instances via `/proxy?url=...`.
@@ -42,11 +42,11 @@ npm run demo:backend
 # Or via npm start
 npm start
 
-# Or directly with node
-node demo/backend/server.js
+# Or directly with node (after demo build)
+npm run build:demo && node demo/backend/server.js
 ```
 
-The server starts on port `3000` (configurable via `PORT=3001 node demo/backend/server.js` or `PORT=3001 docker compose up`).
+The server starts on port `3000` (configurable via `PORT=3000 npm run build:demo && node demo/backend/server.js` or `PORT=3001 docker compose up`).
 
 ### 2. Access Web Demo & API
 - **Web Demo Interface**: [http://localhost:3000](http://localhost:3000)
