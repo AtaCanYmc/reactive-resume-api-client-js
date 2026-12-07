@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="docTitle">Reactive Resume SDK — Interactive Workbench</title>
+  
+  <!-- Hallmark Typography: Space Grotesk (display), Inter (body), JetBrains Mono (code/mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231947e5'/><text x='50%' y='68%' font-family='monospace' font-weight='bold' font-size='56' fill='white' text-anchor='middle'>Rx</text></svg>" />
+</head>
+<body>
+
+  <!-- Technical Workbench Header (N8 archetype) -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="brand" aria-label="Reactive Resume SDK Workbench Home">
+        <span class="brand-glyph" aria-hidden="true">Rx</span>
+        <div class="brand-copy">
+          <span class="brand-title">reactive-resume-api-client-js</span>
+          <span class="brand-tag" data-i18n="brandTag">SDK WORKBENCH</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div id="modeBadge" class="mode-badge sandbox" role="status" aria-live="polite">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="modeText" data-i18n="sandboxBadge">Sandbox Mode (Mock Data)</span>
+        </div>
+
+        <button id="openSettingsModalBtn" class="btn btn-sm btn-ghost" title="Workbench Settings (⌘,)" aria-label="Open Workbench Settings" data-i18n="settingsBtn" data-i18n-title="settingsBtnTooltip">
+          Settings
+        </button>
+
+        <nav class="external-links" aria-label="External Repositories">
+          <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+            GitHub
+          </a>
+          <a href="https://www.npmjs.com/package/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+            npm
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- CORS Warning Banner -->
+    <aside id="corsWarningBanner" class="cors-banner" role="alert" style="display: none;">
+      <div class="cors-banner-content">
+        <span class="cors-banner-icon" aria-hidden="true">⚠️</span>
+        <span id="corsBannerText" data-i18n="corsBannerTitle">Browser CORS Restriction: rxresu.me does not allow direct cross-origin browser requests. Run 'npm start' in terminal for the local proxy (http://localhost:3000), or switch to Offline Sandbox Mode.</span>
+      </div>
+      <div class="cors-banner-actions">
+        <button id="corsSwitchToSandboxBtn" class="btn btn-sm btn-primary" data-i18n="corsBannerAction">Switch to Sandbox</button>
+        <button id="corsDismissBannerBtn" class="btn btn-sm btn-ghost" data-i18n="corsBannerDismiss">Dismiss</button>
+      </div>
+    </aside>
+
+    <!-- Client Configuration Card -->
+    <section class="config-card" aria-labelledby="config-heading">
+      <div class="config-topbar">
+        <h2 id="config-heading" class="config-title" data-i18n="configHeading">Client Connection</h2>
+        <div class="config-topbar-actions">
+          <div class="target-presets" role="group" aria-label="Backend Target Presets">
+            <button type="button" id="presetLocalBackendBtn" class="btn btn-xs btn-outline active" data-i18n="presetLocalBackend">Demo Backend (Local)</button>
+            <button type="button" id="presetCloudBtn" class="btn btn-xs btn-ghost" data-i18n="presetCloud">Cloud (rxresu.me)</button>
+          </div>
+          <label class="sandbox-switch">
+            <input type="checkbox" id="sandboxToggle" />
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-label" data-i18n="sandboxToggle">Offline Sandbox Mode</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="config-form">
+        <div class="form-group flex-1">
+          <div class="label-row">
+            <label for="baseUrlInput" class="field-label" data-i18n="baseUrlLabel">API Base URL</label>
+            <a href="https://rxresu.me" target="_blank" rel="noopener noreferrer" class="helper-link" id="openInstanceLink" title="Open API Base URL in new tab" data-i18n="openInstanceLink" data-i18n-title="openInstanceLinkTooltip">Open &nearr;</a>
+          </div>
+          <input type="text" id="baseUrlInput" class="input input-mono" value="http://localhost:3000" placeholder="http://localhost:3000 or custom instance" data-i18n-placeholder="baseUrlPlaceholder" spellcheck="false" />
+        </div>
+
+        <div class="form-group flex-1">
+          <div class="label-row">
+            <label for="apiKeyInput" class="field-label"><span data-i18n="apiKeyLabel">API Key / Bearer Token</span> <span class="field-hint" data-i18n="apiKeyHint">(optional in sandbox)</span></label>
+            <a href="https://rxresu.me/dashboard/settings/api-keys" target="_blank" rel="noopener noreferrer" class="helper-link" id="getKeyLink" title="Open Reactive Resume API Keys Settings" data-i18n="getKeyLink" data-i18n-title="getKeyLinkTooltip">Get API Key &nearr;</a>
+          </div>
+          <input type="password" id="apiKeyInput" class="input input-mono" placeholder="Enter x-api-key or Bearer token" data-i18n-placeholder="apiKeyPlaceholder" autocomplete="off" />
+        </div>
+
+        <div class="form-group action-group">
+          <button id="applyConfigBtn" class="btn btn-primary" data-i18n="connectBtn">Connect Client</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmented Navigation Tabs (Disciplined typography, zero AI emojis) -->
+    <nav class="tabs" role="tablist" aria-label="Workbench Sections">
+      <button class="tab-btn active" data-tab="resumesTab" role="tab" aria-selected="true" aria-controls="resumesTab">
+        <span data-i18n="tabResumes">Resumes</span> <span id="resumesTabCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" data-tab="applicationsTab" role="tab" aria-selected="false" aria-controls="applicationsTab">
+        <span data-i18n="tabApps">Job Applications</span> <span id="appsTabCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" data-tab="aiProvidersTab" role="tab" aria-selected="false" aria-controls="aiProvidersTab">
+        <span data-i18n="tabAiProviders">AI Providers</span> <span id="aiProvidersTabCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" data-tab="aiTab" role="tab" aria-selected="false" aria-controls="aiTab">
+        <span data-i18n="tabAiAssistant">AI & Agent Studio</span>
+      </button>
+      <button class="tab-btn" data-tab="statsTab" role="tab" aria-selected="false" aria-controls="statsTab">
+        <span data-i18n="tabTelemetry">Telemetry & Auth</span>
+      </button>
+      <button class="tab-btn" data-tab="codeTab" role="tab" aria-selected="false" aria-controls="codeTab">
+        <span data-i18n="tabPlayground">Code Playground</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: RESUMES -->
+    <section id="resumesTab" class="tab-content active" role="tabpanel" aria-labelledby="resumesTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="resumesTitle">Resumes Management</h2>
+          <p class="section-subtitle"><span data-i18n="resumesSubtitle">List, inspect, and compile resumes to PDF via</span> <code>client.resumes</code></p>
+        </div>
+        <div class="section-actions">
+          <button id="refreshResumesBtn" class="btn btn-secondary" data-i18n="refreshBtn">Refresh</button>
+          <button id="openCreateResumeModalBtn" class="btn btn-primary" data-i18n="createResumeBtn">+ Create Resume</button>
+        </div>
+      </div>
+
+      <div id="resumesList" class="resumes-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 2: APPLICATIONS -->
+    <section id="applicationsTab" class="tab-content" role="tabpanel" aria-labelledby="applicationsTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="appsTitle">Job Applications Tracker</h2>
+          <p class="section-subtitle"><span data-i18n="appsSubtitle">Track hiring pipeline stages and notes via</span> <code>client.applications</code></p>
+        </div>
+        <div class="section-actions">
+          <button id="refreshAppsBtn" class="btn btn-secondary" data-i18n="refreshBtn">Refresh</button>
+          <button id="openCreateAppModalBtn" class="btn btn-primary" data-i18n="createAppBtn">+ Log Application</button>
+        </div>
+      </div>
+
+      <div class="kanban-board">
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-name" data-i18n="stageApplied">Applied</span>
+            <span id="countApplied" class="kanban-count">0</span>
+          </div>
+          <div id="colApplied" class="kanban-col-content"></div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-name" data-i18n="stageInterviewing">Interviewing</span>
+            <span id="countInterviewing" class="kanban-count">0</span>
+          </div>
+          <div id="colInterviewing" class="kanban-col-content"></div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-name" data-i18n="stageOffered">Offered</span>
+            <span id="countOffered" class="kanban-count">0</span>
+          </div>
+          <div id="colOffered" class="kanban-col-content"></div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-name" data-i18n="stageRejected">Rejected</span>
+            <span id="countRejected" class="kanban-count">0</span>
+          </div>
+          <div id="colRejected" class="kanban-col-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI PROVIDERS -->
+    <section id="aiProvidersTab" class="tab-content" role="tabpanel" aria-labelledby="aiProvidersTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="aiProvidersTitle">AI Providers Management</h2>
+          <p class="section-subtitle"><span data-i18n="aiProvidersSubtitle">Configure and test LLM inference providers via</span> <code>client.aiProviders</code></p>
+        </div>
+        <div class="section-actions">
+          <button id="refreshAiProvidersBtn" class="btn btn-secondary" data-i18n="refreshBtn">Refresh</button>
+          <button id="openCreateAiProviderModalBtn" class="btn btn-primary" data-i18n="createAiProviderBtn">+ Add Provider</button>
+        </div>
+      </div>
+
+      <div id="aiProvidersList" class="resumes-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 4: AI & AGENT STUDIO -->
+    <section id="aiTab" class="tab-content" role="tabpanel" aria-labelledby="aiTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="aiTitle">AI Document Analysis & Agent Sessions</h2>
+          <p class="section-subtitle"><span data-i18n="aiSubtitle">Interactive document parsing, resume analysis, and autonomous threads via</span> <code>client.ai & client.agent</code></p>
+        </div>
+      </div>
+
+      <div class="ai-studio-grid">
+        <!-- Left: Resume AI Analysis & Chat -->
+        <div class="ai-studio-panel">
+          <div class="panel-header">
+            <h3 class="panel-title" data-i18n="aiAnalyzerTitle">AI Resume Analyzer (client.ai)</h3>
+          </div>
+          <div class="ai-controls-row">
+            <div class="form-group flex-1">
+              <label class="field-label" data-i18n="targetResumeLabel">Target Resume:</label>
+              <select id="aiTargetResumeSelect" class="input input-mono">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <button id="runAiAnalyzeBtn" class="btn btn-primary" data-i18n="aiAnalyzeBtn">Analyze Resume</button>
+          </div>
+
+          <div id="aiAnalysisResults" class="ai-analysis-box">
+            <div class="empty-state"><span data-i18n="aiAnalyzePrompt">Select a resume and click "Analyze Resume" to trigger</span> <code>client.ai.analyzeResume()</code></div>
+          </div>
+
+          <div class="ai-chat-section">
+            <h4 class="ai-chat-heading" data-i18n="aiChatHeading">Interactive Resume AI Assistant (client.ai.chat)</h4>
+            <div id="aiChatHistory" class="ai-chat-history">
+              <div class="chat-msg assistant">
+                <span class="chat-role" data-i18n="chatRoleAssistant">AI</span>
+                <span data-i18n="aiChatWelcome">Hello! Ask me to rephrase, highlight quantifiable impact, or tune tone for any section of your resume.</span>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="aiChatInput" class="input flex-1" placeholder="e.g. Optimize technical stack for Staff Engineer roles..." data-i18n-placeholder="aiChatPlaceholder" />
+              <button id="sendAiChatBtn" class="btn btn-secondary" data-i18n="aiChatBtn">Ask AI</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Autonomous Agent Threads -->
+        <div class="ai-studio-panel">
+          <div class="panel-header">
+            <h3 class="panel-title" data-i18n="agentSessionsTitle">Autonomous Agent Sessions (client.agent)</h3>
+            <button id="newAgentThreadBtn" class="btn btn-sm btn-primary" data-i18n="newThreadBtn">+ New Thread</button>
+          </div>
+
+          <div id="agentThreadsList" class="agent-threads-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STATISTICS & FLAGS -->
+    <section id="statsTab" class="tab-content" role="tabpanel" aria-labelledby="statsTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="telemetryTitle">Platform Statistics & Feature Flags</h2>
+          <p class="section-subtitle" data-i18n="telemetrySubtitle">Global server metrics via client.statistics and feature flags via client.flags</p>
+        </div>
+        <button id="refreshStatsBtn" class="btn btn-secondary" data-i18n="refreshTelemetryBtn">Refresh Telemetry</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statUsersLabel">TOTAL PLATFORM USERS</span>
+          <span id="statUsersCount" class="stat-value">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statStarsLabel">GITHUB STARS</span>
+          <span id="statGithubStars" class="stat-value">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statResumesLabel">RESUMES COMPILED</span>
+          <span id="statResumesCount" class="stat-value">—</span>
+        </div>
+      </div>
+
+      <div class="code-inspector">
+        <div class="code-header">
+          <span class="code-title" data-i18n="flagsBlockTitle">Server Feature Flags (client.flags.list())</span>
+        </div>
+        <pre id="flagsJsonBlock" class="code-block" data-i18n="flagsLoading">Loading feature flags...</pre>
+      </div>
+
+      <div class="code-inspector" style="margin-top: var(--space-md);">
+        <div class="code-header">
+          <span class="code-title" data-i18n="authSectionTitle">Authentication Service (client.auth)</span>
+          <button id="exportAccountBtn" class="btn btn-sm btn-ghost" data-i18n="exportAccountBtn">Export Account Data</button>
+        </div>
+        <div style="padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-graphite-rule); display: flex; align-items: center; gap: var(--space-sm); font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-graphite-muted);">
+          <span data-i18n="activeAuthProvidersLabel">Active Auth Providers:</span>
+          <span id="authProvidersChips" style="display: flex; gap: 6px;" data-i18n="authProvidersLoading">Loading...</span>
+        </div>
+        <pre id="authExportBlock" class="code-block" data-i18n="authExportPrompt">// Click "Export Account Data" above to test client.auth.exportAccount()</pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: CODE PLAYGROUND -->
+    <section id="codeTab" class="tab-content" role="tabpanel" aria-labelledby="codeTab">
+      <div class="section-header">
+        <div class="section-meta">
+          <h2 class="section-title" data-i18n="playgroundTitle">Live Code Playground</h2>
+          <p class="section-subtitle" data-i18n="playgroundSubtitle">Real-time TypeScript execution log for operations run against the active client</p>
+        </div>
+      </div>
+
+      <div class="code-inspector">
+        <div class="code-header">
+          <div class="code-file-meta">
+            <span class="code-dot"></span>
+            <span class="code-title">reactive-resume-execution.ts</span>
+          </div>
+          <button id="copyCodeBtn" class="btn btn-sm btn-ghost" data-i18n="copyCodeBtn">Copy Snippet</button>
+        </div>
+        <pre id="lastExecutedCode" class="code-block">// Initialize client
+const client = new RxResumeClient({
+  baseUrl: "https://rxresu.me",
+  apiKey: "your_api_key",
+});
+
+// Fetch resumes
+const resumes = await client.resumes.list();</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Create Resume Modal -->
+  <div id="createResumeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createResumeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="createResumeTitle" class="modal-title" data-i18n="createResumeModalTitle">Create / Import Resume</h3>
+        <button class="btn-icon closeModalBtn" aria-label="Close dialog" data-i18n-aria-label="closeDialogAria">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newResumeTitle" class="field-label" data-i18n="labelResumeTitle">Resume Title</label>
+          <input type="text" id="newResumeTitle" class="input" placeholder="e.g. Ata Can Yaymacı - Backend Lead" data-i18n-placeholder="placeholderResumeTitle" />
+        </div>
+        <div class="form-group">
+          <label for="newResumeSlug" class="field-label" data-i18n="labelResumeSlug">Custom Slug (optional)</label>
+          <input type="text" id="newResumeSlug" class="input input-mono" placeholder="e.g. backend-lead" data-i18n-placeholder="placeholderResumeSlug" />
+        </div>
+        <div class="form-group">
+          <label for="newResumeHeadline" class="field-label" data-i18n="labelResumeHeadline">Professional Headline</label>
+          <input type="text" id="newResumeHeadline" class="input" placeholder="e.g. Senior Software Architect" data-i18n-placeholder="placeholderResumeHeadline" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary closeModalBtn" data-i18n="cancelBtn">Cancel</button>
+        <button id="submitCreateResumeBtn" class="btn btn-primary" data-i18n="submitResumeBtn">Create Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Application Modal -->
+  <div id="createAppModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createAppTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="createAppTitle" class="modal-title" data-i18n="createAppModalTitle">Log Job Application</h3>
+        <button class="btn-icon closeModalBtn" aria-label="Close dialog" data-i18n-aria-label="closeDialogAria">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newAppCompany" class="field-label" data-i18n="labelCompany">Company Name</label>
+          <input type="text" id="newAppCompany" class="input" placeholder="e.g. Stripe, Supabase, Vercel" data-i18n-placeholder="placeholderCompany" />
+        </div>
+        <div class="form-group">
+          <label for="newAppPosition" class="field-label" data-i18n="labelPosition">Position / Role</label>
+          <input type="text" id="newAppPosition" class="input" placeholder="e.g. Staff Infrastructure Engineer" data-i18n-placeholder="placeholderPosition" />
+        </div>
+        <div class="form-group">
+          <label for="newAppStage" class="field-label" data-i18n="labelStage">Pipeline Stage</label>
+          <select id="newAppStage" class="input select-input">
+            <option value="Applied" data-i18n="stageApplied">Applied</option>
+            <option value="Interviewing" data-i18n="stageInterviewing">Interviewing</option>
+            <option value="Offered" data-i18n="stageOffered">Offered</option>
+            <option value="Rejected" data-i18n="stageRejected">Rejected</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newAppSummary" class="field-label" data-i18n="labelSummary">Summary / Notes</label>
+          <input type="text" id="newAppSummary" class="input" placeholder="e.g. First round technical screen scheduled" data-i18n-placeholder="placeholderSummary" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary closeModalBtn" data-i18n="cancelBtn">Cancel</button>
+        <button id="submitCreateAppBtn" class="btn btn-primary" data-i18n="submitAppBtn">Log Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create AI Provider Modal -->
+  <div id="createAiProviderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createAiProviderTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="createAiProviderTitle" class="modal-title" data-i18n="createAiProviderModalTitle">+ Add AI Provider</h3>
+        <button class="btn-icon closeModalBtn" aria-label="Close dialog" data-i18n-aria-label="closeDialogAria">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newProviderLabel" class="field-label" data-i18n="labelProviderLabel">Provider Label</label>
+          <input type="text" id="newProviderLabel" class="input" placeholder="e.g. Production OpenAI or Local Ollama" data-i18n-placeholder="placeholderProviderLabel" />
+        </div>
+        <div class="form-group">
+          <label for="newProviderModel" class="field-label" data-i18n="labelProviderModel">Model Identifier</label>
+          <input type="text" id="newProviderModel" class="input input-mono" placeholder="e.g. gpt-4o, claude-3-5-sonnet, llama3:8b" data-i18n-placeholder="placeholderProviderModel" />
+        </div>
+        <div class="form-group">
+          <label for="newProviderApiKey" class="field-label" data-i18n="labelProviderApiKey">API Key</label>
+          <input type="password" id="newProviderApiKey" class="input input-mono" placeholder="Enter provider API key (optional for local Ollama)" data-i18n-placeholder="placeholderProviderApiKey" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="newProviderBaseUrl" class="field-label" data-i18n="labelProviderBaseUrl">Base URL (optional)</label>
+          <input type="text" id="newProviderBaseUrl" class="input input-mono" placeholder="https://api.openai.com/v1 or http://localhost:11434/v1" data-i18n-placeholder="placeholderProviderBaseUrl" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary closeModalBtn" data-i18n="cancelBtn">Cancel</button>
+        <button id="submitCreateAiProviderBtn" class="btn btn-primary" data-i18n="saveProviderBtn">Save Provider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdfModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <h3 id="pdfModalTitle" class="modal-title" data-i18n="pdfModalTitle">Compiled Resume PDF</h3>
+        <button class="btn-icon closeModalBtn" aria-label="Close dialog" data-i18n-aria-label="closeDialogAria">✕</button>
+      </div>
+      <div class="modal-body modal-preview-body">
+        <iframe id="pdfFrame" class="pdf-frame" title="PDF Preview Frame" data-i18n-title="pdfPreviewFrameTitle"></iframe>
+      </div>
+      <div class="modal-footer">
+        <a id="pdfDownloadLink" class="btn btn-primary" download="resume.pdf" data-i18n="downloadPdf">Download PDF</a>
+        <button class="btn btn-secondary closeModalBtn" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle" class="modal-title" data-i18n="settingsModalTitle">Workbench Settings</h3>
+        <button class="btn-icon closeModalBtn" aria-label="Close dialog" data-i18n-aria-label="closeDialogAria">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="themeSectionTitle">Appearance & Theme</label>
+          <p class="setting-desc" data-i18n="themeSectionDesc">Select color theme or synchronize dynamically with your operating system.</p>
+          <div class="theme-options">
+            <label class="theme-option">
+              <input type="radio" name="themeSelect" value="system" checked />
+              <div class="theme-card">
+                <span class="theme-title" data-i18n="themeSystem">System</span>
+                <span class="theme-meta" data-i18n="themeSystemMeta">Auto OS</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="themeSelect" value="light" />
+              <div class="theme-card">
+                <span class="theme-title" data-i18n="themeLight">Light</span>
+                <span class="theme-meta" data-i18n="themeLightMeta">High Contrast</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="themeSelect" value="dark" />
+              <div class="theme-card">
+                <span class="theme-title" data-i18n="themeDark">Dark</span>
+                <span class="theme-meta" data-i18n="themeDarkMeta">Developer Calm</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="langSectionTitle">Language & Localization</label>
+          <p class="setting-desc" data-i18n="langSectionDesc">Select your preferred display language for the workbench interface.</p>
+          <div class="lang-options">
+            <label class="theme-option">
+              <input type="radio" name="langSelect" value="en" checked />
+              <div class="theme-card">
+                <span class="theme-title">English</span>
+                <span class="theme-meta">EN</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="langSelect" value="tr" />
+              <div class="theme-card">
+                <span class="theme-title">Türkçe</span>
+                <span class="theme-meta">TR</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="langSelect" value="de" />
+              <div class="theme-card">
+                <span class="theme-title">Deutsch</span>
+                <span class="theme-meta">DE</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="langSelect" value="fr" />
+              <div class="theme-card">
+                <span class="theme-title">Français</span>
+                <span class="theme-meta">FR</span>
+              </div>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="langSelect" value="es" />
+              <div class="theme-card">
+                <span class="theme-title">Español</span>
+                <span class="theme-meta">ES</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary closeModalBtn" data-i18n="doneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer (Ft2 Inline Single Line Archetype) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="footer-copy">
+        <span class="footer-mark">reactive-resume-api-client-js</span>
+        <span class="footer-divider" aria-hidden="true">/</span>
+        <span data-i18n="footerSub">Unofficial SDK for Reactive Resume v4</span>
+        <span class="footer-divider" aria-hidden="true">/</span>
+        <span>MIT License &copy; 2026 Ata Can Yaymacı</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- App script as ES Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
