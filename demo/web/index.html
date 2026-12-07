@@ -178,11 +178,18 @@
 <body>
   <div class="landing-wrap">
     <nav class="landing-nav" aria-label="Primary Navigation">
-      <a class="landing-brand" href="index.html" style="display: inline-flex; align-items: center; gap: 0.6rem;">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="28" height="28" rx="7" fill="var(--color-accent)" />
-          <path d="M8 9.5H15.5C17.433 9.5 19 11.067 19 13C19 14.933 17.433 16.5 15.5 16.5H11V20.5H8V9.5Z" fill="#ffffff" />
-          <circle cx="18.5" cy="19" r="2.25" fill="#ffffff" />
+      <a class="landing-brand" href="index.html" style="display: inline-flex; align-items: center; gap: 0.65rem;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="rx-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="4" fill="url(#rx-grad)" />
+          <rect x="1" y="1" width="30" height="30" rx="3" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" />
+          <path d="M9 9H17.5C19.9853 9 22 11.0147 22 13.5C22 15.9853 19.9853 18 17.5 18H12.5V23H9V9Z" fill="#ffffff" />
+          <path d="M16.5 18L22.5 23H18.5L13.5 18H16.5Z" fill="#dbeafe" />
         </svg>
         <span>reactive-resume-api-client-js</span>
       </a>
