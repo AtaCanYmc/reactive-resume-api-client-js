@@ -7,8 +7,11 @@
 [![npm version](https://img.shields.io/npm/v/reactive-resume-api-client-js.svg)](https://www.npmjs.com/package/reactive-resume-api-client-js)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/types-TypeScript-blue.svg)](https://www.typescriptlang.org/)
+[![Homebrew](https://img.shields.io/badge/homebrew-rxresume--js-orange.svg)](https://github.com/AtaCanYmc/homebrew-tap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/deploy-pages.yml)
+[![Release](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/release-please.yml/badge.svg)](https://github.com/AtaCanYmc/reactive-resume-api-client-js/actions/workflows/release-please.yml)
 
 TypeScript and JavaScript SDK, CLI (`rxresume`), and MCP server for **Reactive Resume v6.1.1**.
 
@@ -205,7 +208,7 @@ const counts = await client.documents.getCounts();
 
 ## Interactive Web Demo
 
-An interactive browser-based dashboard is included under [`demo/web/`](demo/web). Run it locally with:
+An interactive browser-based dashboard and landing page are included under [`demo/web/`](demo/web) ([`landing.html`](demo/web/landing.html) and [`index.html`](demo/web/index.html)). Run it locally with:
 
 ```bash
 npm run preview:demo
