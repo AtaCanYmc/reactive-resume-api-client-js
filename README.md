@@ -81,6 +81,12 @@ bun add reactive-resume-api-client-js
 npm install @atacanymc/reactive-resume-api-client-js --registry=https://npm.pkg.github.com
 ```
 
+### Agent Skill
+
+```bash
+npx skills add AtaCanYmc/reactive-resume-api-client-js
+```
+
 ---
 
 ## Quick Start (SDK)
