@@ -4,6 +4,8 @@
 
 # reactive-resume-api-client-js
 
+[English](README.md) | [Türkçe](docs/translations/README.tr.md)
+
 [![npm version](https://img.shields.io/npm/v/reactive-resume-api-client-js.svg)](https://www.npmjs.com/package/reactive-resume-api-client-js)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/types-TypeScript-blue.svg)](https://www.typescriptlang.org/)
