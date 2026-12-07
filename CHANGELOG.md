@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.3.0...reactive-resume-api-client-js-v1.4.0) (2026-12-07)
+
+
+### Features
+
+* add interactive setup wizard for CLI, MCP, and Makefile ([754ce3b](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/754ce3b5b7c04aeafc4224d13e11828bdb990094))
+
+
+### Bug Fixes
+
+* **skill:** harden credential handling and safety guardrails for Snyk audit ([f0d2567](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/f0d256759228196000c6c8ab0fc80b8c6de6e18c))
+
 ## [1.3.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.2.0...reactive-resume-api-client-js-v1.3.0) (2026-12-07)
 
 
