@@ -1,0 +1,13 @@
+# reactive-resume-api-client-js
+
+> TypeScript/JavaScript SDK, `rxresume` CLI, and MCP server for Reactive Resume v6.1.1.
+
+## Install
+- npm: `npm install reactive-resume-api-client-js`
+- Homebrew: `brew install AtaCanYmc/tap/rxresume-js`
+
+## Key Capabilities
+- 14 API modules: system, resumes, coverLetters, documents, customDomain, applications, files, career, auth, statistics, agent, aiProviders, ai, flags
+- Built-in CLI (`rxresume`) and JSON-RPC 2.0 MCP stdio server (`rxresume mcp`)
+- JSON Resume interoperability (`validateJsonResume`, `toJsonResume`, `fromJsonResume`)
+- Offline testing (`MockRxResumeClient`)

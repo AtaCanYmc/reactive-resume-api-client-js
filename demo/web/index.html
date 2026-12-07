@@ -4,6 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>reactive-resume-api-client-js — TypeScript SDK, CLI &amp; MCP Server</title>
+  <meta name="description" content="Unofficial type-safe TypeScript/JavaScript SDK, rxresume CLI, and MCP server for Reactive Resume v6.1.1. Zero runtime dependencies, ESM/CJS, JSON Resume interop." />
+  <link rel="canonical" href="https://atacanymc.github.io/reactive-resume-api-client-js/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="reactive-resume-api-client-js — TypeScript SDK, CLI &amp; MCP Server" />
+  <meta property="og:description" content="Type-safe SDK, CLI, and MCP server for Reactive Resume v6.1.1 with 14 API modules, JSON Resume interop, and offline MockRxResumeClient." />
+  <meta property="og:url" content="https://atacanymc.github.io/reactive-resume-api-client-js/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="reactive-resume-api-client-js" />
+  <meta name="twitter:description" content="TypeScript SDK, CLI, and MCP server for Reactive Resume v6.1.1." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "reactive-resume-api-client-js",
+      "operatingSystem": "Node.js 20+, Bun, Deno, Browser",
+      "applicationCategory": "DeveloperApplication",
+      "url": "https://github.com/AtaCanYmc/reactive-resume-api-client-js",
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <style>
     .landing-wrap {
@@ -13,8 +33,10 @@
     }
     .landing-nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem 1.5rem;
       padding: 1rem 0 2.5rem;
       border-bottom: 1px solid var(--color-rule);
     }
@@ -28,7 +50,8 @@
     }
     .landing-links {
       display: flex;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
       align-items: center;
       font-size: 0.9rem;
     }
@@ -80,7 +103,7 @@
     }
     .btn-primary {
       background: var(--color-accent);
-      color: var(--color-accent-ink);
+      color: #ffffff;
       padding: 0.75rem 1.35rem;
       border-radius: 8px;
       font-weight: 600;
@@ -110,6 +133,7 @@
       border: 1px solid var(--color-rule);
       border-radius: 12px;
       padding: 1.5rem;
+      min-width: 0;
     }
     .feature-card h3 {
       font-family: var(--font-display);
@@ -128,11 +152,15 @@
       color: var(--color-graphite-ink);
       border: 1px solid var(--color-graphite-rule);
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.25rem;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.65;
+      font-size: 0.8rem;
+      line-height: 1.6;
       overflow-x: auto;
+      max-width: 100%;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
     .landing-footer {
       margin-top: 4rem;
@@ -150,7 +178,14 @@
 <body>
   <div class="landing-wrap">
     <nav class="landing-nav" aria-label="Primary Navigation">
-      <a class="landing-brand" href="index.html">reactive-resume-api-client-js</a>
+      <a class="landing-brand" href="index.html" style="display: inline-flex; align-items: center; gap: 0.6rem;">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="var(--color-accent)" />
+          <path d="M8 9.5H15.5C17.433 9.5 19 11.067 19 13C19 14.933 17.433 16.5 15.5 16.5H11V20.5H8V9.5Z" fill="#ffffff" />
+          <circle cx="18.5" cy="19" r="2.25" fill="#ffffff" />
+        </svg>
+        <span>reactive-resume-api-client-js</span>
+      </a>
       <div class="landing-links">
         <a href="#architecture">Architecture</a>
         <a href="#installation">Install</a>
