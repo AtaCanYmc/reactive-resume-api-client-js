@@ -20,5 +20,19 @@ export { AgentAPI } from "./api/agent.js";
 export { AiProvidersAPI } from "./api/ai-providers.js";
 export { FlagsAPI } from "./api/flags.js";
 export { AIAPI } from "./api/ai.js";
+export { SystemAPI } from "./api/system.js";
+export { CoverLettersAPI } from "./api/cover-letters.js";
+export { DocumentsAPI } from "./api/documents.js";
+export { CustomDomainAPI } from "./api/custom-domain.js";
+export { FilesAPI } from "./api/files.js";
+export { CareerAPI } from "./api/career.js";
+
+export { MockRxResumeClient } from "./testing.js";
+export {
+  validateJsonResume,
+  toJsonResume,
+  fromJsonResume,
+  type JsonResume,
+} from "./utils/json-resume.js";
 
 export * from "./types/index.js";

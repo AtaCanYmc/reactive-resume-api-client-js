@@ -242,17 +242,35 @@ function hideCorsNotice() {
   }
 }
 
+function sanitizeFetchInit(init?: RequestInit): RequestInit | undefined {
+  if (!init) return init;
+
+  const normalized: RequestInit & { duplex?: unknown } = { ...init };
+  delete normalized.duplex;
+  delete normalized.signal;
+
+  const { headers } = normalized;
+  if (headers && !(headers instanceof Headers) && !Array.isArray(headers)) {
+    const objectHeaders = headers as Record<string, unknown>;
+    const filteredEntries = Object.entries(objectHeaders).filter(([, value]) => value != null);
+    normalized.headers = Object.fromEntries(filteredEntries) as Record<string, string>;
+  }
+
+  return normalized;
+}
+
 // Helper: Create Live Fetch wrapper (bypasses browser CORS via local server proxy)
 function createLiveFetch() {
   return async (input, init) => {
     const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : String(input));
     const proxyBase = getProxyBaseUrl();
+    const requestInit = sanitizeFetchInit(init);
 
     let targetUrl;
     try {
       targetUrl = new URL(urlStr, typeof window !== "undefined" ? window.location.href : "http://localhost:3000");
     } catch {
-      return fetch(input, init);
+      return fetch(input, requestInit);
     }
 
     const isLocalBackend = isLocalHost(targetUrl.hostname) && (targetUrl.port === "3000" || (typeof window !== "undefined" && window.location.port === "3000"));
@@ -262,16 +280,24 @@ function createLiveFetch() {
     // Direct fetch for local demo backend (which has full CORS enabled)
     if (isLocalBackend) {
       try {
-        const response = await fetch(input, init);
+        const response = await fetch(targetUrl.href, requestInit);
         hideCorsNotice();
         return response;
       } catch (err) {
         // Fallback: If 'localhost' had IPv6/IPv4 socket issues in WebKit/Safari, retry with 127.0.0.1
-        if (targetUrl.hostname === "localhost") {
+        if (isLocalHost(targetUrl.hostname)) {
           try {
             const fallbackUrl = new URL(targetUrl.href);
             fallbackUrl.hostname = "127.0.0.1";
-            const response = await fetch(fallbackUrl.href, init);
+            const response = await fetch(fallbackUrl.href, requestInit);
+            hideCorsNotice();
+            return response;
+          } catch {}
+        }
+        if (proxyBase) {
+          try {
+            const proxiedLocalUrl = `${proxyBase}?url=${encodeURIComponent(targetUrl.href)}`;
+            const response = await fetch(proxiedLocalUrl, requestInit);
             hideCorsNotice();
             return response;
           } catch {}
@@ -285,7 +311,7 @@ function createLiveFetch() {
     if (proxyBase && (isRxResume || isCrossOrigin)) {
       const proxyUrl = `${proxyBase}?url=${encodeURIComponent(targetUrl.href)}`;
       try {
-        const response = await fetch(proxyUrl, init);
+        const response = await fetch(proxyUrl, requestInit);
         hideCorsNotice();
         return response;
       } catch (proxyErr) {
@@ -293,7 +319,7 @@ function createLiveFetch() {
         if (proxyUrl.includes("://localhost:")) {
           try {
             const fallbackProxy = proxyUrl.replace("://localhost:", "://127.0.0.1:");
-            const response = await fetch(fallbackProxy, init);
+            const response = await fetch(fallbackProxy, requestInit);
             hideCorsNotice();
             return response;
           } catch {}
@@ -310,7 +336,7 @@ function createLiveFetch() {
 
     // Direct fetch (for self-hosted instances with CORS enabled or same-origin hosts)
     try {
-      const response = await fetch(input, init);
+      const response = await fetch(targetUrl.href, requestInit);
       hideCorsNotice();
       return response;
     } catch (fetchErr) {

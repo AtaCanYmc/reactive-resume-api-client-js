@@ -1027,4 +1027,3 @@ export {
   t,
   translations
 };
-//# sourceMappingURL=i18n.js.map

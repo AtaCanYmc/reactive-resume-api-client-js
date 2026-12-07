@@ -12,7 +12,14 @@ import { AiProvidersAPI } from "./api/ai-providers.js";
 import { FlagsAPI } from "./api/flags.js";
 import { AIAPI } from "./api/ai.js";
 import { ApplicationsAPI } from "./api/applications.js";
+import { SystemAPI } from "./api/system.js";
+import { CoverLettersAPI } from "./api/cover-letters.js";
+import { DocumentsAPI } from "./api/documents.js";
+import { CustomDomainAPI } from "./api/custom-domain.js";
+import { FilesAPI } from "./api/files.js";
+import { CareerAPI } from "./api/career.js";
 import type { RequestOptions, RxResumeClientOptions } from "./types/common.js";
+import type { SystemHealth } from "./types/health.js";
 
 /**
  * Modern, type-safe API Client for Reactive Resume v4.
@@ -35,6 +42,14 @@ export class RxResumeClient {
   readonly flags: FlagsAPI;
   readonly ai: AIAPI;
   readonly applications: ApplicationsAPI;
+  readonly system: SystemAPI;
+  readonly coverLetters: CoverLettersAPI;
+  readonly cover_letters: CoverLettersAPI;
+  readonly documents: DocumentsAPI;
+  readonly customDomain: CustomDomainAPI;
+  readonly custom_domain: CustomDomainAPI;
+  readonly files: FilesAPI;
+  readonly career: CareerAPI;
 
   constructor(options: RxResumeClientOptions) {
     if (!options || !options.baseUrl) {
@@ -72,6 +87,21 @@ export class RxResumeClient {
     this.flags = new FlagsAPI(this);
     this.ai = new AIAPI(this);
     this.applications = new ApplicationsAPI(this);
+    this.system = new SystemAPI(this);
+    this.coverLetters = new CoverLettersAPI(this);
+    this.cover_letters = this.coverLetters;
+    this.documents = new DocumentsAPI(this);
+    this.customDomain = new CustomDomainAPI(this);
+    this.custom_domain = this.customDomain;
+    this.files = new FilesAPI(this);
+    this.career = new CareerAPI(this);
+  }
+
+  /**
+   * Convenience method to retrieve system health (/api/health).
+   */
+  async health(options?: RequestOptions): Promise<SystemHealth> {
+    return this.system.getHealth(options);
   }
 
   /**

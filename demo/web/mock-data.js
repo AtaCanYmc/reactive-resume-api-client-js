@@ -670,4 +670,3 @@ export {
   createMockFetch,
   generateMockPdfBytes
 };
-//# sourceMappingURL=mock-data.js.map

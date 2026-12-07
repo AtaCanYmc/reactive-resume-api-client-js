@@ -907,5 +907,3 @@ var RxResumeClient = class {
 var ReactiveResumeClient = RxResumeClient;
 
 export { AIAPI, AgentAPI, AiProvidersAPI, ApplicationsAPI, AuthAPI, AuthenticationError, FlagsAPI, NotFoundError, ReactiveResumeAPIError, ReactiveResumeClient, ReactiveResumeError, ResumesAPI, RxResumeClient, StatisticsAPI, ValidationError };
-//# sourceMappingURL=index.js.map
-//# sourceMappingURL=index.js.map

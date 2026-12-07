@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["server.ts"],
-  "sourcesContent": ["/**\n * Reactive Resume Web Demo Server.\n * Re-exports the unified Demo Backend Server (which also serves the web demo frontend).\n */\nimport \"../backend/server.js\";\n"],
-  "mappings": "AAIA,OAAO;",
-  "names": []
-}
