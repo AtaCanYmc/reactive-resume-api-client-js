@@ -1,4 +1,4 @@
-.PHONY: help install build typecheck test test-watch test-cov check build-demo demo docker-up docker-down docker-logs clean publish-dry publish
+.PHONY: help install build typecheck test test-watch test-cov check cli mcp build-demo demo docker-up docker-down docker-logs clean publish-dry publish
 
 # Default target
 .DEFAULT_GOAL := help
@@ -35,6 +35,12 @@ test-cov: ## Run unit tests with coverage report
 
 check: typecheck test build ## Run full verification pipeline (typecheck + test + build)
 	@echo "\n$(GREEN)✔ All verification checks passed!$(RESET)\n"
+
+cli: build ## Run rxresume CLI help
+	node dist/cli/index.js --help
+
+mcp: build ## Start MCP stdio server
+	node dist/cli/index.js mcp
 
 build-demo: ## Build SDK and copy bundle into demo/web/vendor
 	npm run build:demo
