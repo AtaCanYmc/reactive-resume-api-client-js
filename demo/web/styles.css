@@ -1529,3 +1529,64 @@ button.helper-link,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Awwwards Editorial Polish Layer
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-header,
+.topbar,
+header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card,
+.panel,
+.stat-card,
+.resume-card {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease;
+}
+
+.card:hover,
+.stat-card:hover,
+.resume-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px oklch(18% 0.02 258 / 0.12);
+}
+
+button,
+.btn,
+[role="button"] {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 160ms ease,
+              border-color 160ms ease,
+              box-shadow 160ms ease;
+}
+
+button:active,
+.btn:active,
+[role="button"]:active {
+  transform: scale(0.98);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.stat-value,
+.metric-value,
+code,
+pre {
+  font-variant-numeric: tabular-nums;
+}

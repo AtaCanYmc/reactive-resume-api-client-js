@@ -708,6 +708,256 @@ var ApplicationsAPI = class extends BaseAPI {
   bulk_import = this.bulkImport.bind(this);
 };
 
+// src/api/system.ts
+var SystemAPI = class extends BaseAPI {
+  /**
+   * Retrieve system health and version details (/api/health).
+   */
+  async getHealth(options) {
+    return this.client.request("/api/health", { ...options, method: "GET" });
+  }
+};
+
+// src/api/cover-letters.ts
+var CoverLettersAPI = class extends BaseAPI {
+  /**
+   * List all cover letters for the authenticated user.
+   */
+  async list(params, options) {
+    const qs = new URLSearchParams();
+    if (params?.limit !== void 0) qs.set("limit", String(params.limit));
+    if (params?.offset !== void 0) qs.set("offset", String(params.offset));
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    const response = await this.client.request(`/api/openapi/cover-letters${suffix}`, {
+      ...options,
+      method: "GET"
+    });
+    if (Array.isArray(response)) return response;
+    if (response && "items" in response && Array.isArray(response.items)) return response.items;
+    if (response && "data" in response && Array.isArray(response.data)) return response.data;
+    return [];
+  }
+  /**
+   * Retrieve a specific cover letter by ID.
+   */
+  async get(letterId, options) {
+    return this.client.request(`/api/openapi/cover-letters/${letterId}`, {
+      ...options,
+      method: "GET"
+    });
+  }
+  /**
+   * Create a new cover letter.
+   */
+  async create(data, options) {
+    return this.client.request("/api/openapi/cover-letters", {
+      ...options,
+      method: "POST",
+      body: data
+    });
+  }
+  /**
+   * Update a cover letter.
+   */
+  async update(letterId, data, options) {
+    return this.client.request(`/api/openapi/cover-letters/${letterId}`, {
+      ...options,
+      method: "PATCH",
+      body: data
+    });
+  }
+  /**
+   * Delete a cover letter (moves to Trash).
+   */
+  async delete(letterId, options) {
+    await this.client.request(`/api/openapi/cover-letters/${letterId}`, {
+      ...options,
+      method: "DELETE"
+    });
+  }
+  /**
+   * Export cover letter as a downloadable file (pdf, docx, markdown, json).
+   */
+  async export(letterId, format = "pdf", options) {
+    return this.client.request(
+      `/api/openapi/cover-letters/${letterId}/exports/${format}`,
+      {
+        ...options,
+        method: "GET"
+      }
+    );
+  }
+};
+
+// src/api/documents.ts
+var DocumentsAPI = class extends BaseAPI {
+  /**
+   * Retrieve total counts of documents, cover letters, and trash items.
+   */
+  async getCounts(options) {
+    return this.client.request("/api/openapi/documents/counts", {
+      ...options,
+      method: "GET"
+    });
+  }
+  /**
+   * Move a document (resume or cover-letter) to trash for 30 days.
+   */
+  async trash(docType, docId, options) {
+    await this.client.request(`/api/openapi/documents/${docType}/${docId}/trash`, {
+      ...options,
+      method: "PUT"
+    });
+  }
+  /**
+   * Restore a trashed document back to active documents.
+   */
+  async restore(docId, docType = "resume", options) {
+    await this.client.request("/api/openapi/documents/restore", {
+      ...options,
+      method: "POST",
+      body: { id: docId, type: docType }
+    });
+  }
+  /**
+   * Permanently delete a document from trash.
+   */
+  async purge(docId, docType = "resume", options) {
+    await this.client.request("/api/openapi/documents/purge", {
+      ...options,
+      method: "POST",
+      body: { id: docId, type: docType }
+    });
+  }
+};
+
+// src/api/custom-domain.ts
+var CustomDomainAPI = class extends BaseAPI {
+  /**
+   * Get custom domain configuration, DNS target, and verification status.
+   */
+  async get(options) {
+    return this.client.request("/api/openapi/custom-domain", {
+      ...options,
+      method: "GET"
+    });
+  }
+  /**
+   * Configure or update custom domain hostname.
+   */
+  async set(hostname, options) {
+    return this.client.request("/api/openapi/custom-domain", {
+      ...options,
+      method: "PUT",
+      body: { hostname }
+    });
+  }
+  /**
+   * Trigger DNS verification for the configured custom domain.
+   */
+  async verify(options) {
+    return this.client.request(
+      "/api/openapi/custom-domain/verify",
+      { ...options, method: "POST" }
+    );
+  }
+  /**
+   * Remove custom domain configuration.
+   */
+  async delete(options) {
+    await this.client.request("/api/openapi/custom-domain", {
+      ...options,
+      method: "DELETE"
+    });
+  }
+};
+
+// src/api/files.ts
+var FilesAPI = class extends BaseAPI {
+  /**
+   * Upload a file (e.g. profile picture up to 10MB).
+   */
+  async upload(file, filename = "picture.png", contentType = "image/png", options) {
+    const formData = new FormData();
+    let blob;
+    if (file instanceof Blob) {
+      blob = file;
+    } else if (file instanceof ArrayBuffer) {
+      blob = new Blob([file], { type: contentType });
+    } else {
+      blob = new Blob([new Uint8Array(file)], { type: contentType });
+    }
+    formData.append("file", blob, filename);
+    return this.client.request("/api/openapi/files", {
+      ...options,
+      method: "POST",
+      body: formData
+    });
+  }
+  /**
+   * Delete a file by its filename or relative storage path.
+   */
+  async delete(filename, options) {
+    await this.client.request("/api/openapi/files", {
+      ...options,
+      method: "DELETE",
+      body: { filename }
+    });
+  }
+};
+
+// src/api/career.ts
+var CareerAPI = class extends BaseAPI {
+  /**
+   * Retrieve user's global career profile.
+   */
+  async getProfile(options) {
+    return this.client.request("/api/openapi/career/profile", {
+      ...options,
+      method: "GET"
+    });
+  }
+  /**
+   * Update user's global career profile.
+   */
+  async updateProfile(data, options) {
+    return this.client.request("/api/openapi/career/profile", {
+      ...options,
+      method: "PUT",
+      body: data
+    });
+  }
+  /**
+   * List career facts, optionally filtered by application.
+   */
+  async listFacts(applicationId, options) {
+    const path = applicationId ? `/api/openapi/career/facts?applicationId=${encodeURIComponent(applicationId)}` : "/api/openapi/career/facts";
+    return this.client.request(path, {
+      ...options,
+      method: "GET"
+    });
+  }
+  /**
+   * Create a new career fact.
+   */
+  async createFact(factData, options) {
+    return this.client.request("/api/openapi/career/facts", {
+      ...options,
+      method: "POST",
+      body: factData
+    });
+  }
+  /**
+   * Delete a career fact by ID.
+   */
+  async deleteFact(factId, options) {
+    await this.client.request(`/api/openapi/career/facts/${factId}`, {
+      ...options,
+      method: "DELETE"
+    });
+  }
+};
+
 // src/client.ts
 var RxResumeClient = class {
   baseUrl;
@@ -724,6 +974,14 @@ var RxResumeClient = class {
   flags;
   ai;
   applications;
+  system;
+  coverLetters;
+  cover_letters;
+  documents;
+  customDomain;
+  custom_domain;
+  files;
+  career;
   constructor(options) {
     if (!options || !options.baseUrl) {
       throw new Error("baseUrl is required to initialize RxResumeClient.");
@@ -755,6 +1013,20 @@ var RxResumeClient = class {
     this.flags = new FlagsAPI(this);
     this.ai = new AIAPI(this);
     this.applications = new ApplicationsAPI(this);
+    this.system = new SystemAPI(this);
+    this.coverLetters = new CoverLettersAPI(this);
+    this.cover_letters = this.coverLetters;
+    this.documents = new DocumentsAPI(this);
+    this.customDomain = new CustomDomainAPI(this);
+    this.custom_domain = this.customDomain;
+    this.files = new FilesAPI(this);
+    this.career = new CareerAPI(this);
+  }
+  /**
+   * Convenience method to retrieve system health (/api/health).
+   */
+  async health(options) {
+    return this.system.getHealth(options);
   }
   /**
    * Access the current active headers.
@@ -906,4 +1178,329 @@ var RxResumeClient = class {
 };
 var ReactiveResumeClient = RxResumeClient;
 
-export { AIAPI, AgentAPI, AiProvidersAPI, ApplicationsAPI, AuthAPI, AuthenticationError, FlagsAPI, NotFoundError, ReactiveResumeAPIError, ReactiveResumeClient, ReactiveResumeError, ResumesAPI, RxResumeClient, StatisticsAPI, ValidationError };
+// src/testing.ts
+var MockRxResumeClient = class extends RxResumeClient {
+  _resumes = /* @__PURE__ */ new Map();
+  _coverLetters = /* @__PURE__ */ new Map();
+  _trashed = /* @__PURE__ */ new Set();
+  _counter = 1;
+  constructor(baseUrl = "http://localhost:3000") {
+    super({ baseUrl, apiKey: "mock-api-key" });
+    this.system.getHealth = async () => ({
+      service: "reactive-resume",
+      version: "6.1.1-mock",
+      status: "ok",
+      timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+      uptime: "1h 0m 0s",
+      database: { status: "up", latencyMs: 1.2 },
+      storage: { status: "up", latencyMs: 2.5 },
+      redis: { status: "up", latencyMs: 0.8 }
+    });
+    this.resumes.list = async () => Array.from(this._resumes.values());
+    this.resumes.get = async (id) => {
+      const r = this._resumes.get(id);
+      if (!r) throw new Error(`Resume ${id} not found`);
+      return r;
+    };
+    this.resumes.create = async (input) => {
+      const id = `mock-resume-${this._counter++}`;
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const raw = input;
+      const name = String(raw.name ?? input.basics?.name ?? "Untitled Resume");
+      const resume = {
+        id,
+        name,
+        slug: String(raw.slug ?? name.toLowerCase().replace(/\s+/g, "-")),
+        locked: false,
+        userId: "mock-user",
+        data: input ?? {},
+        createdAt: now,
+        updatedAt: now
+      };
+      this._resumes.set(id, resume);
+      return resume;
+    };
+    this.resumes.update = async (id, input) => {
+      const existing = await this.resumes.get(id);
+      const updated = { ...existing, ...input, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+      this._resumes.set(id, updated);
+      return updated;
+    };
+    this.resumes.delete = async (id) => {
+      this._resumes.delete(id);
+    };
+    this.coverLetters.list = async () => Array.from(this._coverLetters.values());
+    this.coverLetters.get = async (id) => {
+      const c = this._coverLetters.get(id);
+      if (!c) throw new Error(`CoverLetter ${id} not found`);
+      return c;
+    };
+    this.coverLetters.create = async (input) => {
+      const id = `mock-cl-${this._counter++}`;
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const cl = {
+        id,
+        name: input.title,
+        slug: input.slug ?? input.title.toLowerCase().replace(/\s+/g, "-"),
+        content: input.content ?? "",
+        tags: input.tags ?? [],
+        isLocked: false,
+        createdAt: now,
+        updatedAt: now
+      };
+      this._coverLetters.set(id, cl);
+      return cl;
+    };
+    this.coverLetters.update = async (id, input) => {
+      const existing = await this.coverLetters.get(id);
+      const updated = { ...existing, ...input, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+      this._coverLetters.set(id, updated);
+      return updated;
+    };
+    this.coverLetters.delete = async (id) => {
+      this._coverLetters.delete(id);
+    };
+    this.documents.getCounts = async () => ({
+      resumes: this._resumes.size,
+      coverLetters: this._coverLetters.size,
+      trashed: this._trashed.size
+    });
+    this.documents.trash = async (_type, id) => {
+      this._trashed.add(id);
+    };
+    this.documents.restore = async (id) => {
+      this._trashed.delete(id);
+    };
+    this.documents.purge = async (id, type = "resume") => {
+      this._trashed.delete(id);
+      if (type === "resume") this._resumes.delete(id);
+      else this._coverLetters.delete(id);
+    };
+  }
+};
+
+// src/utils/json-resume.ts
+var EMAIL_REGEX = /^[^@]+@[^@]+\.[^@]+$/;
+function validateJsonResume(data) {
+  const errors = [];
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return { valid: false, errors: ["Root object must be a dictionary"] };
+  }
+  const record = data;
+  if (record.basics !== void 0) {
+    if (!record.basics || typeof record.basics !== "object" || Array.isArray(record.basics)) {
+      errors.push("Field 'basics' must be an object");
+    } else {
+      const basics = record.basics;
+      if (basics.email !== void 0 && (typeof basics.email !== "string" || !EMAIL_REGEX.test(basics.email))) {
+        errors.push(`Invalid email format in basics: '${String(basics.email)}'`);
+      }
+      if (basics.profiles !== void 0 && !Array.isArray(basics.profiles)) {
+        errors.push("'basics.profiles' must be an array");
+      }
+    }
+  }
+  const listFields = [
+    "work",
+    "volunteer",
+    "education",
+    "awards",
+    "certificates",
+    "publications",
+    "skills",
+    "languages",
+    "interests",
+    "references",
+    "projects"
+  ];
+  for (const field of listFields) {
+    if (record[field] !== void 0 && !Array.isArray(record[field])) {
+      errors.push(`Field '${field}' must be an array`);
+    }
+  }
+  return { valid: errors.length === 0, errors };
+}
+function toJsonResume(resume) {
+  const data = "data" in resume && resume.data ? resume.data : resume;
+  const basics = data.basics ?? {};
+  const sections = data.sections ?? {};
+  const mapItems = (key) => sections[key]?.items ?? [];
+  return {
+    $schema: "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+    basics: {
+      name: basics.name ?? "",
+      label: basics.headline ?? "",
+      email: basics.email ?? "",
+      phone: basics.phone ?? "",
+      url: typeof basics.url === "object" && basics.url ? basics.url.href ?? "" : "",
+      summary: data.summary?.content ?? "",
+      location: basics.location ? { address: String(basics.location) } : void 0,
+      profiles: mapItems("profiles").map((p) => ({
+        network: String(p.network ?? ""),
+        username: String(p.username ?? ""),
+        url: typeof p.url === "object" && p.url ? String(p.url.href ?? "") : ""
+      }))
+    },
+    work: mapItems("experience").map((item) => ({
+      name: item.company ?? "",
+      position: item.position ?? "",
+      summary: item.summary ?? "",
+      location: item.location ?? ""
+    })),
+    education: mapItems("education").map((item) => ({
+      institution: item.institution ?? "",
+      area: item.area ?? "",
+      studyType: item.studyType ?? "",
+      score: item.score ?? ""
+    })),
+    skills: mapItems("skills").map((item) => ({
+      name: item.name ?? "",
+      level: item.level ?? "",
+      keywords: item.keywords ?? []
+    })),
+    projects: mapItems("projects").map((item) => ({
+      name: item.name ?? "",
+      description: item.description ?? "",
+      keywords: item.keywords ?? []
+    })),
+    languages: mapItems("languages").map((item) => ({
+      language: item.name ?? "",
+      fluency: item.level ?? ""
+    })),
+    awards: mapItems("awards").map((item) => ({
+      title: item.title ?? "",
+      awarder: item.awarder ?? "",
+      summary: item.summary ?? ""
+    })),
+    certificates: mapItems("certifications").map((item) => ({
+      name: item.name ?? "",
+      issuer: item.issuer ?? ""
+    })),
+    publications: mapItems("publications").map((item) => ({
+      name: item.name ?? "",
+      publisher: item.publisher ?? "",
+      summary: item.summary ?? ""
+    })),
+    volunteer: mapItems("volunteer").map((item) => ({
+      organization: item.organization ?? "",
+      position: item.position ?? "",
+      summary: item.summary ?? ""
+    })),
+    interests: mapItems("interests").map((item) => ({
+      name: item.name ?? "",
+      keywords: item.keywords ?? []
+    })),
+    references: mapItems("references").map((item) => ({
+      name: item.name ?? "",
+      reference: item.description ?? ""
+    }))
+  };
+}
+function fromJsonResume(jsonResume) {
+  const basics = jsonResume.basics ?? {};
+  const makeSection = (id, name, items) => ({
+    id,
+    name,
+    columns: 1,
+    separateLinks: true,
+    visible: true,
+    items
+  });
+  return {
+    basics: {
+      name: basics.name ?? "",
+      headline: basics.label ?? "",
+      email: basics.email ?? "",
+      phone: basics.phone ?? "",
+      location: basics.location?.address ?? basics.location?.city ?? "",
+      url: { label: "", href: basics.url ?? "" },
+      customFields: [],
+      picture: {
+        url: basics.image ?? "",
+        size: 64,
+        aspectRatio: 1,
+        borderRadius: 0,
+        effects: { hidden: false, border: false, grayscale: false }
+      }
+    },
+    summary: {
+      id: "summary",
+      name: "Summary",
+      columns: 1,
+      separateLinks: true,
+      visible: true,
+      content: basics.summary ?? ""
+    },
+    sections: {
+      profiles: makeSection(
+        "profiles",
+        "Profiles",
+        (basics.profiles ?? []).map((p, idx) => ({
+          id: `profile-${idx}`,
+          visible: true,
+          network: p.network ?? "",
+          username: p.username ?? "",
+          icon: (p.network ?? "").toLowerCase(),
+          url: { label: "", href: p.url ?? "" }
+        }))
+      ),
+      experience: makeSection(
+        "experience",
+        "Experience",
+        (jsonResume.work ?? []).map((w, idx) => ({
+          id: `exp-${idx}`,
+          visible: true,
+          company: String(w.name ?? ""),
+          position: String(w.position ?? ""),
+          location: String(w.location ?? ""),
+          date: "",
+          summary: String(w.summary ?? ""),
+          url: { label: "", href: String(w.url ?? "") }
+        }))
+      ),
+      education: makeSection(
+        "education",
+        "Education",
+        (jsonResume.education ?? []).map((e, idx) => ({
+          id: `edu-${idx}`,
+          visible: true,
+          institution: String(e.institution ?? ""),
+          studyType: String(e.studyType ?? ""),
+          area: String(e.area ?? ""),
+          score: String(e.score ?? ""),
+          date: "",
+          summary: "",
+          url: { label: "", href: "" }
+        }))
+      ),
+      skills: makeSection(
+        "skills",
+        "Skills",
+        (jsonResume.skills ?? []).map((s, idx) => ({
+          id: `skill-${idx}`,
+          visible: true,
+          name: String(s.name ?? ""),
+          description: String(s.level ?? ""),
+          level: 0,
+          keywords: Array.isArray(s.keywords) ? s.keywords.map(String) : []
+        }))
+      ),
+      projects: makeSection(
+        "projects",
+        "Projects",
+        (jsonResume.projects ?? []).map((p, idx) => ({
+          id: `proj-${idx}`,
+          visible: true,
+          name: String(p.name ?? ""),
+          description: String(p.description ?? ""),
+          date: "",
+          summary: "",
+          keywords: Array.isArray(p.keywords) ? p.keywords.map(String) : [],
+          url: { label: "", href: String(p.url ?? "") }
+        }))
+      )
+    }
+  };
+}
+
+export { AIAPI, AgentAPI, AiProvidersAPI, ApplicationsAPI, AuthAPI, AuthenticationError, CareerAPI, CoverLettersAPI, CustomDomainAPI, DocumentsAPI, FilesAPI, FlagsAPI, MockRxResumeClient, NotFoundError, ReactiveResumeAPIError, ReactiveResumeClient, ReactiveResumeError, ResumesAPI, RxResumeClient, StatisticsAPI, SystemAPI, ValidationError, fromJsonResume, toJsonResume, validateJsonResume };
