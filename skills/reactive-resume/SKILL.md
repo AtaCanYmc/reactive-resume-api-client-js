@@ -72,6 +72,7 @@ Commands:
 
 | Command | Description |
 | :--- | :--- |
+| `rxresume setup` | Interactive setup wizard (writes `.env` and prints MCP config) |
 | `rxresume health` | Check server health and dependency statuses |
 | `rxresume resumes list` | List all resumes |
 | `rxresume resumes get <id>` | Get a resume by ID |
@@ -97,6 +98,7 @@ Exposed tools:
 
 | Tool | Required Args | Optional Args | Description |
 | :--- | :--- | :--- | :--- |
+| `setup_status` | None | None | Check client configuration and server reachability |
 | `health_check` | None | None | Check server health and dependency statuses |
 | `list_resumes` | None | None | List all resumes for the authenticated user |
 | `get_resume` | `id` | None | Get a specific resume by ID |

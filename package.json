@@ -29,7 +29,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "rxresume": "./dist/cli/index.js"
+    "rxresume": "dist/cli/index.js"
   },
   "exports": {
     ".": {

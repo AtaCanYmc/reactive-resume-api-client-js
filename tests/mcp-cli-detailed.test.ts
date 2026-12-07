@@ -201,4 +201,55 @@ describe("CLI & MCP Auth and Edge Cases", () => {
     expect(await runCli(["resumes", "get"])).toBe(1);
     expect(await runCli(["cover-letters", "create"])).toBe(1);
   });
+
+  it("CLI setup wizard writes .env and verifies health", async () => {
+    const origCwd = process.cwd();
+    const origFetch = globalThis.fetch;
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "rxresume-setup-"));
+
+    try {
+      process.chdir(tmpDir);
+      globalThis.fetch = vi.fn(async () =>
+        new Response(JSON.stringify({ service: "reactive-resume", version: "6.1.1", status: "ok" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        })
+      ) as unknown as typeof fetch;
+
+      const code = await runCli(["setup", "-u", "https://setup.example.com", "-k", "setup-secret"]);
+      expect(code).toBe(0);
+      const envContent = fs.readFileSync(path.join(tmpDir, ".env"), "utf8");
+      expect(envContent).toContain("RXRESUME_URL=https://setup.example.com");
+      expect(envContent).toContain("RXRESUME_API_KEY=setup-secret");
+    } finally {
+      process.chdir(origCwd);
+      globalThis.fetch = origFetch;
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("MCP setup_status reports configuration without leaking credentials", async () => {
+    const client = new RxResumeClient({
+      baseUrl: "https://rxresu.me",
+      apiKey: "super-secret-key",
+      fetch: vi.fn(async () =>
+        new Response(JSON.stringify({ service: "reactive-resume", status: "ok" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        })
+      ) as unknown as typeof fetch,
+    });
+
+    const res = await handleMcpRequest(client, {
+      id: 10,
+      method: "tools/call",
+      params: { name: "setup_status", arguments: {} },
+    });
+    const text = (res.result as { content: Array<{ text: string }> }).content[0].text;
+    const parsed = JSON.parse(text);
+    expect(parsed.configured).toBe(true);
+    expect(parsed.authType).toBe("api-key");
+    expect(parsed.reachable).toBe(true);
+    expect(text).not.toContain("super-secret-key");
+  });
 });

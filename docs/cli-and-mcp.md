@@ -33,6 +33,7 @@ brew install AtaCanYmc/tap/rxresume-js
 
 | Command | Description |
 | :--- | :--- |
+| `rxresume setup` | Interactive setup wizard (`.env` + MCP config) |
 | `rxresume health` | Check server health and dependency statuses |
 | `rxresume resumes list` | List all resumes |
 | `rxresume resumes get <id>` | Get resume by ID |
@@ -61,6 +62,7 @@ Supported JSON-RPC methods:
 
 | Tool | Required Arguments | Optional Arguments | Description |
 | :--- | :--- | :--- | :--- |
+| `setup_status` | None | None | Check client configuration and server reachability without exposing credentials |
 | `health_check` | None | None | Check Reactive Resume server health and dependency statuses |
 | `list_resumes` | None | None | List all resumes for the authenticated user |
 | `get_resume` | `id` (`string`) | None | Get a specific resume by ID |

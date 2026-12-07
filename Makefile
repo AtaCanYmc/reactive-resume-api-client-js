@@ -1,4 +1,4 @@
-.PHONY: help install build typecheck test test-watch test-cov check cli mcp build-demo demo docker-up docker-down docker-logs clean publish-dry publish
+.PHONY: help setup install build typecheck test test-watch test-cov check cli mcp build-demo demo docker-up docker-down docker-logs clean publish-dry publish
 
 # Default target
 .DEFAULT_GOAL := help
@@ -38,6 +38,9 @@ check: typecheck test build ## Run full verification pipeline (typecheck + test 
 
 cli: build ## Run rxresume CLI help
 	node dist/cli/index.js --help
+
+setup: build ## Run interactive rxresume setup wizard (.env + MCP config)
+	node dist/cli/index.js setup
 
 mcp: build ## Start MCP stdio server
 	node dist/cli/index.js mcp

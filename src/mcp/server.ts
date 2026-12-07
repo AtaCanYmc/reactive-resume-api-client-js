@@ -9,6 +9,11 @@ export interface McpToolDefinition {
 
 export const MCP_TOOLS: McpToolDefinition[] = [
   {
+    name: "setup_status",
+    description: "Check current RxResumeClient configuration and server reachability without exposing credentials.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
     name: "health_check",
     description: "Check Reactive Resume server health and dependency statuses.",
     inputSchema: { type: "object", properties: {} },
@@ -105,6 +110,27 @@ export async function handleMcpRequest(
     try {
       let result: unknown;
       switch (toolName) {
+        case "setup_status": {
+          const hasApiKey = Boolean(client.headers["x-api-key"]);
+          const hasBearer = Boolean(client.headers["Authorization"]);
+          const authType = hasApiKey ? "api-key" : hasBearer ? "bearer" : "none";
+          const configured = hasApiKey || hasBearer;
+          try {
+            const health = await client.health();
+            result = { baseUrl: client.baseUrl, authType, configured, reachable: true, health };
+          } catch (err) {
+            result = {
+              baseUrl: client.baseUrl,
+              authType,
+              configured,
+              reachable: false,
+              error: err instanceof Error ? err.message : String(err),
+              nextStep:
+                "Run 'npx rxresume setup' or configure RXRESUME_URL and RXRESUME_API_KEY in .env / MCP env.",
+            };
+          }
+          break;
+        }
         case "health_check":
           result = await client.health();
           break;

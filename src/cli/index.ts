@@ -1,7 +1,103 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import * as readline from "node:readline/promises";
 import { RxResumeClient } from "../client.js";
 import { startMcpServer } from "../mcp/server.js";
+
+function upsertEnvContent(existing: string, updates: Record<string, string>): string {
+  const lines = existing ? existing.split(/\r?\n/) : [];
+  const seen = new Set<string>();
+  const next = lines.map((line) => {
+    const eq = line.indexOf("=");
+    if (eq > 0 && !line.trimStart().startsWith("#")) {
+      const key = line.slice(0, eq).trim();
+      if (key in updates) {
+        seen.add(key);
+        return `${key}=${updates[key]}`;
+      }
+    }
+    return line;
+  });
+  for (const [key, val] of Object.entries(updates)) {
+    if (!seen.has(key)) {
+      next.push(`${key}=${val}`);
+    }
+  }
+  return next.filter((l, i, arr) => i < arr.length - 1 || l !== "").join("\n") + "\n";
+}
+
+export async function runSetupWizard(
+  values: { url?: string; "api-key"?: string; token?: string },
+  io?: { input: NodeJS.ReadableStream; output: NodeJS.WritableStream }
+): Promise<number> {
+  const needsPrompt = !values.url || (!values["api-key"] && !values.token);
+  const rl = needsPrompt
+    ? readline.createInterface({
+        input: io?.input ?? process.stdin,
+        output: io?.output ?? process.stdout,
+      })
+    : undefined;
+
+  try {
+    const rawUrl =
+      values.url ??
+      ((await rl?.question("Reactive Resume URL (default: https://rxresu.me): "))?.trim() ||
+        "https://rxresu.me");
+    const baseUrl = rawUrl.replace(/\/+$/, "");
+
+    let apiKey = values["api-key"];
+    let token = values.token;
+    if (!apiKey && !token && rl) {
+      const entered = (await rl.question("API Key (optional, press Enter to skip): ")).trim();
+      if (entered) apiKey = entered;
+    }
+
+    const updates: Record<string, string> = { RXRESUME_URL: baseUrl };
+    if (apiKey) updates.RXRESUME_API_KEY = apiKey;
+    if (token) updates.RXRESUME_TOKEN = token;
+
+    const envPath = path.join(process.cwd(), ".env");
+    const existing = fs.existsSync(envPath) ? fs.readFileSync(envPath, "utf8") : "";
+    fs.writeFileSync(envPath, upsertEnvContent(existing, updates), { mode: 0o600 });
+    console.log(`Saved configuration to ${envPath}`);
+
+    const client = new RxResumeClient({ baseUrl, apiKey, token });
+    try {
+      const health = await client.health();
+      console.log(`Connected: ${health.service} v${health.version ?? "unknown"} (${health.status})`);
+    } catch (err) {
+      console.warn(
+        `Warning: Could not reach ${baseUrl}/api/health (${err instanceof Error ? err.message : String(err)})`
+      );
+    }
+
+    console.log("\nMCP Client Configuration:");
+    console.log(
+      JSON.stringify(
+        {
+          mcpServers: {
+            "reactive-resume": {
+              command: "npx",
+              args: ["rxresume", "mcp"],
+              env: {
+                RXRESUME_URL: baseUrl,
+                ...(apiKey ? { RXRESUME_API_KEY: "${RXRESUME_API_KEY}" } : {}),
+                ...(token ? { RXRESUME_TOKEN: "${RXRESUME_TOKEN}" } : {}),
+              },
+            },
+          },
+        },
+        null,
+        2
+      )
+    );
+    return 0;
+  } finally {
+    rl?.close();
+  }
+}
 
 function createClient(values: { url?: string; "api-key"?: string; token?: string }): RxResumeClient {
   try {
@@ -34,6 +130,7 @@ Usage:
   rxresume <command> [subcommand] [options]
 
 Commands:
+  setup                           Interactive setup wizard (.env + MCP config)
   health                          Check server health
   resumes list                    List resumes
   resumes get <id>                Get resume by ID
@@ -55,6 +152,10 @@ Options:
 
   const client = createClient(values);
   const [cmd, sub, arg1] = positionals;
+
+  if (cmd === "setup" || cmd === "init") {
+    return runSetupWizard(values);
+  }
 
   if (cmd === "health") {
     console.log(JSON.stringify(await client.health(), null, 2));
