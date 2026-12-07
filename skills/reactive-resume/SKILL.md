@@ -1,7 +1,7 @@
 ---
 name: reactive-resume
 description: "Use reactive-resume-api-client-js SDK, rxresume CLI, and MCP server to manage Reactive Resume v6.1.1 resumes, cover letters, applications, career facts, and JSON Resume conversions."
-version: 1.2.0 # x-release-please-version
+version: 1.3.0 # x-release-please-version
 ---
 
 # reactive-resume
