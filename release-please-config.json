@@ -29,6 +29,10 @@
         {
           "type": "generic",
           "path": "skills/reactive-resume/SKILL.md"
+        },
+        {
+          "type": "generic",
+          "path": "demo/web/index.html"
         }
       ]
     }
