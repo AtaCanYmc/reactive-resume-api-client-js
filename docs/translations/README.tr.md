@@ -6,6 +6,8 @@
 
 Standart `fetch` üzerine kuruludur; ESM ve CommonJS çıktıları, katı TypeScript tipleri, JSON Resume uyumluluğu ve çevrimdışı testler için `MockRxResumeClient` sunar. Node.js 20+, Bun, Deno, Cloudflare Workers ve modern tarayıcılarda çalışır.
 
+![Reactive Resume JS CLI Demo](../../assets/demo.gif)
+
 ## Hızlı Başlangıç (Docker)
 
 Etkileşimli demoyu ve API istemcisini Docker ile yerel olarak çalıştırın:
