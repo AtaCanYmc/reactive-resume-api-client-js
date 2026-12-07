@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.3.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.2.0...reactive-resume-api-client-js-v1.3.0) (2026-12-07)
+
+
+### Features
+
+* auto-load .env file in CLI and add troubleshooting instructions for authentication errors ([1c1c215](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/1c1c215d7129abcb6d7cd35fe24ccbc1fad2cf66))
+* update demo.tape for improved CLI interaction and add demo GIF to README ([5a89dde](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/5a89dde2f39fb466612fb3984ac8e1fc8e94a23d))
+* update SKILL.md with installation instructions for latest CLI version and troubleshooting tips ([84615ef](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/84615ef25ec663b755e1fa009db18810eb4dc659))
+* update version numbers to 1.2.0 in client, server, SKILL.md, and index.html ([1d97fca](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/1d97fca3ec4ea3f8e6095719b6f8ce5204091f1b))
+
+
+### Bug Fixes
+
+* **ci:** restore include-component-in-tag in release-please-config.json ([83d1929](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/83d19291e48fc902bb318ceb7e54f328b11b0509))
+
+
+### Documentation
+
+* detail agent skill, documentation, release-please config, and demo landing page ([df1feaf](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/df1feaf4e3b22e571adc7d45e0cd4ea36c6a4d04))
+
 ## [1.2.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.1.0...reactive-resume-api-client-js-v1.2.0) (2026-12-07)
 
 
