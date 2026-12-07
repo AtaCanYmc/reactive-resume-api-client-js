@@ -44,6 +44,21 @@ In `RxResumeClient`:
 
 ## CLI Reference (`rxresume`)
 
+### Install / Latest CLI Version
+
+Always use the latest `rxresume` release so `.env` auto-loading and all v6.1.1 commands are available:
+
+```bash
+# Run latest without global install
+npx -y reactive-resume-api-client-js@latest health
+
+# Or install/upgrade globally via npm
+npm install -g reactive-resume-api-client-js@latest
+
+# Or install/upgrade via Homebrew
+brew install AtaCanYmc/tap/rxresume-js && brew upgrade AtaCanYmc/tap/rxresume-js
+```
+
 Global flags:
 
 | Flag | Short | Description |
@@ -165,6 +180,7 @@ const counts = await client.documents.getCounts();
 - Verify `RXRESUME_API_KEY` or `RXRESUME_TOKEN` is set in your shell, in a `.env` file in the working directory (auto-loaded by `rxresume` CLI), or in your MCP server `env` configuration.
 - Test credentials directly with CLI flags: `npx rxresume resumes list -u "https://rxresu.me" -k "your-api-key"`.
 - Generate or rotate an API key in Reactive Resume under **Settings -> API Keys**.
+- If `.env` auto-loading or newer commands are missing, upgrade to the latest CLI (`npm install -g reactive-resume-api-client-js@latest` or `npx -y reactive-resume-api-client-js@latest`).
 
 ## Full API Module Reference
 
