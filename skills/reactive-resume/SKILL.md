@@ -159,6 +159,13 @@ const counts = await client.documents.getCounts();
 
 `MockRxResumeClient` provides in-memory implementations for `system`, `resumes`, `coverLetters`, and `documents`.
 
+## Troubleshooting
+
+### `Authentication failed: Sign-in required... [Status 401]`
+- Verify `RXRESUME_API_KEY` or `RXRESUME_TOKEN` is set in your shell, in a `.env` file in the working directory (auto-loaded by `rxresume` CLI), or in your MCP server `env` configuration.
+- Test credentials directly with CLI flags: `npx rxresume resumes list -u "https://rxresu.me" -k "your-api-key"`.
+- Generate or rotate an API key in Reactive Resume under **Settings -> API Keys**.
+
 ## Full API Module Reference
 
 For all 14 API modules and their exact method signatures, see [`references/api-modules.md`](references/api-modules.md).

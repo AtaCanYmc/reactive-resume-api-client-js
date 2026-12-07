@@ -1,5 +1,8 @@
-import { describe, it, expect } from "vitest";
-import { MockRxResumeClient } from "../src/index.js";
+import { describe, it, expect, vi } from "vitest";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
+import { MockRxResumeClient, RxResumeClient, AuthenticationError } from "../src/index.js";
 import { handleMcpRequest } from "../src/mcp/server.js";
 import { runCli } from "../src/cli/index.js";
 
@@ -75,5 +78,127 @@ describe("MCP Server Detailed Tool Calls", () => {
   it("CLI returns 1 on unknown command", async () => {
     const code = await runCli(["unknown-cmd"]);
     expect(code).toBe(1);
+  });
+});
+
+describe("CLI & MCP Auth and Edge Cases", () => {
+  it("auto-loads .env from working directory in CLI", async () => {
+    const origCwd = process.cwd();
+    const origUrl = process.env.RXRESUME_URL;
+    const origKey = process.env.RXRESUME_API_KEY;
+    const origToken = process.env.RXRESUME_TOKEN;
+    const origFetch = globalThis.fetch;
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "rxresume-env-"));
+
+    try {
+      fs.writeFileSync(
+        path.join(tmpDir, ".env"),
+        "RXRESUME_URL=https://env.example.com\nRXRESUME_API_KEY=env-secret-key\n"
+      );
+      delete process.env.RXRESUME_URL;
+      delete process.env.RXRESUME_API_KEY;
+      delete process.env.RXRESUME_TOKEN;
+      process.chdir(tmpDir);
+
+      const mockFetch = vi.fn(async () =>
+        new Response(JSON.stringify({ status: "ok" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        })
+      );
+      globalThis.fetch = mockFetch as unknown as typeof fetch;
+
+      const code = await runCli(["health"]);
+      expect(code).toBe(0);
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      const [url, init] = mockFetch.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe("https://env.example.com/api/health");
+      expect((init.headers as Record<string, string>)["x-api-key"]).toBe("env-secret-key");
+    } finally {
+      process.chdir(origCwd);
+      globalThis.fetch = origFetch;
+      if (origUrl !== undefined) process.env.RXRESUME_URL = origUrl;
+      else delete process.env.RXRESUME_URL;
+      if (origKey !== undefined) process.env.RXRESUME_API_KEY = origKey;
+      else delete process.env.RXRESUME_API_KEY;
+      if (origToken !== undefined) process.env.RXRESUME_TOKEN = origToken;
+      else delete process.env.RXRESUME_TOKEN;
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("CLI flags override environment variables", async () => {
+    const origUrl = process.env.RXRESUME_URL;
+    const origKey = process.env.RXRESUME_API_KEY;
+    const origFetch = globalThis.fetch;
+
+    try {
+      process.env.RXRESUME_URL = "https://env.example.com";
+      process.env.RXRESUME_API_KEY = "env-key";
+
+      const mockFetch = vi.fn(async () =>
+        new Response(JSON.stringify({ status: "ok" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        })
+      );
+      globalThis.fetch = mockFetch as unknown as typeof fetch;
+
+      const code = await runCli(["health", "-u", "https://flag.example.com", "-k", "flag-key"]);
+      expect(code).toBe(0);
+      const [url, init] = mockFetch.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe("https://flag.example.com/api/health");
+      expect((init.headers as Record<string, string>)["x-api-key"]).toBe("flag-key");
+    } finally {
+      globalThis.fetch = origFetch;
+      if (origUrl !== undefined) process.env.RXRESUME_URL = origUrl;
+      else delete process.env.RXRESUME_URL;
+      if (origKey !== undefined) process.env.RXRESUME_API_KEY = origKey;
+      else delete process.env.RXRESUME_API_KEY;
+    }
+  });
+
+  it("CLI propagates AuthenticationError on 401", async () => {
+    const origFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = vi.fn(async () =>
+        new Response(JSON.stringify({ message: "Sign-in required." }), {
+          status: 401,
+          headers: { "content-type": "application/json" },
+        })
+      ) as unknown as typeof fetch;
+
+      await expect(runCli(["resumes", "list", "-u", "https://rxresu.me"])).rejects.toThrow(
+        AuthenticationError
+      );
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
+
+  it("MCP returns isError: true on 401", async () => {
+    const client = new RxResumeClient({
+      baseUrl: "https://rxresu.me",
+      fetch: vi.fn(async () =>
+        new Response(JSON.stringify({ message: "Sign-in required." }), {
+          status: 401,
+          headers: { "content-type": "application/json" },
+        })
+      ) as unknown as typeof fetch,
+    });
+
+    const res = await handleMcpRequest(client, {
+      id: 9,
+      method: "tools/call",
+      params: { name: "list_resumes", arguments: {} },
+    });
+    const result = res.result as { isError?: boolean; content: Array<{ text: string }> };
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("Authentication failed");
+  });
+
+  it("CLI returns 1 when required positional arguments are missing", async () => {
+    expect(await runCli(["resumes", "get"])).toBe(1);
+    expect(await runCli(["cover-letters", "create"])).toBe(1);
   });
 });

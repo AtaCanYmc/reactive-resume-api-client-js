@@ -4,6 +4,11 @@ import { RxResumeClient } from "../client.js";
 import { startMcpServer } from "../mcp/server.js";
 
 function createClient(values: { url?: string; "api-key"?: string; token?: string }): RxResumeClient {
+  try {
+    (process as unknown as { loadEnvFile?: () => void }).loadEnvFile?.();
+  } catch {
+    // Ignore missing .env file in working directory
+  }
   const baseUrl = values.url ?? process.env.RXRESUME_URL ?? "http://localhost:3000";
   const apiKey = values["api-key"] ?? process.env.RXRESUME_API_KEY;
   const token = values.token ?? process.env.RXRESUME_TOKEN;
