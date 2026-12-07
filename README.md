@@ -17,6 +17,8 @@ TypeScript and JavaScript SDK, CLI (`rxresume`), and MCP server for **Reactive R
 
 Built on standard `fetch` with dual ESM and CommonJS exports, strict TypeScript declarations, JSON Resume interoperability, and an in-memory mock client for offline testing. Works across Node.js 20+, Bun, Deno, Cloudflare Workers, and modern browsers.
 
+![Reactive Resume JS CLI Demo](assets/demo.gif)
+
 ---
 
 ## Table of Contents
