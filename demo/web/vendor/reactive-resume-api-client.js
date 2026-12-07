@@ -992,7 +992,8 @@ var RxResumeClient = class {
     const isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined";
     this._headers = {
       Accept: "application/json",
-      ...isBrowser ? {} : { "User-Agent": "reactive-resume-api-client-js/1.0.1" },
+      ...isBrowser ? {} : { "User-Agent": "reactive-resume-api-client-js/1.1.0" },
+      // x-release-please-version
       ...options.headers || {}
     };
     if (options.apiKey) {

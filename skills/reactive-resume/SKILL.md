@@ -1,37 +1,164 @@
 ---
 name: reactive-resume
 description: "Use reactive-resume-api-client-js SDK, rxresume CLI, and MCP server to manage Reactive Resume v6.1.1 resumes, cover letters, applications, career facts, and JSON Resume conversions."
+version: 1.1.0 # x-release-please-version
 ---
 
 # reactive-resume
 
-Agent skill for interacting with **Reactive Resume v6.1.1** via `reactive-resume-api-client-js`.
+Agent skill for interacting with **Reactive Resume v6.1.1** via `reactive-resume-api-client-js`, the `rxresume` CLI, and the built-in MCP stdio server.
 
-## Quick Start
+## Scope
 
-### 1. Environment Variables
-- `RXRESUME_URL`: Base URL (default `http://localhost:3000` or `https://rxresu.me`)
-- `RXRESUME_API_KEY`: API key (`x-api-key` header)
-- `RXRESUME_TOKEN`: Bearer token (`Authorization` header)
+Use this skill when:
+- Managing Reactive Resume v6.1.1 resources (resumes, cover letters, documents, applications, career profiles/facts, custom domains, AI providers, or system health).
+- Calling the `rxresume` CLI or configuring the `rxresume mcp` JSON-RPC 2.0 server.
+- Writing TypeScript or JavaScript code using `RxResumeClient` or `MockRxResumeClient`.
+- Converting between Reactive Resume `ResumeData` and standard JSON Resume v1.0.0.
 
-### 2. CLI Commands
+Do not use this skill for:
+- Reactive Resume v3/v4 legacy APIs that do not match the v6.1.1 endpoints.
+- Direct database or Redis administration outside the Reactive Resume HTTP API.
+
+## Surface Selection
+
+| Surface | Best For | Entry Point |
+| :--- | :--- | :--- |
+| **CLI** | Quick shell inspection, scripting, CI checks | `npx rxresume <command>` |
+| **MCP Server** | AI assistant tool calling over stdio | `npx rxresume mcp` |
+| **TypeScript SDK** | Full 14-module API access in Node.js, Bun, Deno, Workers, or browsers | `new RxResumeClient(options)` |
+| **Mock Client** | Offline unit tests without a live server | `new MockRxResumeClient()` |
+
+## Authentication & Environment Variables
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `RXRESUME_URL` | Base URL of the Reactive Resume instance | `http://localhost:3000` |
+| `RXRESUME_API_KEY` | API key sent via `x-api-key` header (or `Authorization` if prefixed with `Bearer `) | None |
+| `RXRESUME_TOKEN` | Bearer token sent via `Authorization: Bearer <token>` | None |
+
+In `RxResumeClient`:
+- If `apiKey` starts with `Bearer ` or `bearer `, it is sent in `Authorization`. Otherwise it is sent in `x-api-key`.
+- If `apiKey` is omitted and `token` is provided, `Authorization: Bearer <token>` is set.
+- You can rotate credentials at runtime with `client.setApiKey(key)` or `client.setToken(token)`.
+
+## CLI Reference (`rxresume`)
+
+Global flags:
+
+| Flag | Short | Description |
+| :--- | :--- | :--- |
+| `--url <url>` | `-u` | Base URL (overrides `RXRESUME_URL`) |
+| `--api-key <key>` | `-k` | API key (overrides `RXRESUME_API_KEY`) |
+| `--token <token>` | `-t` | Bearer token (overrides `RXRESUME_TOKEN`) |
+| `--help` | `-h` | Show help and exit |
+
+Commands:
+
+| Command | Description |
+| :--- | :--- |
+| `rxresume health` | Check server health and dependency statuses |
+| `rxresume resumes list` | List all resumes |
+| `rxresume resumes get <id>` | Get a resume by ID |
+| `rxresume resumes create <title>` | Create a new resume with `basics.name` set to `<title>` |
+| `rxresume resumes delete <id>` | Delete a resume by ID |
+| `rxresume cover-letters list` | List all standalone cover letters |
+| `rxresume cover-letters create <title>` | Create a new cover letter |
+| `rxresume documents counts` | Get counts of resumes, cover letters, and trashed items |
+| `rxresume career facts` | List career facts |
+| `rxresume mcp` | Start the JSON-RPC 2.0 MCP server over `stdin`/`stdout` |
+
+Exit codes: `0` on success, `1` on unknown command.
+
+## MCP Server (`rxresume mcp`)
+
+The MCP server implements JSON-RPC 2.0 over `stdin`/`stdout` (`protocolVersion: "2024-11-05"`).
+
 ```bash
-npx rxresume health
-npx rxresume resumes list
-npx rxresume resumes get <id>
-npx rxresume resumes create "Senior Engineer"
-npx rxresume cover-letters list
-npx rxresume documents counts
-npx rxresume career facts
+RXRESUME_URL="https://rxresu.me" RXRESUME_API_KEY="your-key" npx rxresume mcp
 ```
 
-### 3. MCP Server
-```bash
-npx rxresume mcp
-```
-Tools: `health_check`, `list_resumes`, `get_resume`, `create_resume`, `list_cover_letters`, `create_cover_letter`, `get_document_counts`, `list_career_facts`.
+Exposed tools:
 
-### 4. TypeScript SDK
+| Tool | Required Args | Optional Args | Description |
+| :--- | :--- | :--- | :--- |
+| `health_check` | None | None | Check server health and dependency statuses |
+| `list_resumes` | None | None | List all resumes for the authenticated user |
+| `get_resume` | `id` | None | Get a specific resume by ID |
+| `create_resume` | `title` | `slug`, `visibility` | Create a new resume |
+| `list_cover_letters` | None | None | List all standalone cover letters |
+| `create_cover_letter` | `title` | `content` | Create a new standalone cover letter |
+| `get_document_counts` | None | None | Get counts of resumes, cover letters, and trashed items |
+| `list_career_facts` | None | `applicationId` | List career facts for the AI career assistant |
+
+## TypeScript SDK Patterns
+
+### Client Initialization
+
 ```typescript
-import { RxResumeClient, MockRxResumeClient } from "reactive-resume-api-client-js";
+import { RxResumeClient } from "reactive-resume-api-client-js";
+
+const client = new RxResumeClient({
+  baseUrl: process.env.RXRESUME_URL || "https://rxresu.me",
+  apiKey: process.env.RXRESUME_API_KEY,
+  timeout: 30000,
+});
 ```
+
+### Error Handling
+
+All HTTP and network errors map to typed error classes exported from `reactive-resume-api-client-js`:
+
+```typescript
+import {
+  RxResumeClient,
+  AuthenticationError,
+  NotFoundError,
+  ReactiveResumeAPIError,
+  ReactiveResumeError,
+} from "reactive-resume-api-client-js";
+
+try {
+  await client.resumes.get("missing-id");
+} catch (err) {
+  if (err instanceof AuthenticationError) {
+    // HTTP 401 or 403
+  } else if (err instanceof NotFoundError) {
+    // HTTP 404
+  } else if (err instanceof ReactiveResumeAPIError) {
+    // Other HTTP 4xx/5xx with err.statusCode and err.responseBody
+  } else if (err instanceof ReactiveResumeError) {
+    // Network, timeout, or base client error
+  }
+}
+```
+
+### JSON Resume Conversion
+
+```typescript
+import { validateJsonResume, fromJsonResume, toJsonResume } from "reactive-resume-api-client-js";
+
+const resumeData = fromJsonResume({
+  basics: { name: "Ada Lovelace", email: "ada@example.com" },
+  work: [{ name: "Analytical Engine", position: "Lead" }],
+});
+
+const jsonResume = toJsonResume(resumeData);
+const { valid, errors } = validateJsonResume(jsonResume);
+```
+
+### Offline Testing
+
+```typescript
+import { MockRxResumeClient } from "reactive-resume-api-client-js";
+
+const client = new MockRxResumeClient();
+const resume = await client.resumes.create({ basics: { name: "Test User" } });
+const counts = await client.documents.getCounts();
+```
+
+`MockRxResumeClient` provides in-memory implementations for `system`, `resumes`, `coverLetters`, and `documents`.
+
+## Full API Module Reference
+
+For all 14 API modules and their exact method signatures, see [`references/api-modules.md`](references/api-modules.md).

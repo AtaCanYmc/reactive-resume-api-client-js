@@ -35,6 +35,8 @@ Built on standard `fetch` with dual ESM and CommonJS exports, strict TypeScript 
 - [JSON Resume Interoperability](#json-resume-interoperability)
 - [Offline Testing (`MockRxResumeClient`)](#offline-testing-mockrxresumeclient)
 - [Interactive Web Demo](#interactive-web-demo)
+- [Documentation](#documentation)
+- [Repository Structure](#repository-structure)
 - [Development & Verification](#development--verification)
 - [License](#license)
 
@@ -73,6 +75,12 @@ npm install reactive-resume-api-client-js
 pnpm add reactive-resume-api-client-js
 yarn add reactive-resume-api-client-js
 bun add reactive-resume-api-client-js
+```
+
+### Homebrew (CLI)
+
+```bash
+brew install AtaCanYmc/tap/rxresume-js
 ```
 
 ### GitHub Packages
@@ -218,10 +226,36 @@ const counts = await client.documents.getCounts();
 
 ## Interactive Web Demo
 
-An interactive browser-based dashboard and landing page are included under [`demo/web/`](demo/web) ([`landing.html`](demo/web/landing.html) and [`index.html`](demo/web/index.html)). Run it locally with:
+An interactive browser-based dashboard and workbench are included under [`demo/web/`](demo/web) ([`index.html`](demo/web/index.html) and [`workbench.html`](demo/web/workbench.html)). Run it locally with:
 
 ```bash
 npm run preview:demo
+```
+
+---
+
+## Documentation
+
+| Guide | Description |
+| :--- | :--- |
+| [Documentation Index](docs/README.md) | Central documentation hub and architecture summary |
+| [API Reference](docs/api-reference.md) | `RxResumeClient` options, error hierarchy, and all 14 API modules |
+| [CLI & MCP Server](docs/cli-and-mcp.md) | `rxresume` CLI commands, flags, and MCP stdio server setup |
+| [JSON Resume & Testing](docs/json-resume-and-testing.md) | JSON Resume conversion and offline testing with `MockRxResumeClient` |
+| [Agent Skill](docs/agent-skill.md) | Installing and using [`skills/reactive-resume/`](skills/reactive-resume/README.md) |
+
+---
+
+## Repository Structure
+
+```text
+.
+├── bruno/                    # Bruno API collection and environments
+├── demo/                     # Interactive web demo and mock backend
+├── docs/                     # Guides, API reference, and translations
+├── skills/reactive-resume/   # Agent skill (SKILL.md and references)
+├── src/                      # TypeScript SDK, CLI, MCP server, and types
+└── tests/                    # Vitest unit test suites
 ```
 
 ---

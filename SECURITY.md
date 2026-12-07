@@ -4,10 +4,10 @@
 
 We actively maintain and provide security patches for the following versions of `reactive-resume-api-client-js`:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
-| < 1.0.0 | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 1.x.x   | Yes       |
+| < 1.0.0 | No        |
 
 ## Reporting a Vulnerability
 

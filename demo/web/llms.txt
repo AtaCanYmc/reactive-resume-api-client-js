@@ -5,9 +5,14 @@
 ## Install
 - npm: `npm install reactive-resume-api-client-js`
 - Homebrew: `brew install AtaCanYmc/tap/rxresume-js`
+- Agent Skill: `npx skills add AtaCanYmc/reactive-resume-api-client-js`
 
 ## Key Capabilities
 - 14 API modules: system, resumes, coverLetters, documents, customDomain, applications, files, career, auth, statistics, agent, aiProviders, ai, flags
 - Built-in CLI (`rxresume`) and JSON-RPC 2.0 MCP stdio server (`rxresume mcp`)
 - JSON Resume interoperability (`validateJsonResume`, `toJsonResume`, `fromJsonResume`)
 - Offline testing (`MockRxResumeClient`)
+
+## Documentation
+- Docs Index: https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/docs
+- Agent Skill: https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/skills/reactive-resume

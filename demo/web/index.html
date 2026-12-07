@@ -24,12 +24,16 @@
       "license": "https://opensource.org/licenses/MIT"
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231947e5'/><text x='50%' y='68%' font-family='monospace' font-weight='bold' font-size='56' fill='white' text-anchor='middle'>Rx</text></svg>" />
   <style>
     .landing-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
+      padding: 1.5rem 1.5rem 4.5rem;
     }
     .landing-nav {
       display: flex;
@@ -37,10 +41,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding: 1rem 0 2.5rem;
+      padding: 0.75rem 0 1.75rem;
       border-bottom: 1px solid var(--color-rule);
     }
     .landing-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.05rem;
@@ -51,7 +58,7 @@
     .landing-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
+      gap: 0.65rem 1.15rem;
       align-items: center;
       font-size: 0.9rem;
     }
@@ -62,25 +69,41 @@
     .landing-links a:hover {
       color: var(--color-accent);
     }
+    .landing-links a.nav-cta {
+      background: var(--color-accent);
+      color: #ffffff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .landing-links a.nav-cta:hover {
+      background: var(--color-accent-hover);
+      color: #ffffff;
+    }
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 4rem 0 2.75rem;
       display: grid;
-      gap: 1.75rem;
+      gap: 1.4rem;
     }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      width: fit-content;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--color-accent);
+      background: rgba(25, 71, 229, 0.08);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
       font-weight: 600;
     }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
       line-height: 1.06;
       letter-spacing: -0.03em;
       color: var(--color-ink);
@@ -88,10 +111,10 @@
       margin: 0;
     }
     .hero p {
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       line-height: 1.6;
       color: var(--color-ink-2);
-      max-width: 58ch;
+      max-width: 60ch;
       margin: 0;
     }
     .hero-actions {
@@ -99,9 +122,9 @@
       flex-wrap: wrap;
       gap: 0.875rem;
       align-items: center;
-      margin-top: 0.5rem;
+      margin-top: 0.25rem;
     }
-    .btn-primary {
+    .btn-primary-link {
       background: var(--color-accent);
       color: #ffffff;
       padding: 0.75rem 1.35rem;
@@ -109,40 +132,178 @@
       font-weight: 600;
       text-decoration: none;
       font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .btn-primary:hover {
+    .btn-primary-link:hover {
       background: var(--color-accent-hover);
     }
-    .install-pill {
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: var(--color-graphite);
       color: var(--color-graphite-ink);
-      padding: 0.75rem 1.15rem;
+      padding: 0.7rem 1rem;
       border-radius: 8px;
       border: 1px solid var(--color-graphite-rule);
+      cursor: pointer;
+    }
+    .copy-pill:hover {
+      border-color: var(--color-accent);
+    }
+    .copy-pill-tag {
+      font-size: 0.72rem;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .surface-tabs-wrap {
+      margin: 1.5rem 0 3rem;
+      border: 1px solid var(--color-graphite-rule);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--color-graphite);
+    }
+    .surface-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid var(--color-graphite-rule);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .surface-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .surface-tab {
+      background: transparent;
+      color: #9ca3af;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .surface-tab[aria-selected="true"] {
+      background: rgba(59, 130, 246, 0.16);
+      color: #ffffff;
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .surface-tab:focus-visible,
+    .copy-btn:focus-visible,
+    .copy-pill:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-graphite-ink);
+      border: 1px solid var(--color-graphite-rule);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .surface-panel {
+      display: none;
+      margin: 0;
+      padding: 1.25rem;
+      color: var(--color-graphite-ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .surface-panel.active {
+      display: block;
+    }
+    .section-block {
+      margin-top: 4rem;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin: 0 0 0.5rem;
+      color: var(--color-ink);
+    }
+    .section-lead {
+      color: var(--color-ink-2);
+      margin: 0 0 1.5rem;
+      max-width: 65ch;
     }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.25rem;
-      margin: 3rem 0;
+      margin: 1.5rem 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+    .module-card {
+      background: var(--color-paper-elevated);
+      border: 1px solid var(--color-rule);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .module-card code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+    .module-card p {
+      margin: 0.4rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--color-muted);
     }
     .feature-card {
       background: var(--color-paper-elevated);
       border: 1px solid var(--color-rule);
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.35rem;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .feature-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
     .feature-card h3 {
       font-family: var(--font-display);
-      font-size: 1.05rem;
-      margin: 0 0 0.5rem;
+      font-size: 1.02rem;
+      margin: 0;
       color: var(--color-ink);
     }
     .feature-card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: var(--color-muted);
       margin: 0;
@@ -151,19 +312,29 @@
       background: var(--color-graphite);
       color: var(--color-graphite-ink);
       border: 1px solid var(--color-graphite-rule);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.6;
+      font-size: 0.78rem;
+      line-height: 1.55;
       overflow-x: auto;
-      max-width: 100%;
-      box-sizing: border-box;
+      margin: 0;
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .arch-frame {
+      background: var(--color-paper-elevated);
+      border: 1px solid var(--color-rule);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .arch-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
     .landing-footer {
-      margin-top: 4rem;
+      margin-top: 4.5rem;
       padding-top: 2rem;
       border-top: 1px solid var(--color-rule);
       display: flex;
@@ -173,12 +344,24 @@
       font-size: 0.85rem;
       color: var(--color-muted);
     }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links a {
+      color: var(--color-ink-2);
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
   </style>
 </head>
 <body>
   <div class="landing-wrap">
     <nav class="landing-nav" aria-label="Primary Navigation">
-      <a class="landing-brand" href="index.html" style="display: inline-flex; align-items: center; gap: 0.65rem;">
+      <a class="landing-brand" href="index.html">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="rx-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -194,44 +377,45 @@
         <span>reactive-resume-api-client-js</span>
       </a>
       <div class="landing-links">
+        <a href="#modules">Modules</a>
         <a href="#architecture">Architecture</a>
         <a href="#installation">Install</a>
         <a href="#examples">Examples</a>
-        <a href="workbench.html">Interactive Workbench</a>
         <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.npmjs.com/package/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer">npm</a>
+        <a class="nav-cta" href="workbench.html">Workbench</a>
       </div>
     </nav>
 
     <section class="hero">
-      <span class="hero-eyebrow">Reactive Resume v6.1.1</span>
+      <span class="hero-eyebrow">Reactive Resume v6.1.1 · SDK v1.1.0</span>
       <h1>Type-safe SDK, CLI, and MCP server.</h1>
       <p>
-        Built on native fetch with dual ESM and CommonJS exports. Manage resumes, standalone cover letters,
-        document trash, custom domains, career facts, and AI workflows from TypeScript or the terminal.
+        Built on native fetch with zero runtime dependencies and dual ESM/CommonJS exports.
+        Manage resumes, standalone cover letters, document trash, custom domains, career facts,
+        and AI workflows across Node.js 20+, Bun, Deno, Cloudflare Workers, and browsers.
       </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="workbench.html">Open Interactive Workbench</a>
-        <code class="install-pill">npm install reactive-resume-api-client-js</code>
+        <a class="btn-primary-link" href="workbench.html">Open Interactive Workbench</a>
+        <button type="button" class="copy-pill" data-copy="npm install reactive-resume-api-client-js" aria-label="Copy npm install command">
+          <span>npm install reactive-resume-api-client-js</span>
+          <span class="copy-pill-tag">Copy</span>
+        </button>
       </div>
     </section>
 
-    <section class="grid-3">
-      <article class="feature-card">
-        <h3>14 API Modules</h3>
-        <p>Full coverage for Resumes, Cover Letters, Documents, Custom Domains, Applications, Files, Career, System Health, and AI.</p>
-      </article>
-      <article class="feature-card">
-        <h3>Built-in CLI &amp; MCP</h3>
-        <p>Run <code>rxresume</code> from your terminal or start <code>rxresume mcp</code> to expose tools to Claude Desktop and Cursor.</p>
-      </article>
-      <article class="feature-card">
-        <h3>Offline Mock &amp; JSON Resume</h3>
-        <p>Test without a live server using <code>MockRxResumeClient</code> and convert to standard JSON Resume with <code>toJsonResume</code>.</p>
-      </article>
-    </section>
+    <section class="surface-tabs-wrap" aria-label="Quick Start Surfaces">
+      <div class="surface-tablist" role="tablist" aria-label="Integration Surfaces">
+        <div class="surface-tab-group">
+          <button type="button" class="surface-tab" role="tab" aria-selected="true" aria-controls="panel-sdk" id="tab-sdk">TypeScript SDK</button>
+          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-cli" id="tab-cli">rxresume CLI</button>
+          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-mcp" id="tab-mcp">MCP Server</button>
+          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-skill" id="tab-skill">Agent Skill</button>
+        </div>
+        <button type="button" class="copy-btn" id="surfaceCopyBtn">Copy</button>
+      </div>
 
-    <pre class="code-beat"><code>import { RxResumeClient } from "reactive-resume-api-client-js";
+      <pre class="surface-panel active" id="panel-sdk" role="tabpanel" aria-labelledby="tab-sdk"><code>import { RxResumeClient } from "reactive-resume-api-client-js";
 
 const client = new RxResumeClient({
   baseUrl: process.env.RXRESUME_URL || "https://rxresu.me",
@@ -242,58 +426,170 @@ const health = await client.health();
 const resumes = await client.resumes.list();
 const coverLetters = await client.coverLetters.list();</code></pre>
 
-    <section id="architecture" style="margin-top: 4rem;">
-      <h2 style="font-family: var(--font-display); font-size: 1.65rem; margin-bottom: 1rem;">Architecture</h2>
-      <p style="color: var(--color-ink-2); margin-bottom: 1.5rem;">Zero-dependency core client powering TypeScript apps, the <code>rxresume</code> CLI, and the stdio MCP server.</p>
-      <div style="background: var(--color-paper-elevated); border: 1px solid var(--color-rule); border-radius: 12px; padding: 1rem;">
-        <img src="assets/architecture.svg" alt="Reactive Resume JS SDK Architecture" style="width: 100%; height: auto; display: block;" />
+      <pre class="surface-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli"><code>export RXRESUME_URL="https://rxresu.me"
+export RXRESUME_API_KEY="your-api-key"
+
+npx rxresume health
+npx rxresume resumes list
+npx rxresume resumes create "Senior Engineer"
+npx rxresume documents counts
+npx rxresume career facts</code></pre>
+
+      <pre class="surface-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp"><code>{
+  "mcpServers": {
+    "reactive-resume": {
+      "command": "npx",
+      "args": ["rxresume", "mcp"],
+      "env": {
+        "RXRESUME_URL": "https://rxresu.me",
+        "RXRESUME_API_KEY": "your-api-key"
+      }
+    }
+  }
+}</code></pre>
+
+      <pre class="surface-panel" id="panel-skill" role="tabpanel" aria-labelledby="tab-skill"><code># Install the Agent Skill for Antigravity, Claude Code, or Cursor
+npx skills add AtaCanYmc/reactive-resume-api-client-js</code></pre>
+    </section>
+
+    <section id="modules" class="section-block">
+      <h2 class="section-heading">14 API Modules</h2>
+      <p class="section-lead">Every Reactive Resume v6.1.1 domain is mounted on <code>RxResumeClient</code> with strict TypeScript definitions.</p>
+      <div class="modules-grid">
+        <article class="module-card"><code>client.system</code><p>Server health, version, database, storage, and Redis status.</p></article>
+        <article class="module-card"><code>client.resumes</code><p>CRUD, import/export, PDF download, lock, passwords, versions, and stats.</p></article>
+        <article class="module-card"><code>client.coverLetters</code><p>Standalone cover letter CRUD and multi-format export.</p></article>
+        <article class="module-card"><code>client.documents</code><p>Document counts, trash, restore, and permanent purge.</p></article>
+        <article class="module-card"><code>client.customDomain</code><p>Custom hostname setup, DNS verification, and removal.</p></article>
+        <article class="module-card"><code>client.applications</code><p>Job application tracking, pipeline stats, tags, and bulk import.</p></article>
+        <article class="module-card"><code>client.files</code><p>Upload user assets (avatars, attachments) and delete files.</p></article>
+        <article class="module-card"><code>client.career</code><p>Global career profile and career facts management.</p></article>
+        <article class="module-card"><code>client.auth</code><p>List auth providers, export account data, and delete account.</p></article>
+        <article class="module-card"><code>client.statistics</code><p>Instance-wide user, GitHub star, and resume counts.</p></article>
+        <article class="module-card"><code>client.agent</code><p>AI agent threads, messages, stream resume, and action revert.</p></article>
+        <article class="module-card"><code>client.aiProviders</code><p>Configure, update, test, and remove AI provider keys.</p></article>
+        <article class="module-card"><code>client.ai</code><p>Parse PDF/DOCX resumes, chat, and run AI resume analysis.</p></article>
+        <article class="module-card"><code>client.flags</code><p>Inspect server-side feature flags.</p></article>
       </div>
     </section>
 
-    <section id="installation" style="margin-top: 4rem;">
-      <h2 style="font-family: var(--font-display); font-size: 1.65rem; margin-bottom: 1rem;">Installation</h2>
-      <div class="grid-3" style="margin-top: 1rem;">
+    <section id="architecture" class="section-block">
+      <h2 class="section-heading">Architecture</h2>
+      <p class="section-lead">Zero-dependency core client powering TypeScript apps, the <code>rxresume</code> CLI, and the stdio MCP server.</p>
+      <div class="arch-frame">
+        <img src="assets/architecture.svg" alt="Reactive Resume JS SDK Architecture" />
+      </div>
+    </section>
+
+    <section id="installation" class="section-block">
+      <h2 class="section-heading">Installation</h2>
+      <div class="grid-2">
         <article class="feature-card">
-          <h3>npm / pnpm / bun</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>npm install reactive-resume-api-client-js</code></pre>
+          <div class="feature-card-head">
+            <h3>npm / pnpm / bun</h3>
+            <button type="button" class="copy-btn" data-copy="npm install reactive-resume-api-client-js">Copy</button>
+          </div>
+          <pre class="code-beat"><code>npm install reactive-resume-api-client-js</code></pre>
         </article>
         <article class="feature-card">
-          <h3>Homebrew (CLI)</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>brew install AtaCanYmc/tap/rxresume-js</code></pre>
+          <div class="feature-card-head">
+            <h3>Homebrew (CLI)</h3>
+            <button type="button" class="copy-btn" data-copy="brew install AtaCanYmc/tap/rxresume-js">Copy</button>
+          </div>
+          <pre class="code-beat"><code>brew install AtaCanYmc/tap/rxresume-js</code></pre>
         </article>
         <article class="feature-card">
-          <h3>Docker Demo</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>docker compose up -d</code></pre>
+          <div class="feature-card-head">
+            <h3>Agent Skill</h3>
+            <button type="button" class="copy-btn" data-copy="npx skills add AtaCanYmc/reactive-resume-api-client-js">Copy</button>
+          </div>
+          <pre class="code-beat"><code>npx skills add AtaCanYmc/reactive-resume-api-client-js</code></pre>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card-head">
+            <h3>Docker Demo</h3>
+            <button type="button" class="copy-btn" data-copy="docker compose up -d">Copy</button>
+          </div>
+          <pre class="code-beat"><code>docker compose up -d</code></pre>
         </article>
       </div>
     </section>
 
-    <section id="examples" style="margin-top: 4rem;">
-      <h2 style="font-family: var(--font-display); font-size: 1.65rem; margin-bottom: 1rem;">Examples</h2>
-      <div class="grid-3" style="margin-top: 1rem;">
+    <section id="examples" class="section-block">
+      <h2 class="section-heading">Examples</h2>
+      <div class="grid-3">
         <article class="feature-card">
           <h3>CLI Usage</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>rxresume health
+          <pre class="code-beat"><code>rxresume health
 rxresume resumes list
 rxresume cover-letters list</code></pre>
         </article>
         <article class="feature-card">
           <h3>JSON Resume</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>const jr = toJsonResume(resume);
+          <pre class="code-beat"><code>const jr = toJsonResume(resume);
 const { valid } = validateJsonResume(jr);</code></pre>
         </article>
         <article class="feature-card">
           <h3>Offline Testing</h3>
-          <pre class="code-beat" style="margin-top: 0.75rem; padding: 0.9rem;"><code>const mock = new MockRxResumeClient();
+          <pre class="code-beat"><code>const mock = new MockRxResumeClient();
 await mock.resumes.create({ basics: { name: "Ada" } });</code></pre>
         </article>
       </div>
     </section>
 
     <footer class="landing-footer">
-      <span>MIT License — reactive-resume-api-client-js</span>
-      <span>Node.js 20+ · Bun · Deno · Cloudflare Workers · Browsers</span>
+      <span>MIT License — reactive-resume-api-client-js · Node.js 20+ · Bun · Deno · Cloudflare Workers · Browsers</span>
+      <div class="footer-links">
+        <a href="workbench.html">Workbench</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+      </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll(".surface-tab");
+      const panels = document.querySelectorAll(".surface-panel");
+      const surfaceCopyBtn = document.getElementById("surfaceCopyBtn");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+          panels.forEach((p) => p.classList.remove("active"));
+          tab.setAttribute("aria-selected", "true");
+          const target = document.getElementById(tab.getAttribute("aria-controls"));
+          if (target) target.classList.add("active");
+        });
+      });
+
+      function flashCopied(btn, label) {
+        const original = btn.textContent;
+        btn.textContent = label || "Copied";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1400);
+      }
+
+      if (surfaceCopyBtn) {
+        surfaceCopyBtn.addEventListener("click", async () => {
+          const active = document.querySelector(".surface-panel.active");
+          if (!active) return;
+          await navigator.clipboard.writeText(active.textContent || "");
+          flashCopied(surfaceCopyBtn, "Copied");
+        });
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          if (!text) return;
+          await navigator.clipboard.writeText(text);
+          const tag = btn.querySelector(".copy-pill-tag");
+          flashCopied(tag || btn, "Copied");
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
