@@ -85,7 +85,7 @@ export async function handleMcpRequest(
       result: {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "reactive-resume-mcp", version: "1.2.0" }, // x-release-please-version
+        serverInfo: { name: "reactive-resume-mcp", version: "1.0.1" }, // x-release-please-version
       },
     };
   }
