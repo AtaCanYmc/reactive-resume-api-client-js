@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.0.1...reactive-resume-api-client-js-v1.1.0) (2026-12-07)
+
+
+### Features
+
+* update landing brand SVG and styles for improved aesthetics ([f7508a0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/f7508a00de8fef1ab33594dfadfc8b90ee927c2a))
+
 ## [1.0.1](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.0.1...reactive-resume-api-client-js-v1.0.1) (2026-12-07)
 
 
