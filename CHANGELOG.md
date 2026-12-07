@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.1.0...reactive-resume-api-client-js-v1.2.0) (2026-12-07)
+
+
+### Features
+
+* add Agent Skill documentation and Turkish translation for reactive-resume ([93c9fd0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/93c9fd056cc507c2f1176527bfcbd1111d0babf8))
+* add Agent Skill usage instructions to README ([4f554b9](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/4f554b976cade3280b0bf899266c9ba9cdd360e7))
+
 ## [1.1.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.0.1...reactive-resume-api-client-js-v1.1.0) (2026-12-07)
 
 
