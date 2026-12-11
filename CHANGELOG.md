@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.4.0...reactive-resume-api-client-js-v1.4.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **ci:** pass --userconfig ~/.npmrc for GitHub Packages publish ([d5a7a15](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/d5a7a153bdcb21169ecd4b3443e75e30ce7d96bd))
+
 ## [1.4.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.3.0...reactive-resume-api-client-js-v1.4.0) (2026-12-07)
 
 

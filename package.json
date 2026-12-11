@@ -1,6 +1,6 @@
 {
   "name": "reactive-resume-api-client-js",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
   "author": "Ata Can Yaymacı",
   "license": "MIT",
