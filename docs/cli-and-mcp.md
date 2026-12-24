@@ -4,24 +4,24 @@
 
 ## CLI
 
+Run it without installing:
+
 ```bash
+npx -y reactive-resume-api-client-js setup
+npx -y reactive-resume-api-client-js health
+```
+
+`setup` asks for your instance address and API key, saves them to `.env` in the current directory, tests the connection, and prints an MCP configuration.
+
+### Install the `rxresume` command
+
+```bash
+npm install -g reactive-resume-api-client-js
+# or
 brew install AtaCanYmc/tap/rxresume-js
-rxresume setup
-rxresume health
 ```
 
-`rxresume setup` asks for your instance address and API key, saves them to `.env` in the current directory, tests the connection, and prints an MCP configuration.
-
-### Run it from an npm install
-
-In version 1.4.0, `rxresume` exits without output when it is started through an npm bin link. That includes `npx`, npm scripts, and global installs. Run the entry file instead:
-
-```bash
-npm install reactive-resume-api-client-js
-node node_modules/reactive-resume-api-client-js/dist/cli/index.js health
-```
-
-The Homebrew formula is not affected.
+The rest of this guide uses `rxresume`. Without an install, replace it with `npx -y reactive-resume-api-client-js`. There is no npm package called `rxresume`, so `npx rxresume` works only where this package is already installed.
 
 ### Commands
 
@@ -72,8 +72,8 @@ Most clients, including Claude Desktop and Cursor, read this configuration forma
 {
   "mcpServers": {
     "reactive-resume": {
-      "command": "rxresume",
-      "args": ["mcp"],
+      "command": "npx",
+      "args": ["-y", "reactive-resume-api-client-js", "mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"
@@ -83,7 +83,7 @@ Most clients, including Claude Desktop and Cursor, read this configuration forma
 }
 ```
 
-This expects the Homebrew install. For an npm install, use `"command": "node"` and `"args": ["/absolute/path/to/node_modules/reactive-resume-api-client-js/dist/cli/index.js", "mcp"]`.
+If you installed the `rxresume` command, you can use `"command": "rxresume"` and `"args": ["mcp"]` instead.
 
 Restart the client, then ask it to check the Reactive Resume connection. It should call `setup_status`.
 

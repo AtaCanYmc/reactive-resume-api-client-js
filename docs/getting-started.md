@@ -100,7 +100,7 @@ Do not put an API key in browser code that other people can load. Anyone who ope
 | `Authentication failed: ...` | The server returned 401 or 403 | Check that the key belongs to this instance and is still active |
 | `Resource not found: ...` | The server returned 404 | Check the ID, and that `baseUrl` has no extra path |
 | `Network or connection error occurred: ...` | The server is unreachable, the request timed out, or the browser blocked it | Check the address, raise `timeout`, or call from a server |
-| `rxresume` prints nothing | Version 1.4.0 was started through an npm bin link | [Run the entry file](cli-and-mcp.md#run-it-from-an-npm-install) or install with Homebrew |
+| `rxresume` prints nothing | Version 1.4.0 or earlier was installed with npm | Upgrade to 1.4.1 or later |
 
 ## Next steps
 

@@ -46,9 +46,17 @@ Kılavuzlar İngilizcedir.
 npm install reactive-resume-api-client-js
 ```
 
-`pnpm add`, `yarn add` ve `bun add` da kullanılabilir. Komut satırı için Homebrew kullanın:
+`pnpm add`, `yarn add` ve `bun add` da kullanılabilir. Komut satırını kurmadan çalıştırmak için:
 
 ```bash
+npx -y reactive-resume-api-client-js --help
+```
+
+Kalıcı bir `rxresume` komutu için npm veya Homebrew ile kurun:
+
+```bash
+npm install -g reactive-resume-api-client-js
+# veya
 brew install AtaCanYmc/tap/rxresume-js
 ```
 
@@ -61,19 +69,18 @@ rxresume resumes list       # özgeçmişleri JSON olarak yazdırır
 rxresume documents counts   # özgeçmişleri, ön yazıları ve çöp kutusunu sayar
 ```
 
-> [!NOTE]
-> 1.4.0 sürümünde `rxresume`, `npx` dahil npm bağlantıları üzerinden başlatıldığında çıktı vermez. Homebrew ile kurun veya [giriş dosyasını doğrudan çalıştırın](../cli-and-mcp.md#run-it-from-an-npm-install).
+Kalıcı kurulum yapmadıysanız `rxresume` yerine `npx -y reactive-resume-api-client-js` yazın.
 
 ## Yapay zekâ asistanı bağlama
 
-`rxresume mcp`, stdio üzerinden dokuz [Model Context Protocol](https://modelcontextprotocol.io) aracı sunar. Homebrew ile kurduktan sonra MCP istemcinizin yapılandırmasına ekleyin:
+`rxresume mcp`, stdio üzerinden dokuz [Model Context Protocol](https://modelcontextprotocol.io) aracı sunar. MCP istemcinizin yapılandırmasına ekleyin:
 
 ```json
 {
   "mcpServers": {
     "reactive-resume": {
-      "command": "rxresume",
-      "args": ["mcp"],
+      "command": "npx",
+      "args": ["-y", "reactive-resume-api-client-js", "mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"

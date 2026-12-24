@@ -49,15 +49,19 @@ In `RxResumeClient`:
 Always use the latest `rxresume` release so `.env` auto-loading and all v6.1.1 commands are available:
 
 ```bash
-# Install or upgrade via Homebrew (recommended)
-brew install AtaCanYmc/tap/rxresume-js && brew upgrade AtaCanYmc/tap/rxresume-js
+# Run the latest version without installing
+npx -y reactive-resume-api-client-js@latest health
 
-# Or install from npm and run the entry file
-npm install reactive-resume-api-client-js@latest
-node node_modules/reactive-resume-api-client-js/dist/cli/index.js health
+# Or install the rxresume command with npm
+npm install -g reactive-resume-api-client-js@latest
+
+# Or with Homebrew
+brew install AtaCanYmc/tap/rxresume-js && brew upgrade AtaCanYmc/tap/rxresume-js
 ```
 
-In version 1.4.0, `rxresume` exits with code `0` and no output when started through an npm bin link (`npx`, npm scripts, or global installs). Treat empty output as a failure and run the entry file as shown above.
+If `rxresume` is not installed, replace it with `npx -y reactive-resume-api-client-js` in every command below. Do not use `npx rxresume`, because no npm package has that name.
+
+If the CLI prints nothing and exits with code `0`, it is version 1.4.0 or earlier. Upgrade to 1.4.1 or later.
 
 Global flags:
 
@@ -188,7 +192,7 @@ const counts = await client.documents.getCounts();
 - Verify `RXRESUME_API_KEY` or `RXRESUME_TOKEN` is set in your `.env` file (auto-loaded by `rxresume` CLI), shell environment, or MCP server `env` configuration.
 - Confirm the target instance URL with `rxresume health`.
 - Generate or rotate an API key in Reactive Resume under **Settings -> API Keys**.
-- If `.env` auto-loading or newer commands are missing, upgrade to the latest CLI (`brew upgrade AtaCanYmc/tap/rxresume-js` or `npm install reactive-resume-api-client-js@latest`).
+- If `.env` auto-loading or newer commands are missing, upgrade to the latest CLI (`npm install -g reactive-resume-api-client-js@latest` or `brew upgrade AtaCanYmc/tap/rxresume-js`).
 
 ## Full API Module Reference
 

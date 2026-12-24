@@ -126,20 +126,21 @@ for (const resume of await client.resumes.list()) {
             </div>
             <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden>
               <p>Every command prints JSON, so you can pipe it to other tools.</p>
-              <pre class="code" tabindex="0"><code>brew install AtaCanYmc/tap/rxresume-js
+              <pre class="code" tabindex="0"><code>npx -y reactive-resume-api-client-js setup
 
-rxresume setup
+# or install the rxresume command
+npm install -g reactive-resume-api-client-js
 rxresume health
 rxresume resumes list
 rxresume resumes create "Platform Engineer"</code></pre>
             </div>
             <div role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
-              <p>Install the command line, then add this to Claude Desktop, Cursor, or another MCP client.</p>
+              <p>Add this to Claude Desktop, Cursor, or another MCP client.</p>
               <pre class="code" tabindex="0"><code>{
   "mcpServers": {
     "reactive-resume": {
-      "command": "rxresume",
-      "args": ["mcp"],
+      "command": "npx",
+      "args": ["-y", "reactive-resume-api-client-js", "mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"
