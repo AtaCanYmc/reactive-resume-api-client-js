@@ -80,7 +80,7 @@ export async function runSetupWizard(
           mcpServers: {
             "reactive-resume": {
               command: "npx",
-              args: ["rxresume", "mcp"],
+              args: ["-y", "reactive-resume-api-client-js", "mcp"],
               env: {
                 RXRESUME_URL: baseUrl,
                 ...(apiKey ? { RXRESUME_API_KEY: "${RXRESUME_API_KEY}" } : {}),
@@ -212,12 +212,17 @@ Options:
   return 1;
 }
 
-const isMain =
-  typeof process !== "undefined" &&
-  process.argv[1] &&
-  (process.argv[1].endsWith("cli/index.js") || process.argv[1].endsWith("cli/index.ts"));
+/** npm starts the CLI through a symlink (`.bin/rxresume`), so resolve it before comparing. */
+function isCliEntry(scriptPath: string | undefined): boolean {
+  if (!scriptPath) return false;
+  try {
+    return /[\\/]cli[\\/]index\.[jt]s$/.test(fs.realpathSync(scriptPath));
+  } catch {
+    return false;
+  }
+}
 
-if (isMain) {
+if (isCliEntry(process.argv[1])) {
   runCli(process.argv.slice(2)).then((code) => {
     if (code !== 0) process.exit(code);
   });
