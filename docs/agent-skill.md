@@ -1,27 +1,31 @@
-[Back to Documentation Index](README.md)
+[Back to the documentation index](README.md)
 
-# Agent Skill (`skills/reactive-resume`)
+# Agent skill
 
-This repository ships an Agent Skill at [`skills/reactive-resume/SKILL.md`](../skills/reactive-resume/SKILL.md) for AI coding assistants (Antigravity, Claude Code, Cursor).
+The skill in [`skills/reactive-resume/`](../skills/reactive-resume/SKILL.md) teaches coding agents such as Claude Code, Cursor, and Antigravity how to use the SDK, the CLI, and the MCP server. It also tells them how to handle credentials and when to ask before deleting something.
 
-## Installation
-
-Install via the Skills CLI:
+## Install
 
 ```bash
 npx skills add AtaCanYmc/reactive-resume-api-client-js
 ```
 
-Or copy or symlink `skills/reactive-resume` into your agent's skills directory.
+You can also copy or symlink `skills/reactive-resume` into your agent's skills directory.
 
-## Directory Layout
+## Skill or MCP server?
 
-| File | Description |
+| | Skill | MCP server |
+| :--- | :--- | :--- |
+| Gives the agent | Instructions | Tools it can call |
+| Use it to | Write code that uses the SDK | Work with your resumes in a conversation |
+| Needs an API key | No | Yes |
+
+They work well together. See [Connect a client](cli-and-mcp.md#connect-a-client) to set up the server.
+
+## Contents
+
+| File | Purpose |
 | :--- | :--- |
-| [`skills/reactive-resume/README.md`](../skills/reactive-resume/README.md) | Skill overview and quick setup |
-| [`skills/reactive-resume/SKILL.md`](../skills/reactive-resume/SKILL.md) | Primary instructions, surface selection, CLI, MCP, and SDK patterns |
-| [`skills/reactive-resume/references/api-modules.md`](../skills/reactive-resume/references/api-modules.md) | Method signatures for all 14 `RxResumeClient` modules |
-
-## Pairing with the MCP Server
-
-The skill works alongside `rxresume mcp`. Configure your assistant's MCP settings to run `npx rxresume mcp` with `RXRESUME_URL` and `RXRESUME_API_KEY` (see [CLI & MCP Server](cli-and-mcp.md)).
+| [`SKILL.md`](../skills/reactive-resume/SKILL.md) | Main instructions, safety rules, and troubleshooting |
+| [`references/api-modules.md`](../skills/reactive-resume/references/api-modules.md) | Method signatures for all 14 modules |
+| [`README.md`](../skills/reactive-resume/README.md) | Overview for people |

@@ -24,5 +24,5 @@ Or copy or symlink `skills/reactive-resume` into your agent's skills directory.
 ## Usage Summary
 
 1. Set `RXRESUME_URL` and `RXRESUME_API_KEY` (or `RXRESUME_TOKEN`).
-2. Use `npx rxresume <command>` for shell operations, `npx rxresume mcp` for MCP tool calling, or `RxResumeClient` in TypeScript/JavaScript.
+2. Use `rxresume <command>` for shell operations, `rxresume mcp` for MCP tool calling, or `RxResumeClient` in TypeScript/JavaScript.
 3. Use `MockRxResumeClient` for offline unit tests.

@@ -18,7 +18,7 @@ Before contributing code, please keep these strict architectural commitments in 
    This SDK is built exclusively on modern web standards (`fetch`, `AbortSignal.timeout`, `Uint8Array`, `JSON`). **Never add external runtime dependencies** to `dependencies` in `package.json`. Everything must run natively across Node.js, Bun, Deno, Edge runtimes, and browsers.
 
 2. **Isomorphic Compatibility:**
-   Code must execute without modification in both Node.js (20+) and browser/edge environments. Avoid Node-only modules (like `node:fs` or `node:path`) in `src/`.
+   Code must execute without modification in both Node.js (20+) and browser/edge environments. Keep Node-only modules (like `node:fs` or `node:path`) inside `src/cli/` and `src/mcp/`.
 
 3. **Strict Typing:**
    All exported APIs, request options, response bodies, and errors must provide comprehensive TypeScript type definitions. Ensure `npm run typecheck` passes with zero errors.
@@ -71,7 +71,6 @@ A developer [`Makefile`](Makefile) is provided for convenience:
 | `make check` | Run typecheck, unit tests, and build |
 | `make test` | Run unit tests with Vitest |
 | `make test-watch` | Run tests in interactive watch mode |
-| `make test-cov` | Run tests with coverage reporting |
 | `make typecheck` | Run `tsc --noEmit` |
 | `make build` | Build ESM & CJS distribution bundles via `tsup` |
 | `make demo` | Build SDK and start the interactive web demo server |
@@ -84,7 +83,7 @@ A developer [`Makefile`](Makefile) is provided for convenience:
 We use [Vitest](https://vitest.dev/) for unit testing. All new endpoints, methods, and bug fixes must include corresponding tests in the `tests/` directory.
 
 - Tests should mock `fetch` or use mock responses rather than calling live servers.
-- Ensure all 32+ existing tests continue to pass:
+- Ensure all existing tests continue to pass:
   ```bash
   npm test
   ```

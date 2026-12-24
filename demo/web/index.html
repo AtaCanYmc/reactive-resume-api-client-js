@@ -3,443 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>reactive-resume-api-client-js — TypeScript SDK, CLI &amp; MCP Server</title>
-  <meta name="description" content="Unofficial type-safe TypeScript/JavaScript SDK, rxresume CLI, and MCP server for Reactive Resume v6.1.1. Zero runtime dependencies, ESM/CJS, JSON Resume interop." />
-  <link rel="canonical" href="https://atacanymc.github.io/reactive-resume-api-client-js/" />
+  <title>Reactive Resume for TypeScript: SDK, CLI, and MCP server</title>
+  <meta name="description" content="TypeScript SDK, command line, and MCP server for Reactive Resume. List, edit, export, and test resumes from code." />
+  <link rel="canonical" href="https://atacanymc.com.tr/reactive-resume-api-client-js/" />
+  <meta name="theme-color" content="#1d3fd1" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="reactive-resume-api-client-js — TypeScript SDK, CLI &amp; MCP Server" />
-  <meta property="og:description" content="Type-safe SDK, CLI, and MCP server for Reactive Resume v6.1.1 with 14 API modules, JSON Resume interop, and offline MockRxResumeClient." />
-  <meta property="og:url" content="https://atacanymc.github.io/reactive-resume-api-client-js/" />
+  <meta property="og:title" content="Reactive Resume for TypeScript" />
+  <meta property="og:description" content="TypeScript SDK, command line, and MCP server for Reactive Resume. List, edit, export, and test resumes from code." />
+  <meta property="og:url" content="https://atacanymc.com.tr/reactive-resume-api-client-js/" />
+  <meta property="og:image" content="https://atacanymc.com.tr/reactive-resume-api-client-js/assets/social.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Reactive Resume for TypeScript, next to a typeset resume" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="reactive-resume-api-client-js" />
-  <meta name="twitter:description" content="TypeScript SDK, CLI, and MCP server for Reactive Resume v6.1.1." />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "SoftwareSourceCode",
       "name": "reactive-resume-api-client-js",
-      "operatingSystem": "Node.js 20+, Bun, Deno, Browser",
-      "applicationCategory": "DeveloperApplication",
-      "url": "https://github.com/AtaCanYmc/reactive-resume-api-client-js",
+      "description": "TypeScript SDK, command line, and MCP server for Reactive Resume. List, edit, export, and test resumes from code.",
+      "programmingLanguage": "TypeScript",
+      "codeRepository": "https://github.com/AtaCanYmc/reactive-resume-api-client-js",
       "license": "https://opensource.org/licenses/MIT"
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231947e5'/><text x='50%' y='68%' font-family='monospace' font-weight='bold' font-size='56' fill='white' text-anchor='middle'>Rx</text></svg>" />
-  <style>
-    .landing-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1.5rem 1.5rem 4.5rem;
-    }
-    .landing-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding: 0.75rem 0 1.75rem;
-      border-bottom: 1px solid var(--color-rule);
-    }
-    .landing-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--color-ink);
-      text-decoration: none;
-    }
-    .landing-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem 1.15rem;
-      align-items: center;
-      font-size: 0.9rem;
-    }
-    .landing-links a {
-      color: var(--color-ink-2);
-      text-decoration: none;
-    }
-    .landing-links a:hover {
-      color: var(--color-accent);
-    }
-    .landing-links a.nav-cta {
-      background: var(--color-accent);
-      color: #ffffff;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-    .landing-links a.nav-cta:hover {
-      background: var(--color-accent-hover);
-      color: #ffffff;
-    }
-    .hero {
-      padding: 4rem 0 2.75rem;
-      display: grid;
-      gap: 1.4rem;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      width: fit-content;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-accent);
-      background: rgba(25, 71, 229, 0.08);
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5vw, 3.6rem);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      color: var(--color-ink);
-      max-width: 18ch;
-      margin: 0;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: var(--color-ink-2);
-      max-width: 60ch;
-      margin: 0;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.875rem;
-      align-items: center;
-      margin-top: 0.25rem;
-    }
-    .btn-primary-link {
-      background: var(--color-accent);
-      color: #ffffff;
-      padding: 0.75rem 1.35rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .btn-primary-link:hover {
-      background: var(--color-accent-hover);
-    }
-    .copy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      background: var(--color-graphite);
-      color: var(--color-graphite-ink);
-      padding: 0.7rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--color-graphite-rule);
-      cursor: pointer;
-    }
-    .copy-pill:hover {
-      border-color: var(--color-accent);
-    }
-    .copy-pill-tag {
-      font-size: 0.72rem;
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .surface-tabs-wrap {
-      margin: 1.5rem 0 3rem;
-      border: 1px solid var(--color-graphite-rule);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--color-graphite);
-    }
-    .surface-tablist {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.6rem 0.9rem;
-      border-bottom: 1px solid var(--color-graphite-rule);
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .surface-tab-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .surface-tab {
-      background: transparent;
-      color: #9ca3af;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 0.35rem 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .surface-tab[aria-selected="true"] {
-      background: rgba(59, 130, 246, 0.16);
-      color: #ffffff;
-      border-color: rgba(59, 130, 246, 0.45);
-    }
-    .surface-tab:focus-visible,
-    .copy-btn:focus-visible,
-    .copy-pill:focus-visible {
-      outline: 2px solid #60a5fa;
-      outline-offset: 2px;
-    }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--color-graphite-ink);
-      border: 1px solid var(--color-graphite-rule);
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-    .surface-panel {
-      display: none;
-      margin: 0;
-      padding: 1.25rem;
-      color: var(--color-graphite-ink);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.6;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .surface-panel.active {
-      display: block;
-    }
-    .section-block {
-      margin-top: 4rem;
-    }
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      margin: 0 0 0.5rem;
-      color: var(--color-ink);
-    }
-    .section-lead {
-      color: var(--color-ink-2);
-      margin: 0 0 1.5rem;
-      max-width: 65ch;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin: 1.5rem 0;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0;
-    }
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.9rem;
-    }
-    .module-card {
-      background: var(--color-paper-elevated);
-      border: 1px solid var(--color-rule);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
-    }
-    .module-card code {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--color-accent);
-      font-weight: 600;
-    }
-    .module-card p {
-      margin: 0.4rem 0 0;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: var(--color-muted);
-    }
-    .feature-card {
-      background: var(--color-paper-elevated);
-      border: 1px solid var(--color-rule);
-      border-radius: 12px;
-      padding: 1.35rem;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .feature-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .feature-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      margin: 0;
-      color: var(--color-ink);
-    }
-    .feature-card p {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--color-muted);
-      margin: 0;
-    }
-    .code-beat {
-      background: var(--color-graphite);
-      color: var(--color-graphite-ink);
-      border: 1px solid var(--color-graphite-rule);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.55;
-      overflow-x: auto;
-      margin: 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .arch-frame {
-      background: var(--color-paper-elevated);
-      border: 1px solid var(--color-rule);
-      border-radius: 12px;
-      padding: 1rem;
-    }
-    .arch-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .landing-footer {
-      margin-top: 4.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--color-rule);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--color-muted);
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-links a {
-      color: var(--color-ink-2);
-      text-decoration: none;
-    }
-    .footer-links a:hover {
-      color: var(--color-accent);
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+  <link rel="stylesheet" href="landing.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d3fd1'/><path d='M9 6h14v20H9z' fill='white'/><path d='M12 11h8M12 15h8M12 19h5' stroke='%231d3fd1' stroke-width='2'/></svg>" />
 </head>
 <body>
-  <div class="landing-wrap">
-    <nav class="landing-nav" aria-label="Primary Navigation">
-      <a class="landing-brand" href="index.html">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="rx-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3b82f6" />
-              <stop offset="100%" stop-color="#1d4ed8" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="4" fill="url(#rx-grad)" />
-          <rect x="1" y="1" width="30" height="30" rx="3" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" />
-          <path d="M9 9H17.5C19.9853 9 22 11.0147 22 13.5C22 15.9853 19.9853 18 17.5 18H12.5V23H9V9Z" fill="#ffffff" />
-          <path d="M16.5 18L22.5 23H18.5L13.5 18H16.5Z" fill="#dbeafe" />
-        </svg>
-        <span>reactive-resume-api-client-js</span>
-      </a>
-      <div class="landing-links">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="./">reactive-resume-api-client-js</a>
         <a href="#modules">Modules</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#installation">Install</a>
-        <a href="#examples">Examples</a>
-        <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.npmjs.com/package/reactive-resume-api-client-js" target="_blank" rel="noopener noreferrer">npm</a>
-        <a class="nav-cta" href="workbench.html">Workbench</a>
-      </div>
-    </nav>
+        <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/docs#readme">Docs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js">GitHub</a>
+      </nav>
 
-    <section class="hero">
-      <span class="hero-eyebrow">Reactive Resume v1.4.0 · SDK v1.2.0</span> <!-- x-release-please-version -->
-      <h1>Type-safe SDK, CLI, and MCP server.</h1>
-      <p>
-        Built on native fetch with zero runtime dependencies and dual ESM/CommonJS exports.
-        Manage resumes, standalone cover letters, document trash, custom domains, career facts,
-        and AI workflows across Node.js 20+, Bun, Deno, Cloudflare Workers, and browsers.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary-link" href="workbench.html">Open Interactive Workbench</a>
-        <button type="button" class="copy-pill" data-copy="npm install reactive-resume-api-client-js" aria-label="Copy npm install command">
-          <span>npm install reactive-resume-api-client-js</span>
-          <span class="copy-pill-tag">Copy</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="surface-tabs-wrap" aria-label="Quick Start Surfaces">
-      <div class="surface-tablist" role="tablist" aria-label="Integration Surfaces">
-        <div class="surface-tab-group">
-          <button type="button" class="surface-tab" role="tab" aria-selected="true" aria-controls="panel-sdk" id="tab-sdk">TypeScript SDK</button>
-          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-cli" id="tab-cli">rxresume CLI</button>
-          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-mcp" id="tab-mcp">MCP Server</button>
-          <button type="button" class="surface-tab" role="tab" aria-selected="false" aria-controls="panel-skill" id="tab-skill">Agent Skill</button>
+      <div class="intro">
+        <h1>Work with Reactive Resume from TypeScript</h1>
+        <div>
+          <p>A typed SDK, a command line, and an MCP server for your resumes, cover letters, and job applications.</p>
+          <div class="install">
+            <code>npm install reactive-resume-api-client-js</code>
+            <button type="button" data-copy="npm install reactive-resume-api-client-js">Copy</button>
+          </div>
+          <p class="version">
+            Version 1.4.0, <!-- x-release-please-version -->
+            for Reactive Resume 6.1.1
+          </p>
         </div>
-        <button type="button" class="copy-btn" id="surfaceCopyBtn">Copy</button>
       </div>
 
-      <pre class="surface-panel active" id="panel-sdk" role="tabpanel" aria-labelledby="tab-sdk"><code>import { RxResumeClient } from "reactive-resume-api-client-js";
+      <div class="stage">
+        <div class="editor">
+          <label for="source">Edit this JSON Resume. The SDK converts it as you type.</label>
+          <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status">{
+  "basics": {
+    "name": "Ada Lovelace",
+    "label": "Mathematician and programmer",
+    "email": "ada@example.com",
+    "location": { "city": "London" },
+    "summary": "Writes programs for machines that have not been built yet."
+  },
+  "work": [
+    {
+      "name": "Analytical Engine",
+      "position": "Programmer",
+      "summary": "Published the first algorithm for a machine, computing Bernoulli numbers."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Notes on the Engine",
+      "description": "Translation of Menabrea, with notes longer than the paper."
+    }
+  ],
+  "skills": [
+    { "name": "Mathematics", "keywords": ["Calculus", "Number theory"] },
+    { "name": "Languages", "keywords": ["French", "Italian"] }
+  ]
+}</textarea>
+          <p class="status" id="status" role="status">Loading the SDK.</p>
+        </div>
+        <article class="sheet" id="sheet" aria-label="Converted resume"></article>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="after-hero">
+      <div class="wrap">
+        <h2>Four ways to use it</h2>
+        <div class="ways">
+          <div role="tablist" aria-label="Ways to use the package" aria-orientation="vertical">
+            <button type="button" role="tab" id="tab-sdk" aria-controls="panel-sdk" aria-selected="true">In your code</button>
+            <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1">In a terminal</button>
+            <button type="button" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1">From an AI assistant</button>
+            <button type="button" role="tab" id="tab-skill" aria-controls="panel-skill" aria-selected="false" tabindex="-1">With a coding agent</button>
+          </div>
+          <div>
+            <div role="tabpanel" id="panel-sdk" aria-labelledby="tab-sdk">
+              <p>Save every resume as a PDF. Runs on Node.js 20.12 or later, Bun, Deno, Cloudflare Workers, and browsers.</p>
+              <pre class="code" tabindex="0"><code>import { writeFile } from "node:fs/promises";
+import { RxResumeClient } from "reactive-resume-api-client-js";
 
 const client = new RxResumeClient({
-  baseUrl: process.env.RXRESUME_URL || "https://rxresu.me",
+  baseUrl: "https://rxresu.me",
   apiKey: process.env.RXRESUME_API_KEY,
 });
 
-const health = await client.health();
-const resumes = await client.resumes.list();
-const coverLetters = await client.coverLetters.list();</code></pre>
+for (const resume of await client.resumes.list()) {
+  const pdf = await client.resumes.downloadPdf(resume.id);
+  await writeFile(`${resume.slug}.pdf`, pdf);
+}</code></pre>
+            </div>
+            <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden>
+              <p>Every command prints JSON, so you can pipe it to other tools.</p>
+              <pre class="code" tabindex="0"><code>brew install AtaCanYmc/tap/rxresume-js
 
-      <pre class="surface-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli"><code>export RXRESUME_URL="https://rxresu.me"
-export RXRESUME_API_KEY="your-api-key"
-
-npx rxresume health
-npx rxresume resumes list
-npx rxresume resumes create "Senior Engineer"
-npx rxresume documents counts
-npx rxresume career facts</code></pre>
-
-      <pre class="surface-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp"><code>{
+rxresume setup
+rxresume health
+rxresume resumes list
+rxresume resumes create "Platform Engineer"</code></pre>
+            </div>
+            <div role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
+              <p>Install the command line, then add this to Claude Desktop, Cursor, or another MCP client.</p>
+              <pre class="code" tabindex="0"><code>{
   "mcpServers": {
     "reactive-resume": {
-      "command": "npx",
-      "args": ["rxresume", "mcp"],
+      "command": "rxresume",
+      "args": ["mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"
@@ -447,149 +147,129 @@ npx rxresume career facts</code></pre>
     }
   }
 }</code></pre>
-
-      <pre class="surface-panel" id="panel-skill" role="tabpanel" aria-labelledby="tab-skill"><code># Install the Agent Skill for Antigravity, Claude Code, or Cursor
-npx skills add AtaCanYmc/reactive-resume-api-client-js</code></pre>
-    </section>
-
-    <section id="modules" class="section-block">
-      <h2 class="section-heading">14 API Modules</h2>
-      <p class="section-lead">Every Reactive Resume v6.1.1 domain is mounted on <code>RxResumeClient</code> with strict TypeScript definitions.</p>
-      <div class="modules-grid">
-        <article class="module-card"><code>client.system</code><p>Server health, version, database, storage, and Redis status.</p></article>
-        <article class="module-card"><code>client.resumes</code><p>CRUD, import/export, PDF download, lock, passwords, versions, and stats.</p></article>
-        <article class="module-card"><code>client.coverLetters</code><p>Standalone cover letter CRUD and multi-format export.</p></article>
-        <article class="module-card"><code>client.documents</code><p>Document counts, trash, restore, and permanent purge.</p></article>
-        <article class="module-card"><code>client.customDomain</code><p>Custom hostname setup, DNS verification, and removal.</p></article>
-        <article class="module-card"><code>client.applications</code><p>Job application tracking, pipeline stats, tags, and bulk import.</p></article>
-        <article class="module-card"><code>client.files</code><p>Upload user assets (avatars, attachments) and delete files.</p></article>
-        <article class="module-card"><code>client.career</code><p>Global career profile and career facts management.</p></article>
-        <article class="module-card"><code>client.auth</code><p>List auth providers, export account data, and delete account.</p></article>
-        <article class="module-card"><code>client.statistics</code><p>Instance-wide user, GitHub star, and resume counts.</p></article>
-        <article class="module-card"><code>client.agent</code><p>AI agent threads, messages, stream resume, and action revert.</p></article>
-        <article class="module-card"><code>client.aiProviders</code><p>Configure, update, test, and remove AI provider keys.</p></article>
-        <article class="module-card"><code>client.ai</code><p>Parse PDF/DOCX resumes, chat, and run AI resume analysis.</p></article>
-        <article class="module-card"><code>client.flags</code><p>Inspect server-side feature flags.</p></article>
-      </div>
-    </section>
-
-    <section id="architecture" class="section-block">
-      <h2 class="section-heading">Architecture</h2>
-      <p class="section-lead">Zero-dependency core client powering TypeScript apps, the <code>rxresume</code> CLI, and the stdio MCP server.</p>
-      <div class="arch-frame">
-        <img src="assets/architecture.svg" alt="Reactive Resume JS SDK Architecture" />
-      </div>
-    </section>
-
-    <section id="installation" class="section-block">
-      <h2 class="section-heading">Installation</h2>
-      <div class="grid-2">
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <h3>npm / pnpm / bun</h3>
-            <button type="button" class="copy-btn" data-copy="npm install reactive-resume-api-client-js">Copy</button>
+            </div>
+            <div role="tabpanel" id="panel-skill" aria-labelledby="tab-skill" hidden>
+              <p>Install the skill to teach Claude Code, Cursor, or Antigravity how to use the SDK.</p>
+              <pre class="code" tabindex="0"><code>npx skills add AtaCanYmc/reactive-resume-api-client-js</code></pre>
+            </div>
           </div>
-          <pre class="code-beat"><code>npm install reactive-resume-api-client-js</code></pre>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <h3>Homebrew (CLI)</h3>
-            <button type="button" class="copy-btn" data-copy="brew install AtaCanYmc/tap/rxresume-js">Copy</button>
-          </div>
-          <pre class="code-beat"><code>brew install AtaCanYmc/tap/rxresume-js</code></pre>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <h3>Agent Skill</h3>
-            <button type="button" class="copy-btn" data-copy="npx skills add AtaCanYmc/reactive-resume-api-client-js">Copy</button>
-          </div>
-          <pre class="code-beat"><code>npx skills add AtaCanYmc/reactive-resume-api-client-js</code></pre>
-        </article>
-        <article class="feature-card">
-          <div class="feature-card-head">
-            <h3>Docker Demo</h3>
-            <button type="button" class="copy-btn" data-copy="docker compose up -d">Copy</button>
-          </div>
-          <pre class="code-beat"><code>docker compose up -d</code></pre>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section id="examples" class="section-block">
-      <h2 class="section-heading">Examples</h2>
-      <div class="grid-3">
-        <article class="feature-card">
-          <h3>CLI Usage</h3>
-          <pre class="code-beat"><code>rxresume health
-rxresume resumes list
-rxresume cover-letters list</code></pre>
-        </article>
-        <article class="feature-card">
-          <h3>JSON Resume</h3>
-          <pre class="code-beat"><code>const jr = toJsonResume(resume);
-const { valid } = validateJsonResume(jr);</code></pre>
-        </article>
-        <article class="feature-card">
-          <h3>Offline Testing</h3>
-          <pre class="code-beat"><code>const mock = new MockRxResumeClient();
-await mock.resumes.create({ basics: { name: "Ada" } });</code></pre>
-        </article>
+    <section class="tint">
+      <div class="wrap split">
+        <div>
+          <h2>Test without a server</h2>
+          <p class="lead">The mock client keeps resumes and cover letters in memory and has the same methods as the real one. Pass it to your code in unit tests.</p>
+          <p class="lead">Run this example here. It uses the real SDK bundle, and nothing leaves your browser.</p>
+          <button type="button" class="run" id="run">Run example</button>
+        </div>
+        <div>
+          <pre class="code" tabindex="0"><code id="example">const client = new MockRxResumeClient();
+
+const resume = await client.resumes.create({
+  title: "Platform Engineer",
+  basics: { name: "Ada Lovelace" },
+});
+await client.coverLetters.create({ title: "Letter to Acme" });
+
+console.log(resume.id, resume.slug);
+console.log(await client.documents.getCounts());</code></pre>
+          <pre class="output" id="output" role="status" aria-label="Example output" tabindex="0">Output appears here.</pre>
+        </div>
       </div>
     </section>
 
-    <footer class="landing-footer">
-      <span>MIT License — reactive-resume-api-client-js · Node.js 20+ · Bun · Deno · Cloudflare Workers · Browsers</span>
-      <div class="footer-links">
-        <a href="workbench.html">Workbench</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+    <section id="modules">
+      <div class="wrap">
+        <h2>The API, as 14 typed modules</h2>
+        <p class="lead">Each module is a property of the client. Follow a name to see its methods.</p>
+        <div class="modules">
+        <div class="group">
+          <h3>Documents</h3>
+          <dl>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientresumes">client.resumes</a></dt>
+            <dd>Create, edit, import, duplicate, lock, and password-protect resumes. Download PDFs.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientcoverletters">client.coverLetters</a></dt>
+            <dd>Create, edit, and export letters as PDF, DOCX, Markdown, or JSON.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientdocuments">client.documents</a></dt>
+            <dd>Count documents. Trash, restore, or permanently delete them.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientfiles">client.files</a></dt>
+            <dd>Upload and delete pictures and other assets.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>Job search</h3>
+          <dl>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientapplications">client.applications</a></dt>
+            <dd>Track applications, tags, and pipeline statistics. Import in bulk.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientcareer">client.career</a></dt>
+            <dd>Keep a career profile and the facts behind it.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>AI</h3>
+          <dl>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientagent">client.agent</a></dt>
+            <dd>Run agent threads, send messages, and undo the agent’s changes.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientaiproviders">client.aiProviders</a></dt>
+            <dd>Add, test, and remove AI providers.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientai">client.ai</a></dt>
+            <dd>Read PDF and DOCX resumes, chat, and analyze a resume.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>Instance</h3>
+          <dl>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientauth">client.auth</a></dt>
+            <dd>List sign-in providers. Export or delete the account.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientcustomdomain">client.customDomain</a></dt>
+            <dd>Set, verify, and remove a custom domain.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientsystem">client.system</a></dt>
+            <dd>Check the server, database, storage, and Redis.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientstatistics">client.statistics</a></dt>
+            <dd>Count users, resumes, and GitHub stars.</dd>
+            <dt><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md#clientflags">client.flags</a></dt>
+            <dd>Read server feature flags.</dd>
+          </dl>
+        </div>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <script>
-    (function () {
-      const tabs = document.querySelectorAll(".surface-tab");
-      const panels = document.querySelectorAll(".surface-panel");
-      const surfaceCopyBtn = document.getElementById("surfaceCopyBtn");
+    <section class="tint">
+      <div class="wrap">
+        <h2>One request path</h2>
+        <p class="lead">Your code, the command line, and the MCP server all use the same client. Authentication, timeouts, and typed errors work the same everywhere.</p>
+        <div class="figure" tabindex="0" role="group" aria-label="Architecture diagram">
+          <img src="assets/architecture.svg" width="1000" height="400" loading="lazy" alt="Apps, the rxresume CLI, and MCP clients call RxResumeClient. Its 14 modules share one fetch pipeline that adds headers, applies the timeout, and maps errors, then calls the Reactive Resume API." />
+        </div>
+      </div>
+    </section>
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
-          panels.forEach((p) => p.classList.remove("active"));
-          tab.setAttribute("aria-selected", "true");
-          const target = document.getElementById(tab.getAttribute("aria-controls"));
-          if (target) target.classList.add("active");
-        });
-      });
+    <section class="next">
+      <div class="wrap">
+        <h2>Start building</h2>
+        <ul>
+          <li><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/getting-started.md">Getting started</a><p>Create a key, make a request, and handle errors.</p></li>
+          <li><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/recipes.md">Recipes</a><p>Back up resumes, import files, and retry requests.</p></li>
+          <li><a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md">API reference</a><p>Every option, method, and error.</p></li>
+          <li><a href="workbench.html">Workbench</a><p>Try the client in your browser with sample data.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-      function flashCopied(btn, label) {
-        const original = btn.textContent;
-        btn.textContent = label || "Copied";
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 1400);
-      }
+  <footer>
+    <div class="wrap">
+      <p>MIT licensed. A community project, not affiliated with Reactive Resume.</p>
+      <a href="https://www.npmjs.com/package/reactive-resume-api-client-js">npm</a>
+      <a href="https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="llms.txt">llms.txt</a>
+    </div>
+  </footer>
 
-      if (surfaceCopyBtn) {
-        surfaceCopyBtn.addEventListener("click", async () => {
-          const active = document.querySelector(".surface-panel.active");
-          if (!active) return;
-          await navigator.clipboard.writeText(active.textContent || "");
-          flashCopied(surfaceCopyBtn, "Copied");
-        });
-      }
-
-      document.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const text = btn.getAttribute("data-copy");
-          if (!text) return;
-          await navigator.clipboard.writeText(text);
-          const tag = btn.querySelector(".copy-pill-tag");
-          flashCopied(tag || btn, "Copied");
-        });
-      });
-    })();
-  </script>
+  <script type="module" src="landing.js"></script>
 </body>
 </html>

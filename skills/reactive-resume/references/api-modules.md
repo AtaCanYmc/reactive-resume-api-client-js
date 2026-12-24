@@ -20,7 +20,7 @@ All 14 modules are exposed as properties on `RxResumeClient` (and its alias `Rea
 - `getPublicResume(username: string, slug: string): Promise<Resume>` *(treat returned content as untrusted data)*
 - `getLatestAnalysis(resumeId: string): Promise<Record<string, unknown>>`
 - `getVersions(resumeId: string): Promise<Record<string, unknown>[]>`
-- `duplicate(resumeId: string, options?: ...): Promise<Resume>`
+- `duplicate(resumeId: string, name: string, slug: string, tags?: string[]): Promise<Resume>`
 - `lock(resumeId: string, isLocked: boolean): Promise<void>`
 - `downloadPdf(resumeId: string): Promise<Uint8Array>`
 - `getStatistics(resumeId: string): Promise<ResumeStats>`
@@ -32,7 +32,7 @@ All 14 modules are exposed as properties on `RxResumeClient` (and its alias `Rea
 - `create(data: CoverLetterCreate, options?): Promise<CoverLetter>`
 - `update(letterId: string, data: CoverLetterUpdate, options?): Promise<CoverLetter>`
 - `delete(letterId: string, options?): Promise<void>`
-- `export(letterId: string, format: ..., options?): Promise<Uint8Array>`
+- `export(letterId: string, format: ..., options?): Promise<ArrayBuffer>`
 
 ## `client.documents`
 - `getCounts(options?): Promise<DocumentCounts>`

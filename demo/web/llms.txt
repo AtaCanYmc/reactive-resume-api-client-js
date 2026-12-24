@@ -14,5 +14,9 @@
 - Offline testing (`MockRxResumeClient`)
 
 ## Documentation
-- Docs Index: https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/docs
-- Agent Skill: https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/skills/reactive-resume
+- [Getting started](https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/getting-started.md): install, authentication, first request, troubleshooting
+- [Recipes](https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/recipes.md): complete scripts for common tasks
+- [API reference](https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/api-reference.md): client options, errors, and every method
+- [CLI and MCP server](https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/cli-and-mcp.md): commands, configuration, and MCP tools
+- [JSON Resume and testing](https://github.com/AtaCanYmc/reactive-resume-api-client-js/blob/main/docs/json-resume-and-testing.md): field mapping and mock client behavior
+- [Agent skill](https://github.com/AtaCanYmc/reactive-resume-api-client-js/tree/main/skills/reactive-resume): instructions for coding agents

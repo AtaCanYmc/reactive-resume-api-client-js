@@ -24,8 +24,8 @@ Do not use this skill for:
 
 | Surface | Best For | Entry Point |
 | :--- | :--- | :--- |
-| **CLI** | Quick shell inspection, scripting, CI checks | `npx rxresume <command>` |
-| **MCP Server** | AI assistant tool calling over stdio | `npx rxresume mcp` |
+| **CLI** | Quick shell inspection, scripting, CI checks | `rxresume <command>` |
+| **MCP Server** | AI assistant tool calling over stdio | `rxresume mcp` |
 | **TypeScript SDK** | Full 14-module API access in Node.js, Bun, Deno, Workers, or browsers | `new RxResumeClient(options)` |
 | **Mock Client** | Offline unit tests without a live server | `new MockRxResumeClient()` |
 
@@ -49,15 +49,15 @@ In `RxResumeClient`:
 Always use the latest `rxresume` release so `.env` auto-loading and all v6.1.1 commands are available:
 
 ```bash
-# Run latest without global install
-npx -y reactive-resume-api-client-js@latest health
-
-# Or install/upgrade globally via npm
-npm install -g reactive-resume-api-client-js@latest
-
-# Or install/upgrade via Homebrew
+# Install or upgrade via Homebrew (recommended)
 brew install AtaCanYmc/tap/rxresume-js && brew upgrade AtaCanYmc/tap/rxresume-js
+
+# Or install from npm and run the entry file
+npm install reactive-resume-api-client-js@latest
+node node_modules/reactive-resume-api-client-js/dist/cli/index.js health
 ```
+
+In version 1.4.0, `rxresume` exits with code `0` and no output when started through an npm bin link (`npx`, npm scripts, or global installs). Treat empty output as a failure and run the entry file as shown above.
 
 Global flags:
 
@@ -91,7 +91,7 @@ Exit codes: `0` on success, `1` on unknown command.
 The MCP server implements JSON-RPC 2.0 over `stdin`/`stdout` (`protocolVersion: "2024-11-05"`). Provide `RXRESUME_URL` and `RXRESUME_API_KEY` (or `RXRESUME_TOKEN`) via `.env` or your MCP client's `env` configuration—never pass literal credentials inline in shell commands or tool calls.
 
 ```bash
-npx rxresume mcp
+rxresume mcp
 ```
 
 Exposed tools:
@@ -170,7 +170,7 @@ const { valid, errors } = validateJsonResume(jsonResume);
 import { MockRxResumeClient } from "reactive-resume-api-client-js";
 
 const client = new MockRxResumeClient();
-const resume = await client.resumes.create({ basics: { name: "Test User" } });
+const resume = await client.resumes.create({ title: "Test Resume", basics: { name: "Test User" } });
 const counts = await client.documents.getCounts();
 ```
 
@@ -186,9 +186,9 @@ const counts = await client.documents.getCounts();
 
 ### `Authentication failed: Sign-in required... [Status 401]`
 - Verify `RXRESUME_API_KEY` or `RXRESUME_TOKEN` is set in your `.env` file (auto-loaded by `rxresume` CLI), shell environment, or MCP server `env` configuration.
-- Confirm the target instance URL with `npx rxresume health`.
+- Confirm the target instance URL with `rxresume health`.
 - Generate or rotate an API key in Reactive Resume under **Settings -> API Keys**.
-- If `.env` auto-loading or newer commands are missing, upgrade to the latest CLI (`npm install -g reactive-resume-api-client-js@latest` or `npx -y reactive-resume-api-client-js@latest`).
+- If `.env` auto-loading or newer commands are missing, upgrade to the latest CLI (`brew upgrade AtaCanYmc/tap/rxresume-js` or `npm install reactive-resume-api-client-js@latest`).
 
 ## Full API Module Reference
 
