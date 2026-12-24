@@ -16,6 +16,11 @@ COPY demo/ ./demo/
 # Build SDK and copy bundle into demo/web/vendor
 RUN npm run build:demo
 
+# Bundle express into the demo server so the runtime image needs no node_modules
+RUN npx esbuild demo/backend/server.ts --bundle --platform=node --target=node22 --format=esm \
+  --banner:js="import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" \
+  --outfile=demo/backend/server.js --allow-overwrite
+
 # ==========================================
 # Stage 2: Minimal Production Runner
 # ==========================================
@@ -26,10 +31,8 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000
 
-# Copy manifests and install production dependencies for runtime
+# package.json marks the demo's .js files as ES modules
 COPY --chown=node:node --from=builder /app/package.json ./package.json
-COPY --chown=node:node --from=builder /app/package-lock.json ./package-lock.json
-RUN npm ci --omit=dev
 
 # Copy demo directory (contains demo/backend and demo/web with compiled vendor bundle)
 COPY --chown=node:node --from=builder /app/demo ./demo
