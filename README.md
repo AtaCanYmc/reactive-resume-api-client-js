@@ -65,9 +65,17 @@ for (const resume of await client.resumes.list()) {
 npm install reactive-resume-api-client-js
 ```
 
-`pnpm add`, `yarn add`, and `bun add` work the same way. For the command line, use Homebrew:
+`pnpm add`, `yarn add`, and `bun add` work the same way. To run the command line without installing it:
 
 ```bash
+npx -y reactive-resume-api-client-js --help
+```
+
+To get a permanent `rxresume` command, install it with npm or Homebrew:
+
+```bash
+npm install -g reactive-resume-api-client-js
+# or
 brew install AtaCanYmc/tap/rxresume-js
 ```
 
@@ -119,21 +127,18 @@ rxresume resumes list       # print resumes as JSON
 rxresume documents counts   # count resumes, cover letters, and trash
 ```
 
-Every command prints JSON. The [CLI guide](docs/cli-and-mcp.md) lists all commands and flags.
-
-> [!NOTE]
-> In version 1.4.0, `rxresume` prints nothing when it is started through an npm bin link, which includes `npx`. Install it with Homebrew, or run the [entry file directly](docs/cli-and-mcp.md#run-it-from-an-npm-install).
+Without a permanent install, replace `rxresume` with `npx -y reactive-resume-api-client-js`. Every command prints JSON. The [CLI guide](docs/cli-and-mcp.md) lists all commands and flags.
 
 ## Connect an AI assistant
 
-`rxresume mcp` serves nine [Model Context Protocol](https://modelcontextprotocol.io) tools over stdio. After installing with Homebrew, add this to your MCP client configuration:
+`rxresume mcp` serves nine [Model Context Protocol](https://modelcontextprotocol.io) tools over stdio. Add this to your MCP client configuration:
 
 ```json
 {
   "mcpServers": {
     "reactive-resume": {
-      "command": "rxresume",
-      "args": ["mcp"],
+      "command": "npx",
+      "args": ["-y", "reactive-resume-api-client-js", "mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"

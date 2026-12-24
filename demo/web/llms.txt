@@ -4,6 +4,7 @@
 
 ## Install
 - npm: `npm install reactive-resume-api-client-js`
+- CLI without installing: `npx -y reactive-resume-api-client-js --help`
 - Homebrew: `brew install AtaCanYmc/tap/rxresume-js`
 - Agent Skill: `npx skills add AtaCanYmc/reactive-resume-api-client-js`
 
