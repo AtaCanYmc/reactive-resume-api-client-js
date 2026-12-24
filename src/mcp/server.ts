@@ -126,7 +126,7 @@ export async function handleMcpRequest(
               reachable: false,
               error: err instanceof Error ? err.message : String(err),
               nextStep:
-                "Run 'npx rxresume setup' or configure RXRESUME_URL and RXRESUME_API_KEY in .env / MCP env.",
+                "Run 'npx -y reactive-resume-api-client-js setup' or configure RXRESUME_URL and RXRESUME_API_KEY in .env / MCP env.",
             };
           }
           break;
