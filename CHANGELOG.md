@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.4.1](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.4.0...reactive-resume-api-client-js-v1.4.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ci:** pass --userconfig ~/.npmrc for GitHub Packages publish ([d5a7a15](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/d5a7a153bdcb21169ecd4b3443e75e30ce7d96bd))
+* **cli:** run when started through an npm bin link ([ab7d3b2](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/ab7d3b2daad69778435d5bd9d6e4a5520d4e45f8))
+* **cli:** run when started through an npm bin link ([2cae29e](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/2cae29eb998af4e375b4fd0f885198f6c742e51b))
+
+
+### Documentation
+
+* rewrite documentation and redesign the project site ([5a864c9](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/5a864c962cd3ffb57b4ed5dc28b4874d997047b1))
+* rewrite documentation and redesign the project site ([7a394c7](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/7a394c792dbf2af5cc6935a3f784c4ae76037462))
+
+
+### Build System
+
+* **deps-dev:** bump @types/node from 26.6.11 to 26.6.12 ([#36](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/36)) ([fe500ab](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/fe500ab501d9b263a8f3b243cf494dfc63c431d0))
+* **deps-dev:** bump esbuild from 0.27.7 to 0.28.2 ([#33](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/33)) ([e2aebe2](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/e2aebe20de0a9bee17abed53bfbe7d46837bdbeb))
+* **deps:** bump actions/checkout from 4 to 7 ([#27](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/27)) ([3573ea7](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/3573ea7d080f0603ca8d473c6591aa088c095211))
+* **deps:** bump actions/configure-pages from 5 to 6 ([#31](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/31)) ([861c4d0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/861c4d0b5f38e3d0dba53f4f14564b7a5ffd3344))
+* **deps:** bump actions/deploy-pages from 4 to 5 ([#29](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/29)) ([98f3ebe](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/98f3ebe94607e4c551db04395bca47f1e9f4323b))
+* **deps:** bump actions/setup-node from 4 to 7 ([#28](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/28)) ([9362895](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/9362895305dc20f2eec30f004b9b401dc602441a))
+* **deps:** bump actions/upload-pages-artifact from 3 to 4 ([#34](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/34)) ([c3bb0bb](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/c3bb0bbb8324fba99330a6d1c4ed5cb6761e5041))
+* **deps:** bump dependabot/fetch-metadata from 2 to 3 ([#32](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/32)) ([3b9b109](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/3b9b109a1862b4c3a0859ddcd17f0366f8ad0201))
+* **deps:** bump googleapis/release-please-action from 4 to 5 ([#35](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/35)) ([485a36d](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/485a36d18555b874d830b45024baba6df3a2c458))
+
 ## [1.4.0](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.3.0...reactive-resume-api-client-js-v1.4.0) (2026-12-07)
 
 
