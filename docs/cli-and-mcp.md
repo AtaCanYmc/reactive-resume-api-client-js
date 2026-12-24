@@ -1,85 +1,79 @@
-[Back to Documentation Index](README.md)
+[Back to the documentation index](README.md)
 
-# CLI & MCP Server Guide
+# CLI and MCP server
 
-## `rxresume` CLI
-
-Run via `npx` or install globally / via Homebrew:
+## CLI
 
 ```bash
-npx rxresume --help
-# or via Homebrew:
 brew install AtaCanYmc/tap/rxresume-js
+rxresume setup
+rxresume health
 ```
 
-### Environment Variables
+`rxresume setup` asks for your instance address and API key, saves them to `.env` in the current directory, tests the connection, and prints an MCP configuration.
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `RXRESUME_URL` | Base URL of your Reactive Resume instance | `http://localhost:3000` |
-| `RXRESUME_API_KEY` | API key (`x-api-key` header) | None |
-| `RXRESUME_TOKEN` | Bearer token (`Authorization` header) | None |
+### Run it from an npm install
 
-### Global Options
+In version 1.4.0, `rxresume` exits without output when it is started through an npm bin link. That includes `npx`, npm scripts, and global installs. Run the entry file instead:
 
-| Flag | Short | Description |
-| :--- | :--- | :--- |
-| `--url <url>` | `-u` | Base URL (overrides `RXRESUME_URL`) |
-| `--api-key <key>` | `-k` | API key (overrides `RXRESUME_API_KEY`) |
-| `--token <token>` | `-t` | Bearer token (overrides `RXRESUME_TOKEN`) |
-| `--help` | `-h` | Show help and exit |
+```bash
+npm install reactive-resume-api-client-js
+node node_modules/reactive-resume-api-client-js/dist/cli/index.js health
+```
+
+The Homebrew formula is not affected.
 
 ### Commands
 
 | Command | Description |
 | :--- | :--- |
-| `rxresume setup` | Interactive setup wizard (`.env` + MCP config) |
-| `rxresume health` | Check server health and dependency statuses |
-| `rxresume resumes list` | List all resumes |
-| `rxresume resumes get <id>` | Get resume by ID |
-| `rxresume resumes create <title>` | Create a new resume |
-| `rxresume resumes delete <id>` | Delete a resume |
-| `rxresume cover-letters list` | List all standalone cover letters |
-| `rxresume cover-letters create <title>` | Create a new cover letter |
-| `rxresume documents counts` | Get counts of resumes, cover letters, and trashed items |
+| `rxresume setup` | Save the connection to `.env` and print an MCP configuration |
+| `rxresume health` | Check the server, database, storage, and Redis |
+| `rxresume resumes list` | List resumes |
+| `rxresume resumes get <id>` | Get one resume |
+| `rxresume resumes create <title>` | Create a resume |
+| `rxresume resumes delete <id>` | Delete a resume. It does not ask for confirmation |
+| `rxresume cover-letters list` | List cover letters |
+| `rxresume cover-letters create <title>` | Create a cover letter |
+| `rxresume documents counts` | Count resumes, cover letters, and trashed documents |
 | `rxresume career facts` | List career facts |
-| `rxresume mcp` | Start the MCP stdio server |
+| `rxresume mcp` | Start the [MCP server](#mcp-server) |
 
-All commands print formatted JSON to `stdout` and exit with code `0` on success or `1` on an unknown command.
+### Configuration
 
----
+| Flag | Environment variable | Default |
+| :--- | :--- | :--- |
+| `-u`, `--url <url>` | `RXRESUME_URL` | `http://localhost:3000` |
+| `-k`, `--api-key <key>` | `RXRESUME_API_KEY` | None |
+| `-t`, `--token <token>` | `RXRESUME_TOKEN` | None |
+| `-h`, `--help` | None | None |
 
-## MCP Server (`rxresume mcp`)
+Flags take priority over environment variables, which take priority over `.env` in the current directory. Prefer `.env` or environment variables for credentials, because flags end up in your shell history.
 
-The built-in JSON-RPC 2.0 MCP server communicates over `stdin`/`stdout` (`protocolVersion: "2024-11-05"`).
+### Scripting
 
-Supported JSON-RPC methods:
-- `initialize`
-- `tools/list`
-- `tools/call`
+Except for `setup` and `mcp`, commands print JSON to `stdout`, so you can pipe them to [`jq`](https://jqlang.org/):
 
-### Exposed MCP Tools
+```bash
+rxresume resumes list | jq -r '.[] | [.id, .name] | @tsv'
+```
 
-| Tool | Required Arguments | Optional Arguments | Description |
-| :--- | :--- | :--- | :--- |
-| `setup_status` | None | None | Check client configuration and server reachability without exposing credentials |
-| `health_check` | None | None | Check Reactive Resume server health and dependency statuses |
-| `list_resumes` | None | None | List all resumes for the authenticated user |
-| `get_resume` | `id` (`string`) | None | Get a specific resume by ID |
-| `create_resume` | `title` (`string`) | `slug` (`string`), `visibility` (`"public" \| "private"`) | Create a new resume |
-| `list_cover_letters` | None | None | List all standalone cover letters |
-| `create_cover_letter` | `title` (`string`) | `content` (`string`) | Create a new standalone cover letter |
-| `get_document_counts` | None | None | Get counts of resumes, cover letters, and trashed documents |
-| `list_career_facts` | None | `applicationId` (`string`) | List career facts for the AI career assistant |
+The exit code is `0` on success. It is not `0` for an unknown command, a missing argument, or a failed request.
 
-### Client Configuration (Claude Desktop / Cursor / Antigravity)
+## MCP server
+
+`rxresume mcp` speaks JSON-RPC 2.0 over `stdin` and `stdout`, using MCP protocol version `2024-11-05`. It implements `initialize`, `tools/list`, and `tools/call`.
+
+### Connect a client
+
+Most clients, including Claude Desktop and Cursor, read this configuration format:
 
 ```json
 {
   "mcpServers": {
     "reactive-resume": {
-      "command": "npx",
-      "args": ["rxresume", "mcp"],
+      "command": "rxresume",
+      "args": ["mcp"],
       "env": {
         "RXRESUME_URL": "https://rxresu.me",
         "RXRESUME_API_KEY": "your-api-key"
@@ -89,10 +83,28 @@ Supported JSON-RPC methods:
 }
 ```
 
-### Manual Verification
+This expects the Homebrew install. For an npm install, use `"command": "node"` and `"args": ["/absolute/path/to/node_modules/reactive-resume-api-client-js/dist/cli/index.js", "mcp"]`.
 
-You can test the MCP server directly over `stdin`:
+Restart the client, then ask it to check the Reactive Resume connection. It should call `setup_status`.
+
+### Tools
+
+| Tool | Arguments | Description |
+| :--- | :--- | :--- |
+| `setup_status` | None | Report the address, authentication type, and whether the server responds. Never returns credentials |
+| `health_check` | None | Check the server and its dependencies |
+| `list_resumes` | None | List resumes |
+| `get_resume` | `id` | Get one resume |
+| `create_resume` | `title`, `slug?`, `visibility?` | Create a resume. `visibility` is accepted but not applied yet |
+| `list_cover_letters` | None | List cover letters |
+| `create_cover_letter` | `title`, `content?` | Create a cover letter |
+| `get_document_counts` | None | Count resumes, cover letters, and trashed documents |
+| `list_career_facts` | `applicationId?` | List career facts |
+
+No tool updates or deletes existing data. If a request fails, the tool result has `isError: true` and contains the message.
+
+### Check it by hand
 
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | npx rxresume mcp
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | rxresume mcp
 ```

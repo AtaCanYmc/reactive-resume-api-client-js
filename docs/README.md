@@ -1,22 +1,28 @@
-[Back to Root README](../README.md)
+[Back to the project README](../README.md)
 
 # Documentation
 
-Documentation hub for `reactive-resume-api-client-js`, the TypeScript/JavaScript SDK, `rxresume` CLI, and MCP server for Reactive Resume v6.1.1.
+Guides for the `reactive-resume-api-client-js` SDK, the `rxresume` CLI, and the MCP server. All of them target Reactive Resume v6.1.1.
 
-## Guides
+**New here?** Start with [Getting started](getting-started.md).
 
-| Guide | Description |
+| I want to | Guide |
 | :--- | :--- |
-| [API Reference](api-reference.md) | `RxResumeClient` configuration, error hierarchy, and all 14 API modules |
-| [CLI & MCP Server](cli-and-mcp.md) | `rxresume` CLI commands, flags, and JSON-RPC 2.0 MCP stdio server setup |
-| [JSON Resume & Testing](json-resume-and-testing.md) | JSON Resume v1.0.0 conversion utilities and offline testing with `MockRxResumeClient` |
-| [Agent Skill](agent-skill.md) | Installing and using `skills/reactive-resume/` with AI coding assistants |
+| Install the SDK and make a first request | [Getting started](getting-started.md) |
+| Copy a working script for a common task | [Recipes](recipes.md) |
+| Look up a method, option, or error | [API reference](api-reference.md) |
+| Use Reactive Resume from a terminal | [CLI](cli-and-mcp.md#cli) |
+| Connect Claude, Cursor, or another MCP client | [MCP server](cli-and-mcp.md#mcp-server) |
+| Convert to or from JSON Resume | [JSON Resume](json-resume-and-testing.md#json-resume) |
+| Write tests without a server | [MockRxResumeClient](json-resume-and-testing.md#mockrxresumeclient) |
+| Teach a coding agent to use this package | [Agent skill](agent-skill.md) |
 
-## Architecture Summary
+## How it fits together
 
-The SDK is built on standard `fetch` with zero runtime dependencies and dual ESM/CommonJS outputs (`dist/index.js`, `dist/index.cjs`). All 14 API modules are mounted as properties on `RxResumeClient` and share a unified request and error-mapping pipeline.
+![Architecture diagram](../assets/architecture.svg)
 
-## Translations
+The CLI and the MCP server are thin layers over `RxResumeClient`. Each module turns a method call into a path and a body, then passes them to `client.request()` or `client.requestBinary()`. Those two methods share one pipeline that adds headers, applies the timeout, calls `fetch`, and maps failures to typed errors.
+
+## Other languages
 
 - [Türkçe README](translations/README.tr.md)

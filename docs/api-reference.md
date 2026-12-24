@@ -1,210 +1,233 @@
-[Back to Documentation Index](README.md)
+[Back to the documentation index](README.md)
 
-# API Reference
+# API reference
 
-All API modules are mounted as properties on `RxResumeClient` (also exported as `ReactiveResumeClient`).
+[Client options](#client-options) | [Client methods](#client-methods) | [Request options](#request-options) | [Errors](#errors)
 
-## Client Initialization
+**Documents:** [resumes](#clientresumes), [coverLetters](#clientcoverletters), [documents](#clientdocuments), [files](#clientfiles)<br>
+**Job search:** [applications](#clientapplications), [career](#clientcareer)<br>
+**AI:** [agent](#clientagent), [aiProviders](#clientaiproviders), [ai](#clientai)<br>
+**Instance:** [auth](#clientauth), [customDomain](#clientcustomdomain), [system](#clientsystem), [statistics](#clientstatistics), [flags](#clientflags)
+
+Every method returns a promise unless noted. Types such as `Resume` and `CoverLetter` are exported from the package.
+
+## Client options
 
 ```typescript
 import { RxResumeClient } from "reactive-resume-api-client-js";
 
 const client = new RxResumeClient({
-  baseUrl: process.env.RXRESUME_URL || "https://rxresu.me",
+  baseUrl: "https://rxresu.me",
   apiKey: process.env.RXRESUME_API_KEY,
-  timeout: 30000,
+  timeout: 30_000,
 });
 ```
 
-### `RxResumeClientOptions`
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `baseUrl` | `string` | Required | Address of the Reactive Resume instance. Trailing slashes are removed |
+| `apiKey` | `string` | None | Sent as `x-api-key`. A value that starts with `Bearer ` is sent as `Authorization` instead |
+| `token` | `string` | None | Sent as `Authorization: Bearer <token>`. Ignored when `apiKey` is set |
+| `timeout` | `number` | `30000` | Request timeout in milliseconds |
+| `headers` | `Record<string, string>` | `{}` | Extra headers for every request |
+| `fetch` | `typeof fetch` | `globalThis.fetch` | Replacement `fetch`, for retries, proxies, or tests |
 
-| Option | Type | Required | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `baseUrl` | `string` | Yes | None | Base URL of the Reactive Resume instance |
-| `apiKey` | `string` | No | None | API key sent in `x-api-key` (or `Authorization` if prefixed with `Bearer `) |
-| `token` | `string` | No | None | Bearer token sent in `Authorization: Bearer <token>` |
-| `timeout` | `number` | No | `30000` | Request timeout in milliseconds |
-| `headers` | `Record<string, string>` | No | `{}` | Additional default headers |
-| `fetch` | `typeof fetch` | No | `globalThis.fetch` | Custom `fetch` implementation |
+`ReactiveResumeClient` is an alias of `RxResumeClient`.
 
-### Client Helper Methods
+## Client methods
 
-- `client.health(options?)`: Shortcut for `client.system.getHealth(options)`.
-- `client.setToken(token)` / `client.set_token(token)`: Sets `Authorization: Bearer <token>` and removes `x-api-key`.
-- `client.setApiKey(apiKey)` / `client.set_api_key(apiKey)`: Sets `x-api-key` (or `Authorization` if prefixed with `Bearer `) and clears the other header.
-- `client.headers`: Read-only view of active default headers.
-- `client.request<T>(path, options?)`: Executes a JSON/text HTTP request with automatic error mapping.
-- `client.requestBinary(path, options?)`: Executes an HTTP request and returns `Promise<Uint8Array>`.
+| Member | Description |
+| :--- | :--- |
+| `health(options?)` | Shortcut for `system.getHealth(options)` |
+| `setApiKey(apiKey)` | Switch to an API key and remove the bearer token. Not async |
+| `setToken(token)` | Switch to a bearer token and remove the API key. Not async |
+| `headers` | Current default headers, read-only |
+| `request<T>(path, options?)` | Send a request to any path. Returns parsed JSON, or `Uint8Array` when the response is not JSON |
+| `requestBinary(path, options?)` | Send a request and return the body as `Uint8Array` |
 
-Snake_case module aliases are also available: `client.ai_providers`, `client.cover_letters`, and `client.custom_domain`.
+A `204` response resolves to `undefined`.
 
----
+For parity with the Python SDK, these snake_case aliases exist: `set_api_key`, `set_token`, `ai_providers`, `cover_letters`, and `custom_domain`.
 
-## Error Hierarchy
+## Request options
 
-| Class | HTTP Status | Extra Properties |
+`request`, `requestBinary`, and methods with an `options` parameter accept:
+
+| Option | Type | Description |
 | :--- | :--- | :--- |
-| `ReactiveResumeError` | N/A | Base error for network/timeout/client errors |
-| `ValidationError` | N/A | Client-side validation error |
-| `ReactiveResumeAPIError` | Any non-2xx | `statusCode?: number`, `responseBody?: unknown` |
-| `AuthenticationError` | `401`, `403` | Inherits `statusCode`, `responseBody` |
-| `NotFoundError` | `404` | Inherits `statusCode`, `responseBody` |
+| `timeout` | `number` | Override the client timeout for this request |
+| `headers` | `Record<string, string>` | Extra headers for this request. They override client headers |
+| `params` | `Record<string, string \| number \| boolean \| null \| undefined>` | Query parameters. `null` and `undefined` are skipped |
+| `method` | `string` | HTTP method. Only for `request` and `requestBinary` |
+| `body` | `unknown` | Objects are sent as JSON. Strings, `FormData`, `Blob`, `ArrayBuffer`, and `Uint8Array` are sent as they are |
 
-```typescript
-import {
-  AuthenticationError,
-  NotFoundError,
-  ReactiveResumeAPIError,
-  ReactiveResumeError,
-} from "reactive-resume-api-client-js";
+## Errors
 
-try {
-  await client.resumes.get("non-existent-id");
-} catch (err) {
-  if (err instanceof AuthenticationError) {
-    console.error("Invalid credentials:", err.statusCode);
-  } else if (err instanceof NotFoundError) {
-    console.error("Resume not found:", err.message);
-  } else if (err instanceof ReactiveResumeAPIError) {
-    console.error("API error:", err.statusCode, err.responseBody);
-  } else if (err instanceof ReactiveResumeError) {
-    console.error("Client or network error:", err.message);
-  }
-}
+```text
+Error
+└── ReactiveResumeError            network failure or timeout
+    ├── ValidationError            exported for your own checks, never thrown by the client
+    └── ReactiveResumeAPIError     any other response outside 2xx
+        ├── AuthenticationError    401 or 403
+        └── NotFoundError          404
 ```
 
----
+`ReactiveResumeAPIError` and its subclasses add:
 
-## API Modules
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `statusCode` | `number \| undefined` | HTTP status |
+| `responseBody` | `unknown` | Parsed JSON body, or text if the body is not JSON |
 
-### `client.system`
-| Method | Description |
-| :--- | :--- |
-| `getHealth(options?)` | `GET /api/health` returning `SystemHealth` (`service`, `version`, `status`, `database`, `storage`, `redis`) |
+Creating a client without `baseUrl` throws a plain `Error`. See [Handle errors](getting-started.md#handle-errors) for an example.
 
-### `client.resumes`
-| Method | Description |
-| :--- | :--- |
-| `list()` | List all resumes for the authenticated user |
-| `get(resumeId)` | Get a resume by ID |
-| `create(data)` | Create a new resume |
-| `importResume(data)` | Import a resume payload |
-| `update(resumeId, data)` | Partially update a resume (`PATCH`) |
-| `updatePut(resumeId, data)` | Replace a resume (`PUT`) |
-| `delete(resumeId)` | Delete a resume |
-| `tags()` | List all resume tags |
-| `setPassword(resumeId, password)` | Protect a resume with a password |
-| `removePassword(resumeId)` | Remove password protection |
-| `verifyPassword(resumeId, password)` | Verify a resume password |
-| `getPublicResume(username, slug)` | Fetch a public resume by username and slug |
-| `getLatestAnalysis(resumeId)` | Get latest ATS/AI analysis for a resume |
-| `getVersions(resumeId)` | List saved versions of a resume |
-| `duplicate(resumeId, options?)` | Duplicate an existing resume |
-| `lock(resumeId, isLocked)` | Lock or unlock a resume |
-| `downloadPdf(resumeId)` | Download resume PDF as `Uint8Array` |
-| `getStatistics(resumeId)` | Get resume view/download statistics |
-| `getDailyStatistics(resumeId, day?)` | Get daily statistics (default `day = 30`) |
+## `client.resumes`
 
-### `client.coverLetters`
-| Method | Description |
-| :--- | :--- |
-| `list(params?, options?)` | List standalone cover letters |
-| `get(letterId, options?)` | Get a cover letter by ID |
-| `create(data, options?)` | Create a new cover letter |
-| `update(letterId, data, options?)` | Update a cover letter |
-| `delete(letterId, options?)` | Delete a cover letter |
-| `export(letterId, format, options?)` | Export cover letter (`Uint8Array`) |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `list()` | `Resume[]` | List your resumes |
+| `get(resumeId)` | `Resume` | Get one resume |
+| `create(data)` | `Resume` | Create a resume. `data.title` is required |
+| `importResume(data)` | `Resume` | Import a resume from the same shape as `create` |
+| `update(resumeId, data)` | `Resume` | Change the given fields (`PATCH`) |
+| `updatePut(resumeId, data)` | `Resume` | Replace the resume (`PUT`) |
+| `delete(resumeId)` | `void` | Delete a resume. To keep a way back, use [`documents.trash`](#clientdocuments) |
+| `duplicate(resumeId, name, slug, tags?)` | `Resume` | Copy a resume under a new name and slug |
+| `lock(resumeId, isLocked)` | `void` | Lock or unlock a resume |
+| `downloadPdf(resumeId)` | `Uint8Array` | Download the PDF |
+| `getPdfUrl(resumeId)` | `string` | Build the PDF URL. Not async, sends no request |
+| `tags()` | `string[]` | List resume tags |
+| `getVersions(resumeId)` | `Record<string, unknown>[]` | List saved versions |
+| `getLatestAnalysis(resumeId)` | `Record<string, unknown>` | Get the most recent AI analysis |
+| `getStatistics(resumeId)` | `ResumeStats` | Get views and downloads |
+| `getDailyStatistics(resumeId, day?)` | `ResumeStats` | Get daily statistics. `day` defaults to `30` |
+| `getPublicResume(username, slug)` | `Resume` | Get a public resume |
+| `setPassword(resumeId, password)` | `void` | Require a password |
+| `verifyPassword(resumeId, password)` | `boolean` | Check a password |
+| `removePassword(resumeId)` | `void` | Remove the password |
 
-### `client.documents`
-| Method | Description |
-| :--- | :--- |
-| `getCounts(options?)` | Get counts of resumes, cover letters, and trashed items |
-| `trash(docType, docId, options?)` | Move a document to trash |
-| `restore(docId, docType, options?)` | Restore a document from trash |
-| `purge(docId, docType?, options?)` | Permanently delete a document |
+## `client.coverLetters`
 
-### `client.customDomain`
-| Method | Description |
-| :--- | :--- |
-| `get(options?)` | Get configured custom domain |
-| `set(hostname, options?)` | Set a custom domain hostname |
-| `verify(options?)` | Trigger DNS verification |
-| `delete(options?)` | Remove custom domain configuration |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `list({ limit?, offset? }?, options?)` | `CoverLetter[]` | List cover letters |
+| `get(letterId, options?)` | `CoverLetter` | Get one cover letter |
+| `create(data, options?)` | `CoverLetter` | Create a cover letter. `data.title` is required |
+| `update(letterId, data, options?)` | `CoverLetter` | Change the given fields |
+| `delete(letterId, options?)` | `void` | Delete a cover letter |
+| `export(letterId, format?, options?)` | `ArrayBuffer` | Export as `pdf` (default), `docx`, `markdown`, or `json` |
 
-### `client.applications`
-| Method | Description |
-| :--- | :--- |
-| `list()` | List job applications |
-| `get(appId)` | Get a job application by ID |
-| `create(data)` | Create a job application |
-| `delete(appId)` | Delete a job application |
-| `listTags()` | List application tags |
-| `getPipelineStats()` | Get pipeline stage statistics |
-| `bulkImport(items)` | Bulk import job applications |
+## `client.documents`
 
-### `client.files`
-| Method | Description |
-| :--- | :--- |
-| `upload(file, filename, contentType?, options?)` | Upload an asset (avatar, attachment) |
-| `delete(filename, options?)` | Delete an uploaded file |
+`docType` is `"resume"` or `"cover-letter"`. It defaults to `"resume"` in `restore` and `purge`.
 
-### `client.career`
-| Method | Description |
-| :--- | :--- |
-| `getProfile(options?)` | Get global career profile |
-| `updateProfile(data, options?)` | Update global career profile |
-| `listFacts(applicationId?, options?)` | List career facts |
-| `createFact(factData, options?)` | Create a career fact |
-| `deleteFact(factId, options?)` | Delete a career fact |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getCounts(options?)` | `DocumentCounts` | Count resumes, cover letters, and trashed documents |
+| `trash(docType, docId, options?)` | `void` | Move a document to the trash for 30 days |
+| `restore(docId, docType?, options?)` | `void` | Restore a document from the trash |
+| `purge(docId, docType?, options?)` | `void` | Delete a document permanently |
 
-### `client.auth`
-| Method | Description |
-| :--- | :--- |
-| `listProviders()` | List enabled authentication providers |
-| `exportAccount()` | Export full account data |
-| `deleteAccount()` | Permanently delete the account |
+## `client.files`
 
-### `client.statistics`
-| Method | Description |
-| :--- | :--- |
-| `getUsersCount()` | Get total user count |
-| `getGithubStars()` | Get GitHub star count |
-| `getResumesCount()` | Get total resume count |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `upload(file, filename?, contentType?, options?)` | `UploadedFile` | Upload a `Blob`, `Uint8Array`, or `ArrayBuffer`. Defaults to `picture.png` and `image/png` |
+| `delete(filename, options?)` | `void` | Delete a file by name or storage path |
 
-### `client.agent`
-| Method | Description |
-| :--- | :--- |
-| `listThreads()` | List AI agent threads |
-| `getThread(threadId)` | Get thread details |
-| `deleteThread(threadId)` | Delete a thread |
-| `createThread(options?)` | Create a new thread |
-| `getOrCreateThreadForResume(options?)` | Get or create thread for a resume |
-| `sendMessage(threadId, ...)` | Send a message to a thread |
-| `archiveThread(threadId, ...)` | Archive a thread |
-| `stopRun(threadId, ...)` | Stop an active agent run |
-| `resumeMessageStream(threadId)` | Resume an active message stream |
-| `createAttachment(options)` | Attach a file or context to a thread |
-| `deleteAttachment(attachmentId)` | Delete a thread attachment |
-| `revertAction(actionId)` | Revert an agent action |
+## `client.applications`
 
-### `client.aiProviders`
-| Method | Description |
-| :--- | :--- |
-| `list()` | List configured AI providers |
-| `create(options)` | Create an AI provider |
-| `update(providerId, ...)` | Update an AI provider |
-| `delete(providerId)` | Delete an AI provider |
-| `test(providerId)` | Test an AI provider connection |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `list()` | `Application[]` | List job applications |
+| `get(appId)` | `Application` | Get one application |
+| `create(data)` | `Application` | Add an application. `company` and `position` are required |
+| `delete(appId)` | `void` | Delete an application |
+| `listTags()` | `string[]` | List application tags |
+| `getPipelineStats()` | `Record<string, unknown>` | Get statistics by pipeline stage |
+| `bulkImport(items)` | `Record<string, unknown>` | Import several applications |
 
-### `client.ai`
-| Method | Description |
-| :--- | :--- |
-| `parsePdf(...)` | Parse a PDF resume using AI |
-| `parseDocx(...)` | Parse a DOCX resume using AI |
-| `chat(payload)` | Send an AI chat request |
-| `analyzeResume(...)` | Run AI analysis on a resume |
+## `client.career`
 
-### `client.flags`
-| Method | Description |
-| :--- | :--- |
-| `list()` | List server-side feature flags |
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getProfile(options?)` | `CareerProfile` | Get your career profile |
+| `updateProfile(data, options?)` | `CareerProfile` | Update your career profile |
+| `listFacts(applicationId?, options?)` | `CareerFact[]` | List career facts, optionally for one application |
+| `createFact(data, options?)` | `CareerFact` | Add a fact. `data.content` is required |
+| `deleteFact(factId, options?)` | `void` | Delete a fact |
+
+## `client.agent`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `listThreads()` | `AgentThread[]` | List threads |
+| `getThread(threadId)` | `AgentThread` | Get one thread |
+| `createThread(options?)` | `AgentThread` | Start a thread |
+| `getOrCreateThreadForResume(options?)` | `AgentThread` | Get a resume's thread, or start one |
+| `archiveThread(threadId, options?)` | `Record<string, unknown>` | Archive a thread |
+| `deleteThread(threadId)` | `void` | Delete a thread |
+| `sendMessage(threadId, message, attachmentIds?)` | `Record<string, unknown>` | Send a message |
+| `stopRun(threadId, partialMessage?)` | `Record<string, unknown>` | Stop the active run |
+| `resumeMessageStream(threadId)` | `unknown` | Fetch the active message stream. The response is buffered, not streamed |
+| `createAttachment(options)` | `Record<string, unknown>` | Attach a file to a thread |
+| `deleteAttachment(attachmentId)` | `void` | Delete an attachment |
+| `revertAction(actionId)` | `Record<string, unknown>` | Undo a change the agent made |
+
+## `client.aiProviders`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `list()` | `AiProvider[]` | List configured providers |
+| `create({ label, model, apiKey, baseURL? })` | `AiProvider` | Add a provider |
+| `update(providerId, data)` | `AiProvider` | Change a provider |
+| `delete(providerId)` | `void` | Remove a provider |
+| `test(providerId)` | `boolean` | Test the connection |
+
+## `client.ai`
+
+These methods need the ID of a [configured provider](#clientaiproviders).
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `parsePdf(fileName, fileData, providerId)` | `Record<string, unknown>` | Extract resume data from a PDF. `fileData` is a Base64 string |
+| `parseDocx(fileName, fileData, providerId)` | `Record<string, unknown>` | Extract resume data from a DOCX file. `fileData` is a Base64 string |
+| `chat(payload)` | `Record<string, unknown>` | Ask the AI to change a resume |
+| `analyzeResume(resumeId, providerId)` | `Record<string, unknown>` | Analyze a resume and save the result |
+
+## `client.auth`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `listProviders()` | `string[]` | List enabled sign-in providers |
+| `exportAccount()` | `Record<string, unknown>` | Export all account data |
+| `deleteAccount()` | `void` | Delete the account permanently |
+
+## `client.customDomain`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `get(options?)` | `CustomDomain` | Get the configured domain |
+| `set(hostname, options?)` | `CustomDomain` | Set the domain |
+| `verify(options?)` | `CustomDomainVerifyResult` | Check the DNS records |
+| `delete(options?)` | `void` | Remove the domain |
+
+## `client.system`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getHealth(options?)` | `SystemHealth` | Get the version, uptime, and state of the database, storage, and Redis |
+
+## `client.statistics`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `getUsersCount()` | `unknown` | Count users on the instance |
+| `getResumesCount()` | `unknown` | Count resumes on the instance |
+| `getGithubStars()` | `unknown` | Get the Reactive Resume star count |
+
+## `client.flags`
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `list()` | `Record<string, unknown>` | List server feature flags |

@@ -1,77 +1,109 @@
-[Back to Documentation Index](README.md)
+[Back to the documentation index](README.md)
 
-# JSON Resume & Offline Testing
+# JSON Resume and testing
 
-## JSON Resume Interoperability
+## JSON Resume
 
-`reactive-resume-api-client-js` exports three utilities for converting and validating against the standard [JSON Resume](https://jsonresume.org/schema/) v1.0.0 schema:
+[JSON Resume](https://jsonresume.org/schema/) is an open format that many resume tools read and write.
 
-- `validateJsonResume(data: unknown): { valid: boolean; errors: string[] }`
-- `toJsonResume(resume: Resume | ResumeData): JsonResume`
-- `fromJsonResume(jsonResume: JsonResume): ResumeData`
-
-### Example
+| Function | Description |
+| :--- | :--- |
+| `fromJsonResume(jsonResume)` | Convert JSON Resume to Reactive Resume `ResumeData` |
+| `toJsonResume(resume)` | Convert a `Resume` or `ResumeData` to JSON Resume |
+| `validateJsonResume(data)` | Return `{ valid, errors }` |
 
 ```typescript
-import { validateJsonResume, toJsonResume, fromJsonResume } from "reactive-resume-api-client-js";
+import { fromJsonResume, toJsonResume, validateJsonResume } from "reactive-resume-api-client-js";
 
 const data = fromJsonResume({
-  basics: {
-    name: "Ada Lovelace",
-    label: "Mathematician",
-    email: "ada@example.com",
-  },
-  work: [{ name: "Analytical Engine", position: "Lead" }],
+  basics: { name: "Ada Lovelace", label: "Mathematician", email: "ada@example.com" },
+  work: [{ name: "Analytical Engine", position: "Programmer" }],
 });
 
 const exported = toJsonResume(data);
 const { valid, errors } = validateJsonResume(exported);
 ```
 
-### Section Mapping
+`validateJsonResume` checks structure only: that `basics` is an object, that its email looks like an email, and that list fields are arrays. It is not a full JSON Schema validator.
 
-| JSON Resume Field | Reactive Resume `ResumeData` Path | Notes |
-| :--- | :--- | :--- |
-| `basics` | `basics` & `summary` | Maps `name`, `label` (to `headline`), `email`, `phone`, `url`, `location`, `image`, `summary` |
-| `basics.profiles` | `sections.profiles.items` | Maps `network`, `username`, `url` |
-| `work` | `sections.experience.items` | Maps `name` (to `company`), `position`, `summary`, `location` |
-| `education` | `sections.education.items` | Maps `institution`, `area`, `studyType`, `score` |
-| `skills` | `sections.skills.items` | Maps `name`, `level`, `keywords` |
-| `projects` | `sections.projects.items` | Maps `name`, `description`, `keywords`, `url` |
-| `languages` | `sections.languages.items` | Exported by `toJsonResume` (`language`, `fluency`) |
-| `awards` | `sections.awards.items` | Exported by `toJsonResume` (`title`, `awarder`, `summary`) |
-| `certificates` | `sections.certifications.items` | Exported by `toJsonResume` (`name`, `issuer`) |
-| `publications` | `sections.publications.items` | Exported by `toJsonResume` (`name`, `publisher`, `summary`) |
-| `volunteer` | `sections.volunteer.items` | Exported by `toJsonResume` (`organization`, `position`, `summary`) |
-| `interests` | `sections.interests.items` | Exported by `toJsonResume` (`name`, `keywords`) |
-| `references` | `sections.references.items` | Exported by `toJsonResume` (`name`, `reference`) |
+### Field mapping
 
----
+| JSON Resume | Reactive Resume | Import | Export |
+| :--- | :--- | :---: | :---: |
+| `basics` | `basics`, `summary` | Yes | Yes |
+| `basics.profiles` | `sections.profiles` | Yes | Yes |
+| `work` | `sections.experience` | Yes | Yes |
+| `education` | `sections.education` | Yes | Yes |
+| `skills` | `sections.skills` | Yes | Yes |
+| `projects` | `sections.projects` | Yes | Yes |
+| `languages` | `sections.languages` | No | Yes |
+| `awards` | `sections.awards` | No | Yes |
+| `certificates` | `sections.certifications` | No | Yes |
+| `publications` | `sections.publications` | No | Yes |
+| `volunteer` | `sections.volunteer` | No | Yes |
+| `interests` | `sections.interests` | No | Yes |
+| `references` | `sections.references` | No | Yes |
 
-## Offline Testing with `MockRxResumeClient`
+A round trip loses some data:
 
-`MockRxResumeClient` extends `RxResumeClient` with in-memory implementations of:
-- `system.getHealth()` (returns `status: "ok"`, `version: "6.1.1-mock"`, and `up` statuses for `database`, `storage`, and `redis`)
-- `resumes` (`list`, `get`, `create`, `update`, `delete`)
-- `coverLetters` (`list`, `get`, `create`, `update`, `delete`)
-- `documents` (`getCounts`, `trash`, `restore`, `purge`)
+- **Dates** are not converted in either direction.
+- **`highlights`** and `courses` lists are dropped.
+- **`location`** becomes a single string. The address is used, or the city if there is no address.
+- **Skill levels** import as the skill's description, so exporting does not restore them.
+- **Images** and work and project URLs import but are not exported.
 
-### Vitest Example
+Keep the original file if you need these fields.
+
+## `MockRxResumeClient`
+
+`MockRxResumeClient` extends `RxResumeClient` and stores documents in memory. Pass it to any code that takes a client.
 
 ```typescript
-import { describe, it, expect } from "vitest";
-import { MockRxResumeClient } from "reactive-resume-api-client-js";
+import { describe, expect, it } from "vitest";
+import { MockRxResumeClient, type RxResumeClient } from "reactive-resume-api-client-js";
 
-describe("resume workflow", () => {
-  it("creates and counts documents offline", async () => {
+async function countDocuments(client: RxResumeClient) {
+  const { resumes, coverLetters } = await client.documents.getCounts();
+  return resumes + coverLetters;
+}
+
+describe("countDocuments", () => {
+  it("adds resumes and cover letters", async () => {
     const client = new MockRxResumeClient();
-    const health = await client.health();
-    expect(health.status).toBe("ok");
+    await client.resumes.create({ title: "Platform Engineer" });
+    await client.coverLetters.create({ title: "Letter to Acme" });
 
-    const resume = await client.resumes.create({ basics: { name: "Test User" } });
-    const counts = await client.documents.getCounts();
-    expect(counts.resumes).toBe(1);
-    expect(resume.id).toBe("mock-resume-1");
+    expect(await countDocuments(client)).toBe(2);
   });
 });
+```
+
+### What it simulates
+
+| Module | Methods |
+| :--- | :--- |
+| `system` | `getHealth`, always `ok` with version `6.1.1-mock` |
+| `resumes` | `list`, `get`, `create`, `update`, `delete` |
+| `coverLetters` | `list`, `get`, `create`, `update`, `delete` |
+| `documents` | `getCounts`, `trash`, `restore`, `purge` |
+
+Know these differences from a real server:
+
+- **Other methods still use the network.** They call `http://localhost:3000`, or the address you pass to the constructor.
+- **Missing documents throw a plain `Error`**, not `NotFoundError`.
+- **Trashed documents** still appear in `list()` and in the document counts.
+- **Resume names** come from `basics.name`, not `title`. Without it, the name is `Untitled Resume`.
+- **IDs are predictable.** The first resume is `mock-resume-1`. Resumes and cover letters share one counter.
+
+To test error handling or other modules, give a normal client a fake `fetch`:
+
+```typescript
+import { NotFoundError, RxResumeClient } from "reactive-resume-api-client-js";
+
+const client = new RxResumeClient({
+  baseUrl: "http://test.local",
+  fetch: async () => Response.json({ message: "Not found" }, { status: 404 }),
+});
+
+await expect(client.resumes.get("missing")).rejects.toBeInstanceOf(NotFoundError);
 ```
