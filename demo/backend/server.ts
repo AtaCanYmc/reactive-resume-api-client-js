@@ -6,7 +6,7 @@
  * 2. Transparent CORS Reverse Proxy (/proxy?url=...)
  * 3. Static Web Demo Serving (fallback to demo/web)
  *
- * Single runtime dependency: express.
+ * Single dependency: express, a devDependency of this repository. The Docker image bundles it.
  */
 
 import express from "express";
