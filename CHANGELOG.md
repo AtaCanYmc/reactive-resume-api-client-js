@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.4.2](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.4.1...reactive-resume-api-client-js-v1.4.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** stop installing express with the SDK ([51d7d55](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/51d7d555e3ae8a9da0bccc91da6c10e954290aa9))
+* **deps:** stop installing express with the SDK ([35334ef](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/35334ef188679e357fb7ebc04ab0de9319958062))
+
+
+### Documentation
+
+* recommend npx for the CLI and MCP server ([a378160](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/a3781602247a7a8cf41d32d1fc27e8d258517e77))
+* recommend npx for the CLI and MCP server ([1f2a9b4](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/1f2a9b492c0ad29eaf109b1dd92c8fe7e34f3965))
+
+
+### Build System
+
+* **deps:** bump express from 5.2.1 to 5.3.0 ([#42](https://github.com/AtaCanYmc/reactive-resume-api-client-js/issues/42)) ([f152010](https://github.com/AtaCanYmc/reactive-resume-api-client-js/commit/f152010e76c6c2244deb818235e935abc6ba73d5))
+
 ## [1.4.1](https://github.com/AtaCanYmc/reactive-resume-api-client-js/compare/reactive-resume-api-client-js-v1.4.0...reactive-resume-api-client-js-v1.4.1) (2026-12-24)
 
 
